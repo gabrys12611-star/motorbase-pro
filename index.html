@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101827">
-<title>MotorBase PRO 2.5</title>
+<title>MotorBase PRO 2.6</title>
 
 <style>
 *{box-sizing:border-box}
@@ -105,15 +105,20 @@ margin:14px 0
 .brandFolder,.rpmFolder{padding:8px}
 }
 .gallery{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}.photo{width:150px;max-width:100%;overflow-wrap:anywhere}.photo img{width:100%;height:115px;object-fit:cover;border-radius:8px;cursor:zoom-in}.photo button{padding:8px;font-size:12px}dialog{background:#101827;color:white;border:1px solid #475569;border-radius:12px;max-width:95vw}dialog img{max-width:85vw;max-height:75vh;display:block}dialog::backdrop{background:#000b}
-html.light body{background:#f1f5f9;color:#172334}html.light header,html.light .panel,html.light .stat,html.light .motor,html.light .brandFolder,html.light .bearings,html.light dialog{background:#fff!important;color:#172334!important;border-color:#cbd5e1}html.light .rpmFolder,html.light input,html.light textarea,html.light select{background:#f8fafc;color:#172334;border-color:#94a3b8}html.light label,html.light small,html.light .notice{color:#475569}html.light h1,html.light .motor h3,html.light .brandFolder>summary,html.light .bearings h4,html.light .stat strong{color:#0369a1}html.light .rpmFolder>summary,html.light #message{color:#92400e}</style>
+html.light body{background:#f1f5f9;color:#172334}html.light header,html.light .panel,html.light .stat,html.light .motor,html.light .brandFolder,html.light .bearings,html.light dialog{background:#fff!important;color:#172334!important;border-color:#cbd5e1}html.light .rpmFolder,html.light input,html.light textarea,html.light select{background:#f8fafc;color:#172334;border-color:#94a3b8}html.light label,html.light small,html.light .notice{color:#475569}html.light h1,html.light .motor h3,html.light .brandFolder>summary,html.light .bearings h4,html.light .stat strong{color:#0369a1}html.light .rpmFolder>summary,html.light #message{color:#92400e}
+:root{--surface:#172337;--edge:#334155;--muted:#94a3b8;--accent:#38bdf8}html.light{--surface:#fff;--edge:#dbe3ee;--muted:#475569;--accent:#0369a1}
+header{display:flex;align-items:center;gap:12px;padding:14px 24px;flex-wrap:wrap}header h1{font-size:23px}.brandHead{flex:1;min-width:190px}#installInfo:empty{display:none}#installInfo{width:100%;margin:0}main{max-width:1450px;padding:20px 24px}#auth{max-width:480px;margin:50px auto}#app{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;align-items:start}#sideNav{position:sticky;top:16px;background:var(--surface);border:1px solid var(--edge);border-radius:18px;padding:16px;min-height:540px}.navBrand{font-weight:800;letter-spacing:1px;padding:12px 8px 24px;color:var(--accent)}.navBrand small{display:block;font-size:10px;margin-top:5px}#sideNav nav{display:grid;gap:8px}#sideNav button{display:flex;align-items:center;text-align:left;gap:12px;background:transparent;color:inherit;border:1px solid transparent;margin:0;padding:13px 10px;width:100%;font-size:14px}#sideNav button:before{content:attr(data-icon);font-size:21px;color:var(--accent);width:25px;text-align:center}#sideNav button:hover,#sideNav button.active{background:#2563eb20;border-color:#2563eb80}#sideNav button.active{font-weight:bold}.navFoot{display:block;margin:28px 8px 8px}.pageHeading{margin:4px 0 22px}.pageHeading h2{font-size:30px;margin:7px 0}.stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.stat{border:1px solid var(--edge)}.quickTiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.quickTiles button{background:var(--surface);border:1px solid var(--edge);color:inherit;text-align:left;min-height:145px;margin:0;padding:20px;display:flex;flex-direction:column;gap:10px;border-radius:16px}.quickTiles button:hover{border-color:var(--accent);transform:translateY(-2px)}.quickTiles b{font-size:30px;color:var(--accent)}.quickTiles small{color:var(--muted)}#menuToggle{display:none}#workspace{min-width:0}#message:empty{display:none}#catalogView .panel{margin-bottom:8px}#docsView>button{margin-bottom:14px}#noteDialog{width:min(500px,90vw)}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.quickTiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){header{padding:12px}header button{font-size:12px;padding:10px}main{padding:12px}#app{display:block}#menuToggle{display:inline-block}#sideNav{display:none;position:static;min-height:0;margin-bottom:16px}#sideNav.open{display:block}.pageHeading h2{font-size:25px}.quickTiles button{min-height:120px;padding:14px}.brandHead h1{font-size:19px}}
+</style>
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"></head>
 
 <body>
 
-<header>
-<h1>⚙ MotorBase PRO 2.5</h1>
+<header><button id="menuToggle" class="secondary" aria-label="Menu" aria-expanded="false">☰</button><div class="brandHead">
+<h1>⚙ MotorBase PRO 2.6</h1>
 <small>Profesjonalna baza silników elektrycznych</small>
-<button id="themeBtn" class="secondary">Tryb jasny / ciemny</button><button id="installBtn">Zainstaluj aplikację</button><p id="installInfo" role="status"></p></header>
+</div><button id="themeBtn" class="secondary">Tryb jasny / ciemny</button><button id="installBtn">Zainstaluj aplikację</button><p id="installInfo" role="status"></p></header>
 
 <main>
 
@@ -135,6 +140,10 @@ html.light body{background:#f1f5f9;color:#172334}html.light header,html.light .p
 </section>
 
 <section id="app" class="hidden">
+<aside id="sideNav"><div class="navBrand">MOTORBASE <small>WORKSPACE / PRO</small></div><nav aria-label="Menu główne">
+<button data-view="home" data-icon="▦">Pulpit</button><button data-view="catalog" data-icon="▤">Baza silników</button><button data-view="add" data-icon="＋">Dodaj silnik</button><button data-view="scan" data-icon="◎">Skanuj tabliczkę</button><button data-view="favorites" data-icon="☆">Ulubione</button><button data-view="docs" data-icon="▧">Dokumentacja i Excel</button><button data-view="history" data-icon="◷">Historia zmian</button><button data-view="account" data-icon="⚙">Moje konto</button></nav><small class="navFoot">MotorBase PRO • 2.6</small></aside>
+<div id="workspace"><div class="pageHeading"><small>WORKSPACE / MOTORBASE</small><h2 id="viewTitle">Pulpit</h2></div>
+<div id="accountView" class="view hidden">
 
 <div class="panel">
 <small>Zalogowany użytkownik</small>
@@ -142,7 +151,7 @@ html.light body{background:#f1f5f9;color:#172334}html.light header,html.light .p
 <button id="logout" class="secondary">Wyloguj</button>
 </div>
 
-<div class="grid stats">
+</div><div id="homeView" class="view"><div class="grid stats">
 
 <div class="stat">
 Silniki w bazie
@@ -166,9 +175,14 @@ Wyniki wyszukiwania
 
 </div>
 
-<br>
-
-<input id="search" placeholder="🔍 Typ, producent, moc, obroty, łożysko...">
+<h3>Szybki dostęp</h3><div class="quickTiles">
+<button data-view="catalog"><b>▤</b><strong>Baza silników</strong><small>Przeglądaj i wyszukuj</small></button>
+<button data-view="add"><b>＋</b><strong>Dodaj silnik</strong><small>Nowa karta katalogowa</small></button>
+<button data-view="scan"><b>◎</b><strong>Skanuj tabliczkę</strong><small>Odczyt danych OCR</small></button>
+<button data-view="favorites"><b>☆</b><strong>Ulubione</strong><small>Twoje zapisane silniki</small></button>
+<button data-view="docs"><b>▧</b><strong>Dokumentacja</strong><small>Excel, PDF i druk</small></button>
+<button data-view="history"><b>◷</b><strong>Historia zmian</strong><small>Twoje ostatnie operacje</small></button></div><p class="notice">Prywatne notatki, PDF i druk znajdziesz na kartach silników.</p></div>
+<div id="catalogView" class="view hidden"><div class="panel"><input id="search" placeholder="🔍 Typ, producent, moc, obroty, łożysko...">
 
 <div class="grid" id="filters">
 <label>Producent<select id="fBrand"><option value="">Wszyscy</option></select></label>
@@ -180,18 +194,18 @@ Wyniki wyszukiwania
 </div>
 <button id="favOnly" class="secondary">☆ Ulubione: wszystkie</button>
 <button id="resetFilters" class="secondary">Wyczyść filtry</button>
-<button id="historyBtn" class="secondary">Historia moich zmian</button>
+</div></div><div id="docsView" class="view hidden"><button id="historyBtn" class="secondary">Historia moich zmian</button>
 <button id="backupBtn" class="secondary">Eksport moich danych JSON</button>
-<dialog id="historyDialog" style="max-width:90vw;max-height:80vh;width:700px;background:#111c30;color:white;border:1px solid #38bdf8"><button id="closeHistory">Zamknij</button><div id="historyList"></div><button id="moreHistory">Więcej</button></dialog>
+
 <div class="panel"><h3>Dokumentacja i Excel</h3>
 <button id="excelExport">Eksport do Excela</button>
 <button id="excelTemplate" class="secondary">Szablon importu Excel</button>
 <label for="excelFile">Import z Excela (.xlsx)</label><input id="excelFile" type="file" accept=".xlsx">
 <button id="excelImport" class="green">Sprawdź i importuj</button><pre id="importReport" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></div>
-<button id="add">＋ Dodaj silnik</button>
+</div><div id="catalogActions" class="hidden"><button id="add">＋ Dodaj silnik</button>
 <button id="refresh" class="secondary">Odśwież bazę</button>
 
-<section id="editor" class="panel hidden">
+</div><section id="editor" class="panel hidden">
 
 <h2 id="editorTitle">Dodaj silnik</h2>
 
@@ -230,7 +244,7 @@ Wyniki wyszukiwania
 
 </section>
 
-<h2>📁 Katalog silników elektrycznych</h2>
+<div id="catalogList" class="hidden"><h2>📁 Katalog silników elektrycznych</h2>
 
 <p class="notice">
 Silniki są automatycznie segregowane według producentów i grup obrotów.
@@ -241,16 +255,17 @@ Przed wykorzystaniem wymagają sprawdzenia przez wykwalifikowanego specjalistę.
 <button id="expandAll" class="secondary">Rozwiń wszystkie</button>
 <button id="collapseAll" class="secondary">Zwiń wszystkie</button>
 
-<div id="motors"></div>
+<div id="motors"></div></div></div>
 
 </section>
 
 </main>
 
 <footer>
-MotorBase PRO © 2026 | Wersja 2.5
+MotorBase PRO © 2026 | Wersja 2.6
 </footer>
 
+<dialog id="historyDialog" style="max-width:90vw;max-height:80vh;width:700px;background:#111c30;color:white;border:1px solid #38bdf8"><button id="closeHistory">Zamknij</button><div id="historyList"></div><button id="moreHistory">Więcej</button></dialog>
 <dialog id="photoDialog"><button id="closePhoto" type="button">Zamknij</button><img id="largePhoto" alt="Zdjęcie silnika"></dialog>
 <dialog id="noteDialog"><h3 id="noteTitle"></h3><textarea id="noteText" rows="7" maxlength="20000"></textarea><p id="noteStatus" role="status"></p><button id="noteSave">Zapisz notatkę</button><button id="noteClose" class="secondary">Zamknij</button></dialog><script type="module">
 
@@ -274,10 +289,10 @@ async function loadFavorites(accountId){let all=[];for(let i=0;;i+=500){const {d
 async function toggleFavorite(m,b){if(!user||!favoritesReady)return;const uid=user.id,id=String(m.id);b.disabled=true;try{const result=favorites.has(id)?await db.from('motor_favorites').delete().eq('user_id',uid).eq('motor_id',id):await db.from('motor_favorites').insert({user_id:uid,motor_id:id});if(result.error)throw result.error;if(user?.id!==uid)return;if(favorites.has(id))favorites.delete(id);else favorites.add(id);render();}catch(e){msg(e.message);}finally{b.disabled=false;}}
 async function historyPage(reset=false){if(!user)return;const uid=user.id;if(reset){historyOffset=0;$('historyList').replaceChildren();}const b=$('moreHistory');b.disabled=true;try{const {data,error}=await db.from('motor_history').select('*').eq('user_id',uid).order('id',{ascending:false}).range(historyOffset,historyOffset+49);if(error)throw error;if(user?.id!==uid)return;for(const h of data){const d=document.createElement('details'),t=document.createElement('summary'),pre=document.createElement('pre');t.textContent=new Date(h.created_at).toLocaleString('pl-PL')+' — '+({INSERT:'Dodano',UPDATE:'Zmieniono',DELETE:'Usunięto'}[h.action]||h.action)+' — '+(h.new_data?.typ||h.old_data?.typ||h.motor_id);pre.style.whiteSpace='pre-wrap';pre.textContent=JSON.stringify({przed:h.old_data,po:h.new_data},null,2);d.append(t,pre);$('historyList').append(d);}if(reset&&!data.length)$('historyList').textContent='Brak historii.';historyOffset+=data.length;b.hidden=data.length<50;}catch(e){msg(e.message);$('historyList').append(document.createTextNode(e.message));}finally{b.disabled=false;}}
 $('historyBtn').onclick=()=>{$('historyDialog').showModal();historyPage(true);};$('closeHistory').onclick=()=>$('historyDialog').close();$('moreHistory').onclick=()=>historyPage();
-$('backupBtn').onclick=async()=>{if(!user)return;const uid=user.id;let rows=[];try{for(let i=0;;i+=500){const {data,error}=await db.from('motors').select('*').eq('user_id',uid).order('id').range(i,i+499);if(error)throw error;if(user?.id!==uid)return;rows.push(...data);if(data.length<500)break;}const blob=new Blob([JSON.stringify({version:'2.5',exported_at:new Date().toISOString(),motors:rows},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='motorbase-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);msg('Wyeksportowano dane. Pliki zdjęć nie są zawarte w kopii.');}catch(e){msg(e.message);}};
+$('backupBtn').onclick=async()=>{if(!user)return;const uid=user.id;let rows=[];try{for(let i=0;;i+=500){const {data,error}=await db.from('motors').select('*').eq('user_id',uid).order('id').range(i,i+499);if(error)throw error;if(user?.id!==uid)return;rows.push(...data);if(data.length<500)break;}const blob=new Blob([JSON.stringify({version:'2.6',exported_at:new Date().toISOString(),motors:rows},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='motorbase-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);msg('Wyeksportowano dane. Pliki zdjęć nie są zawarte w kopii.');}catch(e){msg(e.message);}};
 for(const id of filterIds)$(id).oninput=()=>render();
 $('resetFilters').onclick=()=>{for(const id of filterIds)$(id).value='';$('search').value='';onlyFavorites=false;$('favOnly').textContent='☆ Ulubione: wszystkie';render();};
-$('favOnly').onclick=()=>{onlyFavorites=!onlyFavorites;$('favOnly').textContent=onlyFavorites?'★ Tylko ulubione':'☆ Ulubione: wszystkie';render();};
+$('favOnly').onclick=()=>navigate(onlyFavorites?'catalog':'favorites');
 let editing=null;
 let keptPhotos=[];
 let originalPhotos=[];
@@ -909,6 +924,7 @@ $('uwagi').value=m?.uwagi??'';
 
 $('zdjecie_url').value=m?.zdjecie_url??'';
 
+navigate('editor');
 $('editor').classList.remove('hidden');
 
 $('editor').scrollIntoView({
@@ -1010,6 +1026,7 @@ await removePhotos(removed);
 $('editor').classList.add('hidden');
 
 editing=null;
+navigate('catalog');
 
 await load();
 
@@ -1039,6 +1056,7 @@ $('cancel').onclick=()=>{
 editing=null;
 
 $('editor').classList.add('hidden');
+navigate('catalog');
 
 };
 
@@ -1057,6 +1075,22 @@ document.querySelectorAll('#motors details')
 .forEach(d=>d.open=false);
 
 };
+
+
+let currentView='home';
+function navigate(view){
+ const catalog=view==='catalog'||view==='favorites';
+ if(currentView==='editor' && view!=='editor' && $('save').disabled)return;
+ if(currentView==='editor' && view!=='editor'){ $('editor').classList.add('hidden'); editing=null; scanVersion++; }
+ currentView=view;
+ for(const [id,show] of [['homeView',view==='home'],['accountView',view==='account'],['docsView',view==='docs'],['catalogView',catalog],['catalogActions',catalog],['catalogList',catalog]])$(id).classList.toggle('hidden',!show);
+ if(catalog){onlyFavorites=view==='favorites';$('favOnly').textContent=onlyFavorites?'★ Tylko ulubione':'☆ Ulubione: wszystkie';render();}
+ $('viewTitle').textContent=({home:'Pulpit',catalog:'Baza silników',favorites:'Ulubione',docs:'Dokumentacja i Excel',account:'Moje konto',editor:'Karta silnika'})[view]||'Pulpit';
+ document.querySelectorAll('#sideNav [data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
+ $('sideNav').classList.remove('open');$('menuToggle').setAttribute('aria-expanded','false');
+}
+for(const b of document.querySelectorAll('[data-view]'))b.addEventListener('click',()=>{const v=b.dataset.view;if(v==='history'){ $('historyBtn').click();return;}if(v==='add'||v==='scan'){openEditor();if(v==='scan')$('ocrFile').scrollIntoView({block:'center'});return;}navigate(v);});
+$('menuToggle').onclick=()=>{if(!user)return;const open=$('sideNav').classList.toggle('open');$('menuToggle').setAttribute('aria-expanded',String(open));};
 
 // OBSŁUGA SESJI
 
@@ -1082,6 +1116,7 @@ $('auth').classList.toggle('hidden',!!user);
 $('app').classList.toggle('hidden',!user);
 
 $('account').textContent=user?.email??'';
+if(previousId!==user?.id)navigate('home');
 
 if(user){
 
@@ -1092,7 +1127,7 @@ setTimeout(load,0);
 });
 
 
-// Dokumentacja 2.5
+// Dokumentacja 2.6
 const excelFields=[...fields,['lozysko_przednie','Łożysko przednie','text'],['lozysko_tylne','Łożysko tylne','text'],['uwagi','Uwagi','text'],['zdjecie_url','Adres zdjęcia','text']];
 let excelModule;
 async function excel(){return excelModule??=import('https://cdn.jsdelivr.net/npm/xlsx@0.18.5/+esm').catch(e=>{excelModule=null;throw e;});}
