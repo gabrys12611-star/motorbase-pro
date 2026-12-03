@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101827">
-<title>MotorBase PRO 2.4</title>
+<title>MotorBase PRO 2.5</title>
 
 <style>
 *{box-sizing:border-box}
@@ -105,15 +105,15 @@ margin:14px 0
 .brandFolder,.rpmFolder{padding:8px}
 }
 .gallery{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}.photo{width:150px;max-width:100%;overflow-wrap:anywhere}.photo img{width:100%;height:115px;object-fit:cover;border-radius:8px;cursor:zoom-in}.photo button{padding:8px;font-size:12px}dialog{background:#101827;color:white;border:1px solid #475569;border-radius:12px;max-width:95vw}dialog img{max-width:85vw;max-height:75vh;display:block}dialog::backdrop{background:#000b}
-</style>
-</head>
+html.light body{background:#f1f5f9;color:#172334}html.light header,html.light .panel,html.light .stat,html.light .motor,html.light .brandFolder,html.light .bearings,html.light dialog{background:#fff!important;color:#172334!important;border-color:#cbd5e1}html.light .rpmFolder,html.light input,html.light textarea,html.light select{background:#f8fafc;color:#172334;border-color:#94a3b8}html.light label,html.light small,html.light .notice{color:#475569}html.light h1,html.light .motor h3,html.light .brandFolder>summary,html.light .bearings h4,html.light .stat strong{color:#0369a1}html.light .rpmFolder>summary,html.light #message{color:#92400e}</style>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"></head>
 
 <body>
 
 <header>
-<h1>⚙ MotorBase PRO 2.4</h1>
+<h1>⚙ MotorBase PRO 2.5</h1>
 <small>Profesjonalna baza silników elektrycznych</small>
-</header>
+<button id="themeBtn" class="secondary">Tryb jasny / ciemny</button><button id="installBtn">Zainstaluj aplikację</button><p id="installInfo" role="status"></p></header>
 
 <main>
 
@@ -197,7 +197,7 @@ Wyniki wyszukiwania
 
 <form id="motorForm">
 
-<div id="fields" class="grid"></div>
+<div class="panel"><h3>Skanuj tabliczkę znamionową</h3><input id="ocrFile" type="file" accept="image/*"><button type="button" id="ocrBtn">Odczytaj zdjęcie</button><p id="ocrStatus" role="status"></p><textarea id="ocrText" rows="5" placeholder="Rozpoznany tekst – możesz poprawić"></textarea><button type="button" id="ocrApply">Zaproponuj dane</button><p class="notice">Sprawdź każdą wartość. Przy kilku wartościach napięcia lub prądu wpisz właściwą ręcznie. OCR nie potwierdza parametrów technicznych.</p></div><div id="fields" class="grid"></div>
 
 <div class="bearings">
 
@@ -248,11 +248,11 @@ Przed wykorzystaniem wymagają sprawdzenia przez wykwalifikowanego specjalistę.
 </main>
 
 <footer>
-MotorBase PRO © 2026 | Wersja 2.4
+MotorBase PRO © 2026 | Wersja 2.5
 </footer>
 
 <dialog id="photoDialog"><button id="closePhoto" type="button">Zamknij</button><img id="largePhoto" alt="Zdjęcie silnika"></dialog>
-<script type="module">
+<dialog id="noteDialog"><h3 id="noteTitle"></h3><textarea id="noteText" rows="7" maxlength="20000"></textarea><p id="noteStatus" role="status"></p><button id="noteSave">Zapisz notatkę</button><button id="noteClose" class="secondary">Zamknij</button></dialog><script type="module">
 
 import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
@@ -274,7 +274,7 @@ async function loadFavorites(accountId){let all=[];for(let i=0;;i+=500){const {d
 async function toggleFavorite(m,b){if(!user||!favoritesReady)return;const uid=user.id,id=String(m.id);b.disabled=true;try{const result=favorites.has(id)?await db.from('motor_favorites').delete().eq('user_id',uid).eq('motor_id',id):await db.from('motor_favorites').insert({user_id:uid,motor_id:id});if(result.error)throw result.error;if(user?.id!==uid)return;if(favorites.has(id))favorites.delete(id);else favorites.add(id);render();}catch(e){msg(e.message);}finally{b.disabled=false;}}
 async function historyPage(reset=false){if(!user)return;const uid=user.id;if(reset){historyOffset=0;$('historyList').replaceChildren();}const b=$('moreHistory');b.disabled=true;try{const {data,error}=await db.from('motor_history').select('*').eq('user_id',uid).order('id',{ascending:false}).range(historyOffset,historyOffset+49);if(error)throw error;if(user?.id!==uid)return;for(const h of data){const d=document.createElement('details'),t=document.createElement('summary'),pre=document.createElement('pre');t.textContent=new Date(h.created_at).toLocaleString('pl-PL')+' — '+({INSERT:'Dodano',UPDATE:'Zmieniono',DELETE:'Usunięto'}[h.action]||h.action)+' — '+(h.new_data?.typ||h.old_data?.typ||h.motor_id);pre.style.whiteSpace='pre-wrap';pre.textContent=JSON.stringify({przed:h.old_data,po:h.new_data},null,2);d.append(t,pre);$('historyList').append(d);}if(reset&&!data.length)$('historyList').textContent='Brak historii.';historyOffset+=data.length;b.hidden=data.length<50;}catch(e){msg(e.message);$('historyList').append(document.createTextNode(e.message));}finally{b.disabled=false;}}
 $('historyBtn').onclick=()=>{$('historyDialog').showModal();historyPage(true);};$('closeHistory').onclick=()=>$('historyDialog').close();$('moreHistory').onclick=()=>historyPage();
-$('backupBtn').onclick=async()=>{if(!user)return;const uid=user.id;let rows=[];try{for(let i=0;;i+=500){const {data,error}=await db.from('motors').select('*').eq('user_id',uid).order('id').range(i,i+499);if(error)throw error;if(user?.id!==uid)return;rows.push(...data);if(data.length<500)break;}const blob=new Blob([JSON.stringify({version:'2.4',exported_at:new Date().toISOString(),motors:rows},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='motorbase-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);msg('Wyeksportowano dane. Pliki zdjęć nie są zawarte w kopii.');}catch(e){msg(e.message);}};
+$('backupBtn').onclick=async()=>{if(!user)return;const uid=user.id;let rows=[];try{for(let i=0;;i+=500){const {data,error}=await db.from('motors').select('*').eq('user_id',uid).order('id').range(i,i+499);if(error)throw error;if(user?.id!==uid)return;rows.push(...data);if(data.length<500)break;}const blob=new Blob([JSON.stringify({version:'2.5',exported_at:new Date().toISOString(),motors:rows},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='motorbase-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);msg('Wyeksportowano dane. Pliki zdjęć nie są zawarte w kopii.');}catch(e){msg(e.message);}};
 for(const id of filterIds)$(id).oninput=()=>render();
 $('resetFilters').onclick=()=>{for(const id of filterIds)$(id).value='';$('search').value='';onlyFavorites=false;$('favOnly').textContent='☆ Ulubione: wszystkie';render();};
 $('favOnly').onclick=()=>{onlyFavorites=!onlyFavorites;$('favOnly').textContent=onlyFavorites?'★ Tylko ulubione':'☆ Ulubione: wszystkie';render();};
@@ -700,7 +700,7 @@ title.textContent='⚙ '+m.typ;
 
 card.append(title);
 const fav=document.createElement('button');fav.className='secondary';fav.textContent=favorites.has(String(m.id))?'★ Usuń z ulubionych':'☆ Dodaj do ulubionych';fav.disabled=!favoritesReady;fav.onclick=()=>toggleFavorite(m,fav);
-const copy=document.createElement('button');copy.className='secondary';copy.textContent='Kopiuj dane';copy.onclick=()=>openEditor({...m,id:null,zdjecia:[],zdjecie_url:null});card.append(fav,copy);
+const copy=document.createElement('button');copy.className='secondary';copy.textContent='Kopiuj dane';copy.onclick=()=>openEditor({...m,id:null,zdjecia:[],zdjecie_url:null});card.append(fav,copy);const nb=document.createElement("button");nb.textContent="🔒 Moje notatki";nb.className="secondary";nb.onclick=()=>openNote(m);card.append(nb);
 for(const [label,pdf] of [['PDF',true],['Drukuj kartę',false]]){const b=document.createElement('button');b.className='secondary';b.textContent=label;b.onclick=()=>printMotor(m,pdf);card.append(b);}
 
 for(const [id,label] of fields){
@@ -863,7 +863,7 @@ if($('save').disabled)return;
 
 editing=m?.id??null;
 
-$('motorForm').reset();
+$('motorForm').reset();scanVersion++;$('ocrStatus').textContent='';
 originalPhotos=photoPaths(m);keptPhotos=[...originalPhotos];editPhotos();
 
 $('editorTitle').textContent=m
@@ -1092,7 +1092,7 @@ setTimeout(load,0);
 });
 
 
-// Dokumentacja 2.4
+// Dokumentacja 2.5
 const excelFields=[...fields,['lozysko_przednie','Łożysko przednie','text'],['lozysko_tylne','Łożysko tylne','text'],['uwagi','Uwagi','text'],['zdjecie_url','Adres zdjęcia','text']];
 let excelModule;
 async function excel(){return excelModule??=import('https://cdn.jsdelivr.net/npm/xlsx@0.18.5/+esm').catch(e=>{excelModule=null;throw e;});}
@@ -1101,6 +1101,18 @@ $('excelExport').onclick=async()=>{if(!user)return;try{await writeExcel(motors,'
 $('excelTemplate').onclick=async()=>{try{await writeExcel([],'MotorBase-szablon.xlsx');}catch(e){msg(e.message);}};
 $('excelImport').onclick=async()=>{const file=$('excelFile').files[0],uid=user?.id,b=$('excelImport'),report=$('importReport');if(!file||!uid){report.textContent='Wybierz plik XLSX.';return;}if(file.size>5*1024*1024){report.textContent='Maksymalny rozmiar: 5 MB.';return;}b.disabled=true;report.textContent='Sprawdzanie…';let saved=0;try{const X=await excel(),book=X.read(await file.arrayBuffer(),{type:'array',sheetRows:1002}),sheet=book.Sheets[book.SheetNames[0]],rows=X.utils.sheet_to_json(sheet,{header:1,defval:'',blankrows:false});if(rows.length>1001)throw Error('Maksymalnie 1000 wpisów na import.');const head=(rows.shift()||[]).map(norm),indexes=excelFields.map(([id,label])=>head.findIndex(h=>h===norm(id)||h===norm(label)));if(indexes[1]<0)throw Error('Brak kolumny Typ silnika. Użyj szablonu.');const existing=new Set();for(let i=0;;i+=500){const {data,error}=await db.from('motors').select('typ,producent').order('id').range(i,i+499);if(error)throw error;for(const m of data)existing.add(JSON.stringify([norm(m.producent),norm(m.typ)]));if(data.length<500)break;}const valid=[],errors=[];let duplicates=0;for(const [i,row] of rows.entries()){if(row.every(v=>v===''))continue;const m={user_id:uid};let bad='';for(const [j,[id,label,type]] of excelFields.entries()){if(indexes[j]<0)continue;const v=String(row[indexes[j]]??'').trim();if(!v){m[id]=null;continue;}if(type==='number'){const n=Number(v.replace(',','.'));if(!Number.isFinite(n)||n<0||(['obroty','liczba_zlobkow','liczba_zwojow','liczba_drutow','liczba_obwodow'].includes(id)&&(!Number.isInteger(n)||n>2147483647))){bad=label;break;}m[id]=n;}else{m[id]=v;if(id==='zdjecie_url'){try{if(new URL(v).protocol!=='https:')throw Error();}catch{bad=label;break;}}}}if(bad||!m.typ){errors.push('Wiersz danych '+(i+1)+': '+(bad||'brak typu'));continue;}const key=JSON.stringify([norm(m.producent),norm(m.typ)]);if(existing.has(key)){duplicates++;continue;}existing.add(key);valid.push(m);}const summary=`Poprawne: ${valid.length}; duplikaty: ${duplicates}; błędne: ${errors.length}`;report.textContent=summary+'\n'+errors.join('\n');if(!valid.length||!confirm(summary+'\nDodać poprawne wpisy?'))return;for(let i=0;i<valid.length;i+=50){if(user?.id!==uid)throw Error('Zmieniono sesję.');const batch=valid.slice(i,i+50);const {data,error}=await db.from('motors').insert(batch).select('id');if(error)throw error;saved+=data.length;}report.textContent+='\nZapisano: '+saved;await load();}catch(e){report.textContent+='\nBłąd: '+e.message+'; zapisano wcześniej: '+saved;}finally{b.disabled=false;}};
 async function printMotor(m,pdf){const w=window.open('','_blank');if(!w){msg('Zezwól na wyskakujące okna.');return;}try{w.opener=null;const d=w.document;d.title='MotorBase - '+m.typ;const style=d.createElement('style');style.textContent='@page{size:A4;margin:15mm}body{font:14px Arial;color:#172334;margin:20px}h1{color:#145c85}table{width:100%;border-collapse:collapse}td{padding:7px;border-bottom:1px solid #ccc;overflow-wrap:anywhere}td:first-child{width:40%;font-weight:bold}img{max-width:45%;max-height:230px;object-fit:contain;margin:8px;break-inside:avoid}tr{break-inside:avoid}@media print{button{display:none}body{margin:0}}';d.head.append(style);const add=(tag,t,parent=d.body)=>{const e=d.createElement(tag);e.textContent=t;parent.append(e);return e;};add('h1','MotorBase PRO | Karta katalogowa');add('h2',m.typ||'Silnik');const button=add('button',pdf?'Zapisz jako PDF / drukuj':'Drukuj');button.onclick=()=>w.print();const table=add('table','');for(const [id,label] of excelFields.filter(f=>f[0]!=='zdjecie_url')){const tr=add('tr','',table);add('td',label,tr);add('td',String(m[id]??'—'),tr);}add('p','Dane katalogowe niezweryfikowane. Wymagają sprawdzenia przez specjalistę.');const gallery=add('div','');const urls=[];for(const path of photoPaths(m)){const {data}=await bucket.createSignedUrl(path,600);if(data?.signedUrl)urls.push(data.signedUrl);else add('p','Zdjęcie niedostępne.',gallery);}if(m.zdjecie_url){try{const u=new URL(m.zdjecie_url);if(u.protocol==='https:')urls.push(u.href);}catch{}}await Promise.all(urls.map(url=>new Promise(resolve=>{const img=d.createElement('img');let timer=setTimeout(()=>{img.remove();add('p','Zdjęcie niedostępne.',gallery);resolve();},8000);img.onload=()=>{clearTimeout(timer);resolve();};img.onerror=()=>{clearTimeout(timer);img.remove();add('p','Zdjęcie niedostępne.',gallery);resolve();};img.src=url;gallery.append(img);})));if(!w.closed)w.print();}catch(e){msg('Karta: '+e.message);}}
+
+
+let noteContext=null;
+async function openNote(m){if(!user)return;const ctx={uid:user.id,id:m.id};noteContext=ctx;$('noteTitle').textContent='Prywatna notatka: '+m.typ;$('noteText').value='';$('noteSave').disabled=true;$('noteStatus').textContent='Wczytywanie…';$('noteDialog').showModal();try{const {data,error}=await db.from('motor_notes').select('note').eq('user_id',ctx.uid).eq('motor_id',ctx.id).maybeSingle();if(error)throw error;if(noteContext!==ctx||user?.id!==ctx.uid)return;$('noteText').value=data?.note||'';$('noteStatus').textContent='Widoczna tylko na Twoim koncie.';$('noteSave').disabled=false;}catch(e){if(noteContext===ctx)$('noteStatus').textContent=e.message;}}
+$('noteClose').onclick=()=>$('noteDialog').close();$('noteDialog').addEventListener('close',()=>{noteContext=null;$('noteText').value='';});
+$('noteSave').onclick=async()=>{const c=noteContext;if(!c||user?.id!==c.uid)return;$('noteSave').disabled=true;try{const {error}=await db.from('motor_notes').upsert({user_id:c.uid,motor_id:c.id,note:$('noteText').value,updated_at:new Date().toISOString()},{onConflict:'user_id,motor_id'});if(error)throw error;if(noteContext===c)$('noteStatus').textContent='Zapisano.';}catch(e){if(noteContext===c)$('noteStatus').textContent=e.message;}finally{if(noteContext===c)$('noteSave').disabled=false;}};
+db.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT'&&$('noteDialog').open)$('noteDialog').close();});
+function theme(light){document.documentElement.classList.toggle('light',light);$('themeBtn').textContent=light?'🌙 Tryb ciemny':'☀ Tryb jasny';try{localStorage.setItem('motorbase-theme',light?'light':'dark');}catch{}}let light=false;try{light=localStorage.getItem('motorbase-theme')==='light';}catch{}theme(light);$('themeBtn').onclick=()=>theme(!document.documentElement.classList.contains('light'));
+let installPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;});$('installBtn').onclick=async()=>{if(installPrompt){await installPrompt.prompt();installPrompt=null;}else $('installInfo').textContent='iPhone: Safari → Udostępnij → Do ekranu początkowego. Android/komputer: menu Chrome lub Edge → Zainstaluj aplikację (jeśli dostępne).';};if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(e=>console.warn(e));
+let scanVersion=0;
+$('ocrBtn').onclick=async()=>{const file=$('ocrFile').files[0];if(!file)return $('ocrStatus').textContent='Wybierz zdjęcie.';if(file.size>15*1024*1024)return $('ocrStatus').textContent='Maksymalnie 15 MB.';const v=++scanVersion,b=$('ocrBtn');b.disabled=true;let worker;try{$('ocrStatus').textContent='Ładowanie OCR…';const T=await import('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/+esm');worker=await T.createWorker('eng+pol',1,{logger:m=>{if(v===scanVersion)$('ocrStatus').textContent=m.status+' '+Math.round((m.progress||0)*100)+'%';}});const result=await worker.recognize(file);if(v===scanVersion){$('ocrText').value=result.data.text;$('ocrStatus').textContent='Odczyt gotowy. Sprawdź tekst i wybierz Zaproponuj dane.';}}catch(e){if(v===scanVersion)$('ocrStatus').textContent='OCR: '+e.message;}finally{if(worker)await worker.terminate().catch(()=>{});b.disabled=false;}};
+$('ocrApply').onclick=()=>{const t=$('ocrText').value;const proposals={};for(const [id,unit] of [['moc_kw','kW'],['prad_a','A'],['napiecie_v','V'],['obroty','(?:rpm|obr\\.?\\s*\\/\\s*min|min[⁻−-]1)'],['czestotliwosc_hz','Hz']]){const re=new RegExp('([0-9]+(?:[.,][0-9]+)?)(?:\\s*)'+unit+'(?![a-z])','gi');const matches=[...t.matchAll(re)];if(matches.length===1&&!/\d\s*[/–-]\s*$/.test(t.slice(Math.max(0,matches[0].index-12),matches[0].index)))proposals[id]=matches[0][1].replace(',','.');}for(const [id,re] of [['typ',/^(?:typ|type|model)\s*[:=]?\s*(.+)$/im],['producent',/^(?:producent|manufacturer|brand)\s*[:=]?\s*(.+)$/im]]){const m=t.match(re);if(m)proposals[id]=m[1].trim();}const entries=Object.entries(proposals);if(!entries.length)return $('ocrStatus').textContent='Nie znaleziono jednoznacznych danych. Uzupełnij ręcznie.';if(confirm('Uzupełnić pola poniższymi propozycjami?\n'+entries.map(([id,val])=>(fields.find(f=>f[0]===id)?.[1]||id)+': '+val).join('\n'))){for(const [id,val] of entries)$(id).value=val;$('ocrStatus').textContent='Sprawdź dane w formularzu przed zapisaniem.';}};
 
 </script>
 
