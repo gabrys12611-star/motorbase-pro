@@ -1,11 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="pl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101827">
-<title>MotorBase PRO 2.1</title>
+<title>MotorBase PRO 2.2</title>
 
 <style>
 *{box-sizing:border-box}
@@ -105,13 +104,14 @@ margin:14px 0
 .panel{padding:15px}
 .brandFolder,.rpmFolder{padding:8px}
 }
+.gallery{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}.photo{width:150px;max-width:100%;overflow-wrap:anywhere}.photo img{width:100%;height:115px;object-fit:cover;border-radius:8px;cursor:zoom-in}.photo button{padding:8px;font-size:12px}dialog{background:#101827;color:white;border:1px solid #475569;border-radius:12px;max-width:95vw}dialog img{max-width:85vw;max-height:75vh;display:block}dialog::backdrop{background:#000b}
 </style>
 </head>
 
 <body>
 
 <header>
-<h1>⚙ MotorBase PRO 2.1</h1>
+<h1>⚙ MotorBase PRO 2.2</h1>
 <small>Profesjonalna baza silników elektrycznych</small>
 </header>
 
@@ -199,6 +199,11 @@ Wyniki wyszukiwania
 <label>Adres zdjęcia</label>
 <input id="zdjecie_url" type="url">
 
+<h3>📷 Galeria zdjęć</h3>
+<label for="photoFiles">Zdjęcia silnika lub tabliczki znamionowej (maks. 10 MB na plik)</label>
+<input id="photoFiles" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+<div id="editGallery" class="gallery"></div>
+<p class="notice">Usunięcie zdjęcia zostanie zatwierdzone po zapisaniu silnika.</p>
 <button id="save" type="submit" class="green">Zapisz silnik</button>
 
 <button type="button" id="cancel" class="secondary">Anuluj</button>
@@ -225,9 +230,10 @@ Przed wykorzystaniem wymagają sprawdzenia przez wykwalifikowanego specjalistę.
 </main>
 
 <footer>
-MotorBase PRO © 2026 | Wersja 2.1
+MotorBase PRO © 2026 | Wersja 2.2
 </footer>
 
+<dialog id="photoDialog"><button id="closePhoto" type="button">Zamknij</button><img id="largePhoto" alt="Zdjęcie silnika"></dialog>
 <script type="module">
 
 import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
@@ -243,6 +249,24 @@ const msg=text=>$('message').textContent=text;
 let user=null;
 let motors=[];
 let editing=null;
+let keptPhotos=[];
+let originalPhotos=[];
+const bucket=db.storage.from('motor-photos');
+const photoPaths=m=>Array.isArray(m?.zdjecia)?m.zdjecia.filter(p=>typeof p==='string'):[];
+$('closePhoto').onclick=()=>$('photoDialog').close();
+function showPhoto(path,root,onRemove){
+ const box=document.createElement('div');box.className='photo';
+ const img=document.createElement('img');img.alt='Zdjęcie silnika';img.loading='lazy';
+ box.append(img);root.append(box);
+ bucket.createSignedUrl(path,3600).then(({data,error})=>{
+ if(error){img.replaceWith(document.createTextNode('Zdjęcie niedostępne'));return;}
+ img.src=data.signedUrl;img.onclick=()=>{$('largePhoto').src=data.signedUrl;$('photoDialog').showModal();};
+ });
+ if(onRemove){const b=document.createElement('button');b.type='button';b.className='danger';b.textContent='Usuń zdjęcie';b.onclick=onRemove;box.append(b);}
+}
+function editPhotos(){const root=$('editGallery');root.replaceChildren();for(const path of keptPhotos)showPhoto(path,root,()=>{keptPhotos=keptPhotos.filter(p=>p!==path);editPhotos();});}
+async function removePhotos(paths){if(!paths.length)return;const {error}=await bucket.remove(paths);if(error)msg('Dane zapisane, ale nie udało się usunąć plików: '+error.message);}
+
 
 // POLA FORMULARZA
 
@@ -711,6 +735,8 @@ card.append(link);
 
 }
 
+const paths=photoPaths(m);
+if(paths.length){const gallery=document.createElement('div');gallery.className='gallery';card.append(gallery);for(const path of paths)showPhoto(path,gallery);}
 // EDYCJA I USUWANIE
 
 if(user&&m.user_id===user.id){
@@ -760,6 +786,7 @@ return;
 }
 
 msg('Silnik został usunięty.');
+await removePhotos(photoPaths(m));
 
 await load();
 
@@ -790,10 +817,12 @@ getFolder(m).append(card);
 // FORMULARZ EDYCJI
 
 function openEditor(m=null){
+if($('save').disabled)return;
 
 editing=m?.id??null;
 
 $('motorForm').reset();
+originalPhotos=photoPaths(m);keptPhotos=[...originalPhotos];editPhotos();
 
 $('editorTitle').textContent=m
 ?'Edytuj silnik'
@@ -888,15 +917,28 @@ return;
 
 }
 
+const files=[...$('photoFiles').files];
+if(files.some(f=>!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>10*1024*1024)){msg('Wybierz JPG, PNG lub WEBP do 10 MB.');return;}
+const owner=user.id;const target=editing;const retained=[...keptPhotos];const removed=originalPhotos.filter(p=>!retained.includes(p));
+const uploaded=[];let committed=false;
 $('save').disabled=true;
+$('cancel').disabled=true;$('add').disabled=true;
 
 try{
 
-const query=editing
+for(const file of files){
+ const ext={'image/jpeg':'jpg','image/png':'png','image/webp':'webp'}[file.type];
+ const path=owner+'/'+crypto.randomUUID()+'.'+ext;
+ const {error}=await bucket.upload(path,file,{contentType:file.type,upsert:false});
+ if(error)throw error;uploaded.push(path);
+}
+if(user?.id!==owner)throw new Error('Sesja została zmieniona.');
+payload.zdjecia=[...retained,...uploaded];
+const query=target
 
 ?db.from('motors')
 .update(payload)
-.eq('id',editing)
+.eq('id',target)
 .eq('user_id',user.id)
 
 :db.from('motors')
@@ -913,13 +955,13 @@ if(error)throw error;
 
 if(!data?.length){
 
-msg('Nie zapisano silnika. Sprawdź uprawnienia.');
-
-return;
+throw new Error('Nie zapisano silnika. Sprawdź uprawnienia.');
 
 }
 
+committed=true;
 msg('Silnik został zapisany.');
+await removePhotos(removed);
 
 $('editor').classList.add('hidden');
 
@@ -933,7 +975,8 @@ msg(error.message);
 
 }finally{
 
-$('save').disabled=false;
+if(!committed&&uploaded.length&&user?.id===owner){const {error}=await bucket.remove(uploaded);if(error)msg('Zapis nieudany; nie udało się również posprzątać zdjęć: '+error.message);}
+$('save').disabled=false;$('cancel').disabled=false;$('add').disabled=false;
 
 }
 
