@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101827">
-<title>MotorBase PRO 2.0</title>
+<title>MotorBase PRO 2.1</title>
 
 <style>
 *{box-sizing:border-box}
@@ -20,13 +20,38 @@ main{max-width:1000px;margin:auto;padding:16px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .stat{background:#1e293b;padding:20px;border-radius:14px}
 .stat strong{display:block;color:#38bdf8;font-size:30px;margin-top:8px}
-input,select,textarea{width:100%;padding:13px;margin:6px 0 12px;border:1px solid #475569;background:#0f172a;color:white;border-radius:9px;font-size:16px}
-button{border:0;border-radius:9px;background:#2563eb;color:white;padding:13px 18px;font-size:15px;cursor:pointer;margin:4px 2px}
+input,select,textarea{
+width:100%;
+padding:13px;
+margin:6px 0 12px;
+border:1px solid #475569;
+background:#0f172a;
+color:white;
+border-radius:9px;
+font-size:16px
+}
+button{
+border:0;
+border-radius:9px;
+background:#2563eb;
+color:white;
+padding:13px 18px;
+font-size:15px;
+cursor:pointer;
+margin:4px 2px
+}
 button.secondary{background:#334155}
 button.danger{background:#991b1b}
 button.green{background:#15803d}
 button:disabled{opacity:.5;cursor:wait}
-.motor{background:#1e293b;border:1px solid #334155;border-left:4px solid #38bdf8;padding:18px;border-radius:12px;margin:12px 0}
+.motor{
+background:#1e293b;
+border:1px solid #334155;
+border-left:4px solid #38bdf8;
+padding:18px;
+border-radius:12px;
+margin:12px 0
+}
 .motor h3{margin:0 0 12px;color:#38bdf8}
 .motor p{margin:8px 0;overflow-wrap:anywhere}
 label{font-size:13px;color:#cbd5e1}
@@ -40,46 +65,37 @@ background:#1e293b;
 border:1px solid #334155;
 border-radius:14px;
 margin:14px 0;
-padding:14px;
+padding:14px
 }
-
-.brandFolder > summary{
+.brandFolder>summary{
 color:#38bdf8;
 font-size:19px;
 font-weight:bold;
 cursor:pointer;
-padding:12px 6px;
+padding:12px 6px
 }
-
 .rpmFolder{
 background:#0f172a;
 border:1px solid #334155;
 border-radius:10px;
 margin:10px 0;
-padding:10px;
+padding:10px
 }
-
-.rpmFolder > summary{
+.rpmFolder>summary{
 color:#fbbf24;
 font-weight:bold;
 cursor:pointer;
-padding:10px;
+padding:10px
 }
-
 summary:hover{opacity:.8}
-
 .bearings{
 background:#172337;
 border:1px solid #475569;
 border-radius:10px;
 padding:12px;
-margin:14px 0;
+margin:14px 0
 }
-
-.bearings h4{
-margin:0 0 10px;
-color:#38bdf8;
-}
+.bearings h4{margin:0 0 10px;color:#38bdf8}
 
 @media(max-width:600px){
 .grid{grid-template-columns:1fr}
@@ -87,8 +103,7 @@ color:#38bdf8;
 .stat{padding:14px}
 .stat strong{font-size:24px}
 .panel{padding:15px}
-.brandFolder{padding:8px}
-.rpmFolder{padding:8px}
+.brandFolder,.rpmFolder{padding:8px}
 }
 </style>
 </head>
@@ -96,7 +111,7 @@ color:#38bdf8;
 <body>
 
 <header>
-<h1>⚙ MotorBase PRO 2.0</h1>
+<h1>⚙ MotorBase PRO 2.1</h1>
 <small>Profesjonalna baza silników elektrycznych</small>
 </header>
 
@@ -105,6 +120,7 @@ color:#38bdf8;
 <p id="message" role="status"></p>
 
 <section id="auth" class="panel">
+
 <h2>Logowanie do aplikacji</h2>
 
 <label>Adres e-mail</label>
@@ -115,6 +131,7 @@ color:#38bdf8;
 
 <button id="login">Zaloguj się</button>
 <button id="register" class="green">Zarejestruj się</button>
+
 </section>
 
 <section id="app" class="hidden">
@@ -126,10 +143,27 @@ color:#38bdf8;
 </div>
 
 <div class="grid stats">
-<div class="stat">Silniki w bazie<strong id="total">0</strong></div>
-<div class="stat">Moje silniki<strong id="mine">0</strong></div>
-<div class="stat">Producenci<strong id="brands">0</strong></div>
-<div class="stat">Wyniki wyszukiwania<strong id="results">0</strong></div>
+
+<div class="stat">
+Silniki w bazie
+<strong id="total">0</strong>
+</div>
+
+<div class="stat">
+Moje silniki
+<strong id="mine">0</strong>
+</div>
+
+<div class="stat">
+Producenci
+<strong id="brands">0</strong>
+</div>
+
+<div class="stat">
+Wyniki wyszukiwania
+<strong id="results">0</strong>
+</div>
+
 </div>
 
 <br>
@@ -148,6 +182,7 @@ color:#38bdf8;
 <div id="fields" class="grid"></div>
 
 <div class="bearings">
+
 <h4>⚙ Łożyska silnika</h4>
 
 <label>Łożysko tarczy przedniej</label>
@@ -155,6 +190,7 @@ color:#38bdf8;
 
 <label>Łożysko tarczy tylnej</label>
 <input id="lozysko_tylne" placeholder="Oznaczenie łożyska tylnego">
+
 </div>
 
 <label>Uwagi dodatkowe</label>
@@ -164,9 +200,11 @@ color:#38bdf8;
 <input id="zdjecie_url" type="url">
 
 <button id="save" type="submit" class="green">Zapisz silnik</button>
+
 <button type="button" id="cancel" class="secondary">Anuluj</button>
 
 </form>
+
 </section>
 
 <h2>📁 Katalog silników elektrycznych</h2>
@@ -183,27 +221,32 @@ Przed wykorzystaniem wymagają sprawdzenia przez wykwalifikowanego specjalistę.
 <div id="motors"></div>
 
 </section>
+
 </main>
 
-<footer>MotorBase PRO © 2026 | Wersja 2.0</footer>
+<footer>
+MotorBase PRO © 2026 | Wersja 2.1
+</footer>
 
 <script type="module">
 
 import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
-const db = createClient(
+const db=createClient(
 'https://tqifdlnybsjkaiwnprzh.supabase.co',
 'sb_publishable_4p3OySVasKo4SEsxRzdJZw_T0vTP-je'
 );
 
-const $ = id => document.getElementById(id);
-const msg = text => $('message').textContent = text;
+const $=id=>document.getElementById(id);
+const msg=text=>$('message').textContent=text;
 
-let user = null;
-let motors = [];
-let editing = null;
+let user=null;
+let motors=[];
+let editing=null;
 
-const fields = [
+// POLA FORMULARZA
+
+const fields=[
 ['producent','Producent','text'],
 ['typ','Typ silnika','text'],
 ['moc_kw','Moc (kW)','number'],
@@ -221,6 +264,31 @@ const fields = [
 ['poskok','Poskok','text']
 ];
 
+// LISTY WYBORU
+
+const choices={
+
+rodzaj_uzwojenia:[
+'Jednowarstwowe',
+'Dwuwarstwowe',
+'Jedno-dwuwarstwowe',
+'Inne'
+],
+
+polaczenie:[
+'Gwiazda (Y)',
+'Trójkąt (Δ)',
+'Gwiazda / Trójkąt (Y/Δ)',
+'Podwójna gwiazda (YY)',
+'Podwójny trójkąt (ΔΔ)',
+'Dahlander',
+'Inne'
+]
+
+};
+
+// TWORZENIE FORMULARZA
+
 for(const [id,label,type] of fields){
 
 const box=document.createElement('div');
@@ -229,12 +297,26 @@ const lab=document.createElement('label');
 lab.textContent=label;
 lab.htmlFor=id;
 
-const input=document.createElement('input');
+const input=document.createElement(
+choices[id]?'select':'input'
+);
 
 input.id=id;
+
+if(choices[id]){
+
+input.add(new Option('Wybierz...',''));
+
+for(const value of choices[id]){
+input.add(new Option(value,value));
+}
+
+}else{
+
 input.type=type;
 
 if(type==='number'){
+
 input.step=[
 'obroty',
 'liczba_zlobkow',
@@ -244,6 +326,9 @@ input.step=[
 ].includes(id)?'1':'any';
 
 input.min='0';
+
+}
+
 }
 
 if(id==='typ')input.required=true;
@@ -258,8 +343,10 @@ $('fields').append(box);
 $('login').onclick=async()=>{
 
 const {error}=await db.auth.signInWithPassword({
+
 email:$('email').value.trim(),
 password:$('password').value
+
 });
 
 msg(error?error.message:'Zalogowano pomyślnie.');
@@ -271,16 +358,21 @@ msg(error?error.message:'Zalogowano pomyślnie.');
 $('register').onclick=async()=>{
 
 if($('password').value.length<8){
+
 msg('Hasło musi mieć minimum 8 znaków.');
 return;
+
 }
 
 const {error}=await db.auth.signUp({
+
 email:$('email').value.trim(),
 password:$('password').value,
+
 options:{
 emailRedirectTo:location.origin+location.pathname
 }
+
 });
 
 msg(error?error.message:'Sprawdź pocztę i potwierdź rejestrację.');
@@ -316,12 +408,14 @@ const {data,error}=await db.from('motors')
 .order('id')
 .range(from,from+499);
 
+if(user?.id!==accountId)return;
+
 if(error){
+
 msg(error.message);
 return;
-}
 
-if(user?.id!==accountId)return;
+}
 
 all.push(...data);
 
@@ -340,7 +434,11 @@ m=>m.user_id===user.id
 ).length;
 
 $('brands').textContent=new Set(
-motors.map(m=>m.producent?.trim().toLowerCase()).filter(Boolean)
+
+motors.map(
+m=>m.producent?.trim().toLowerCase()
+).filter(Boolean)
+
 ).size;
 
 render();
@@ -356,8 +454,9 @@ const hz=Number(m.czestotliwosc_hz)||50;
 
 if(!rpm||rpm<=0)return 0;
 
-const groups=[3000,1500,1000,750,600,500]
-.map(n=>Math.round(n*hz/50));
+const groups=[
+3000,1500,1000,750,600,500
+].map(n=>Math.round(n*hz/50));
 
 const nearest=groups.reduce((a,b)=>
 Math.abs(b-rpm)<Math.abs(a-rpm)?b:a
@@ -379,15 +478,21 @@ const list=motors.filter(m=>{
 if(!q)return true;
 
 const values=[
+
 ...fields.map(([id])=>m[id]),
 m.lozysko_przednie,
 m.lozysko_tylne,
 m.uwagi,
 rpmGroup(m)
+
 ];
 
 return q.split(/\s+/).every(word=>
-values.some(v=>String(v??'').toLowerCase().includes(word))
+
+values.some(v=>
+String(v??'').toLowerCase().includes(word)
+)
+
 );
 
 });
@@ -397,8 +502,10 @@ $('results').textContent=list.length;
 const root=$('motors');
 
 const opened=new Set(
+
 [...root.querySelectorAll('details[open]')]
 .map(d=>d.dataset.key)
+
 );
 
 root.replaceChildren();
@@ -406,7 +513,9 @@ root.replaceChildren();
 if(!list.length){
 
 const p=document.createElement('p');
+
 p.textContent='Brak silników spełniających kryteria.';
+
 root.append(p);
 
 return;
@@ -416,10 +525,18 @@ return;
 // SORTOWANIE
 
 list.sort((a,b)=>
+
 (a.producent?.trim().toUpperCase()||'INNI')
-.localeCompare(b.producent?.trim().toUpperCase()||'INNI','pl')
+.localeCompare(
+b.producent?.trim().toUpperCase()||'INNI','pl'
+)
+
 ||rpmGroup(b)-rpmGroup(a)
-||(a.typ||'').localeCompare(b.typ||'','pl',{numeric:true})
+
+||(a.typ||'').localeCompare(
+b.typ||'','pl',{numeric:true}
+)
+
 );
 
 // FOLDERY
@@ -429,10 +546,15 @@ const folders=new Map();
 function getFolder(m){
 
 const brand=m.producent?.trim().toUpperCase()||'INNI';
+
 const rpm=rpmGroup(m);
-const group=rpm?rpm+' obr/min':'Brak danych o obrotach';
+
+const group=rpm
+?rpm+' obr/min'
+:'Brak danych o obrotach';
 
 const brandKey=JSON.stringify([brand]);
+
 const groupKey=JSON.stringify([brand,rpm]);
 
 if(!folders.has(brand)){
@@ -442,16 +564,19 @@ const title=document.createElement('summary');
 
 folder.className='brandFolder';
 folder.dataset.key=brandKey;
+
 folder.open=Boolean(q)||opened.has(brandKey);
 
 folder.append(title);
 root.append(folder);
 
 folders.set(brand,{
+
 element:folder,
 title:title,
 count:0,
 subfolders:new Map()
+
 });
 
 }
@@ -459,7 +584,9 @@ subfolders:new Map()
 const parent=folders.get(brand);
 
 parent.count++;
-parent.title.textContent='📁 '+brand+' ('+parent.count+')';
+
+parent.title.textContent=
+'📁 '+brand+' ('+parent.count+')';
 
 if(!parent.subfolders.has(group)){
 
@@ -468,15 +595,19 @@ const title=document.createElement('summary');
 
 sub.className='rpmFolder';
 sub.dataset.key=groupKey;
+
 sub.open=Boolean(q)||opened.has(groupKey);
 
 sub.append(title);
+
 parent.element.append(sub);
 
 parent.subfolders.set(group,{
+
 element:sub,
 title:title,
 count:0
+
 });
 
 }
@@ -484,7 +615,9 @@ count:0
 const sub=parent.subfolders.get(group);
 
 sub.count++;
-sub.title.textContent='📂 '+group+' ('+sub.count+')';
+
+sub.title.textContent=
+'📂 '+group+' ('+sub.count+')';
 
 return sub.element;
 
@@ -495,9 +628,11 @@ return sub.element;
 for(const m of list){
 
 const card=document.createElement('article');
+
 card.className='motor';
 
 const title=document.createElement('h3');
+
 title.textContent='⚙ '+m.typ;
 
 card.append(title);
@@ -517,9 +652,11 @@ card.append(p);
 // ŁOŻYSKA
 
 const bearings=document.createElement('div');
+
 bearings.className='bearings';
 
 const bearingTitle=document.createElement('h4');
+
 bearingTitle.textContent='⚙ Łożyska';
 
 const front=document.createElement('p');
@@ -541,7 +678,9 @@ card.append(bearings);
 if(m.uwagi){
 
 const p=document.createElement('p');
+
 p.textContent='Uwagi: '+m.uwagi;
+
 card.append(p);
 
 }
@@ -581,37 +720,63 @@ const actions=document.createElement('div');
 const edit=document.createElement('button');
 
 edit.textContent='✏ Edytuj';
+
 edit.onclick=()=>openEditor(m);
 
 const del=document.createElement('button');
 
-del.textContent='Usuń';
+del.textContent='🗑 Usuń';
+
 del.className='danger';
 
 del.onclick=async()=>{
 
-if(!confirm('Usunąć ten wpis?'))return;
+if(!confirm('Czy na pewno usunąć silnik?'))return;
+
 if(!user)return;
 
-const {error}=await db.from('motors')
-.delete()
-.eq('id',m.id)
-.eq('user_id',user.id);
+del.disabled=true;
 
-if(error){
+try{
+
+const {data,error}=await db.from('motors')
+
+.delete()
+
+.eq('id',m.id)
+
+.eq('user_id',user.id)
+
+.select('id');
+
+if(error)throw error;
+
+if(!data?.length){
+
+msg('Nie usunięto silnika. Sprawdź uprawnienia w Supabase.');
+
+return;
+
+}
+
+msg('Silnik został usunięty.');
+
+await load();
+
+}catch(error){
 
 msg(error.message);
 
-}else{
+}finally{
 
-msg('Usunięto wpis.');
-await load();
+del.disabled=false;
 
 }
 
 };
 
 actions.append(edit,del);
+
 card.append(actions);
 
 }
@@ -636,21 +801,49 @@ $('editorTitle').textContent=m
 
 for(const [id] of fields){
 
-$(id).value=m?.[id]??
+const value=m?.[id]??
 (id==='czestotliwosc_hz'?50:'');
+
+const element=$(id);
+
+if(element.tagName==='SELECT'){
+
+for(const option of [...element.options]){
+
+if(option.value&&!choices[id].includes(option.value)){
+option.remove();
+}
+
+}
+
+if(value&&! [...element.options].some(
+o=>o.value===String(value)
+)){
+
+element.add(new Option(value,value));
+
+}
+
+}
+
+element.value=value;
 
 }
 
 $('lozysko_przednie').value=m?.lozysko_przednie??'';
+
 $('lozysko_tylne').value=m?.lozysko_tylne??'';
 
 $('uwagi').value=m?.uwagi??'';
+
 $('zdjecie_url').value=m?.zdjecie_url??'';
 
 $('editor').classList.remove('hidden');
 
 $('editor').scrollIntoView({
+
 behavior:'smooth'
+
 });
 
 }
@@ -681,7 +874,8 @@ $('lozysko_przednie').value.trim()||null;
 payload.lozysko_tylne=
 $('lozysko_tylne').value.trim()||null;
 
-payload.uwagi=$('uwagi').value.trim();
+payload.uwagi=
+$('uwagi').value.trim();
 
 payload.zdjecie_url=
 $('zdjecie_url').value.trim()||null;
@@ -689,6 +883,7 @@ $('zdjecie_url').value.trim()||null;
 if(!payload.typ){
 
 msg('Podaj typ silnika.');
+
 return;
 
 }
@@ -698,6 +893,7 @@ $('save').disabled=true;
 try{
 
 const query=editing
+
 ?db.from('motors')
 .update(payload)
 .eq('id',editing)
@@ -705,15 +901,20 @@ const query=editing
 
 :db.from('motors')
 .insert({
+
 ...payload,
 user_id:user.id
+
 });
 
-const {error}=await query;
+const {data,error}=await query.select('id');
 
-if(error){
+if(error)throw error;
 
-msg(error.message);
+if(!data?.length){
+
+msg('Nie zapisano silnika. Sprawdź uprawnienia.');
+
 return;
 
 }
@@ -749,6 +950,7 @@ $('refresh').onclick=load;
 $('cancel').onclick=()=>{
 
 editing=null;
+
 $('editor').classList.add('hidden');
 
 };
@@ -756,6 +958,7 @@ $('editor').classList.add('hidden');
 $('expandAll').onclick=()=>{
 
 document.querySelectorAll('#motors details')
+
 .forEach(d=>d.open=true);
 
 };
@@ -763,6 +966,7 @@ document.querySelectorAll('#motors details')
 $('collapseAll').onclick=()=>{
 
 document.querySelectorAll('#motors details')
+
 .forEach(d=>d.open=false);
 
 };
@@ -771,7 +975,20 @@ document.querySelectorAll('#motors details')
 
 db.auth.onAuthStateChange((event,session)=>{
 
+const previousId=user?.id;
+
 user=session?.user??null;
+
+if(previousId!==user?.id){
+
+motors=[];
+editing=null;
+
+$('motors').replaceChildren();
+
+$('editor').classList.add('hidden');
+
+}
 
 $('auth').classList.toggle('hidden',!!user);
 
@@ -783,19 +1000,11 @@ if(user){
 
 setTimeout(load,0);
 
-}else{
-
-motors=[];
-editing=null;
-
-$('motors').replaceChildren();
-
-$('editor').classList.add('hidden');
-
 }
 
 });
 
 </script>
+
 </body>
 </html>
