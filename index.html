@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101827">
-<title>MotorBase PRO 2.2</title>
+<title>MotorBase PRO 2.3</title>
 
 <style>
 *{box-sizing:border-box}
@@ -111,7 +111,7 @@ margin:14px 0
 <body>
 
 <header>
-<h1>⚙ MotorBase PRO 2.2</h1>
+<h1>⚙ MotorBase PRO 2.3</h1>
 <small>Profesjonalna baza silników elektrycznych</small>
 </header>
 
@@ -170,6 +170,19 @@ Wyniki wyszukiwania
 
 <input id="search" placeholder="🔍 Typ, producent, moc, obroty, łożysko...">
 
+<div class="grid" id="filters">
+<label>Producent<select id="fBrand"><option value="">Wszyscy</option></select></label>
+<label>Moc (kW)<input id="fPower" type="number" step="any"></label>
+<label>Grupa obrotów<select id="fRpm"><option value="">Wszystkie</option></select></label>
+<label>Liczba żłobków<input id="fSlots" type="number"></label>
+<label>Drut nawojowy<input id="fWire"></label>
+<label>Łożysko<input id="fBearing"></label>
+</div>
+<button id="favOnly" class="secondary">☆ Ulubione: wszystkie</button>
+<button id="resetFilters" class="secondary">Wyczyść filtry</button>
+<button id="historyBtn" class="secondary">Historia moich zmian</button>
+<button id="backupBtn" class="secondary">Eksport moich danych JSON</button>
+<dialog id="historyDialog" style="max-width:90vw;max-height:80vh;width:700px;background:#111c30;color:white;border:1px solid #38bdf8"><button id="closeHistory">Zamknij</button><div id="historyList"></div><button id="moreHistory">Więcej</button></dialog>
 <button id="add">＋ Dodaj silnik</button>
 <button id="refresh" class="secondary">Odśwież bazę</button>
 
@@ -230,7 +243,7 @@ Przed wykorzystaniem wymagają sprawdzenia przez wykwalifikowanego specjalistę.
 </main>
 
 <footer>
-MotorBase PRO © 2026 | Wersja 2.2
+MotorBase PRO © 2026 | Wersja 2.3
 </footer>
 
 <dialog id="photoDialog"><button id="closePhoto" type="button">Zamknij</button><img id="largePhoto" alt="Zdjęcie silnika"></dialog>
@@ -248,6 +261,18 @@ const msg=text=>$('message').textContent=text;
 
 let user=null;
 let motors=[];
+let favorites=new Set(), onlyFavorites=false, favoritesReady=false, historyOffset=0;
+const norm=v=>String(v??'').trim().toLowerCase();
+const filterIds=['fBrand','fPower','fRpm','fSlots','fWire','fBearing'];
+function filterOptions(id,values){const el=$(id),old=el.value;el.replaceChildren(new Option('Wszystkie',''));for(const v of values)el.add(new Option(v,v));el.value=values.includes(old)?old:'';}
+async function loadFavorites(accountId){let all=[];for(let i=0;;i+=500){const {data,error}=await db.from('motor_favorites').select('motor_id').eq('user_id',accountId).order('motor_id').range(i,i+499);if(user?.id!==accountId)return;if(error){favoritesReady=false;msg(error.message);return;}all.push(...data);if(data.length<500)break;}favorites=new Set(all.map(x=>String(x.motor_id)));favoritesReady=true;}
+async function toggleFavorite(m,b){if(!user||!favoritesReady)return;const uid=user.id,id=String(m.id);b.disabled=true;try{const result=favorites.has(id)?await db.from('motor_favorites').delete().eq('user_id',uid).eq('motor_id',id):await db.from('motor_favorites').insert({user_id:uid,motor_id:id});if(result.error)throw result.error;if(user?.id!==uid)return;if(favorites.has(id))favorites.delete(id);else favorites.add(id);render();}catch(e){msg(e.message);}finally{b.disabled=false;}}
+async function historyPage(reset=false){if(!user)return;const uid=user.id;if(reset){historyOffset=0;$('historyList').replaceChildren();}const b=$('moreHistory');b.disabled=true;try{const {data,error}=await db.from('motor_history').select('*').eq('user_id',uid).order('id',{ascending:false}).range(historyOffset,historyOffset+49);if(error)throw error;if(user?.id!==uid)return;for(const h of data){const d=document.createElement('details'),t=document.createElement('summary'),pre=document.createElement('pre');t.textContent=new Date(h.created_at).toLocaleString('pl-PL')+' — '+({INSERT:'Dodano',UPDATE:'Zmieniono',DELETE:'Usunięto'}[h.action]||h.action)+' — '+(h.new_data?.typ||h.old_data?.typ||h.motor_id);pre.style.whiteSpace='pre-wrap';pre.textContent=JSON.stringify({przed:h.old_data,po:h.new_data},null,2);d.append(t,pre);$('historyList').append(d);}if(reset&&!data.length)$('historyList').textContent='Brak historii.';historyOffset+=data.length;b.hidden=data.length<50;}catch(e){msg(e.message);$('historyList').append(document.createTextNode(e.message));}finally{b.disabled=false;}}
+$('historyBtn').onclick=()=>{$('historyDialog').showModal();historyPage(true);};$('closeHistory').onclick=()=>$('historyDialog').close();$('moreHistory').onclick=()=>historyPage();
+$('backupBtn').onclick=async()=>{if(!user)return;const uid=user.id;let rows=[];try{for(let i=0;;i+=500){const {data,error}=await db.from('motors').select('*').eq('user_id',uid).order('id').range(i,i+499);if(error)throw error;if(user?.id!==uid)return;rows.push(...data);if(data.length<500)break;}const blob=new Blob([JSON.stringify({version:'2.3',exported_at:new Date().toISOString(),motors:rows},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='motorbase-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);msg('Wyeksportowano dane. Pliki zdjęć nie są zawarte w kopii.');}catch(e){msg(e.message);}};
+for(const id of filterIds)$(id).oninput=()=>render();
+$('resetFilters').onclick=()=>{for(const id of filterIds)$(id).value='';$('search').value='';onlyFavorites=false;$('favOnly').textContent='☆ Ulubione: wszystkie';render();};
+$('favOnly').onclick=()=>{onlyFavorites=!onlyFavorites;$('favOnly').textContent=onlyFavorites?'★ Tylko ulubione':'☆ Ulubione: wszystkie';render();};
 let editing=null;
 let keptPhotos=[];
 let originalPhotos=[];
@@ -450,6 +475,9 @@ from+=500;
 }
 
 motors=all;
+await loadFavorites(accountId);if(user?.id!==accountId)return;
+filterOptions('fBrand',[...new Set(motors.map(m=>norm(m.producent)).filter(Boolean))].sort());
+filterOptions('fRpm',[...new Set(motors.map(m=>String(rpmGroup(m))))].sort((a,b)=>Number(b)-Number(a)));
 
 $('total').textContent=motors.length;
 
@@ -499,6 +527,12 @@ const q=$('search').value.toLowerCase().trim();
 
 const list=motors.filter(m=>{
 
+if(onlyFavorites&&!favorites.has(String(m.id)))return false;
+if($('fBrand').value&&norm(m.producent)!==$('fBrand').value)return false;
+if($('fRpm').value&&String(rpmGroup(m))!==$('fRpm').value)return false;
+for(const [id,key] of [['fPower','moc_kw'],['fSlots','liczba_zlobkow']])if($(id).value!==''&&(m[key]==null||Number(m[key])!==Number($(id).value)))return false;
+if(!norm(m.srednica_drutu).includes(norm($('fWire').value)))return false;
+if(!norm(m.lozysko_przednie).includes(norm($('fBearing').value))&&!norm(m.lozysko_tylne).includes(norm($('fBearing').value)))return false;
 if(!q)return true;
 
 const values=[
@@ -660,6 +694,8 @@ const title=document.createElement('h3');
 title.textContent='⚙ '+m.typ;
 
 card.append(title);
+const fav=document.createElement('button');fav.className='secondary';fav.textContent=favorites.has(String(m.id))?'★ Usuń z ulubionych':'☆ Dodaj do ulubionych';fav.disabled=!favoritesReady;fav.onclick=()=>toggleFavorite(m,fav);
+const copy=document.createElement('button');copy.className='secondary';copy.textContent='Kopiuj dane';copy.onclick=()=>openEditor({...m,id:null,zdjecia:[],zdjecie_url:null});card.append(fav,copy);
 
 for(const [id,label] of fields){
 
@@ -825,7 +861,7 @@ $('motorForm').reset();
 originalPhotos=photoPaths(m);keptPhotos=[...originalPhotos];editPhotos();
 
 $('editorTitle').textContent=m
-?'Edytuj silnik'
+?(m.id?'Edytuj silnik':'Kopiuj silnik – nowy wpis')
 :'Dodaj silnik';
 
 for(const [id] of fields){
@@ -917,6 +953,8 @@ return;
 
 }
 
+const duplicate=motors.find(m=>m.id!==editing&&norm(m.typ)===norm(payload.typ)&&norm(m.producent)===norm(payload.producent));
+if(duplicate&&!confirm('Podobny silnik jest już w bazie: '+duplicate.typ+'. Zapisać mimo to?'))return;
 const files=[...$('photoFiles').files];
 if(files.some(f=>!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>10*1024*1024)){msg('Wybierz JPG, PNG lub WEBP do 10 MB.');return;}
 const owner=user.id;const target=editing;const retained=[...keptPhotos];const removed=originalPhotos.filter(p=>!retained.includes(p));
@@ -1024,7 +1062,7 @@ user=session?.user??null;
 
 if(previousId!==user?.id){
 
-motors=[];
+motors=[];favorites=new Set();favoritesReady=false;onlyFavorites=false;$('favOnly').textContent='☆ Ulubione: wszystkie';$('historyList').replaceChildren();if($('historyDialog').open)$('historyDialog').close();
 editing=null;
 
 $('motors').replaceChildren();
