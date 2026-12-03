@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101827">
-<title>Dane Nawojowe Silników Elektrycznych</title>
+<title>MotorBase PRO 4.3</title>
 
 <style>
 *{box-sizing:border-box}
@@ -139,13 +139,14 @@ body{background-image:linear-gradient(rgba(99,160,210,.035) 1px,transparent 1px)
 @media(max-width:760px){.hero{padding-right:25%;min-height:180px}.hero .motorArt{width:42%;opacity:.45;right:0}.pageHeading{padding-right:115px}.dashClock strong{font-size:19px}.dashClock small{font-size:10px}.stat{padding:14px;min-height:120px}.stat strong{font-size:32px}.stat .navIcon{width:18px;height:18px;right:10px;top:10px}.globalSearch button{padding:10px 14px}}@media(prefers-reduced-motion:reduce){.quickTiles button{transition:none}.quickTiles button:hover{transform:none}}
 
 .coilFolders{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.coilEntry{border:1px solid var(--edge);border-radius:16px;padding:14px;margin:10px 0;background:var(--surface)}.coilEntry p{margin:8px 0}.coilEntry button{margin:4px 6px 0 0}.quickTiles button[data-view=coils]{--tile:#a78bfa}@media(max-width:760px){.coilFolders{grid-template-columns:1fr}}
+body.guest [data-view="add"],body.guest [data-view="scan"],body.guest [data-view="favorites"],body.guest [data-view="history"],body.guest #add,body.guest #favOnly,body.guest #historyBtn,body.guest #backupBtn,body.guest #excelTemplate,body.guest #excelFile,body.guest label[for="excelFile"],body.guest #excelImport,body.guest #coilForm,body.guest #coilHeading,body.guest #logout{display:none!important}
 </style>
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"></head>
 
 <body>
 
 <header><button id="menuToggle" class="secondary" aria-label="Menu" aria-expanded="false">☰</button><div class="brandHead">
-<h1>MotorBase PRO 4.2</h1>
+<h1>MotorBase PRO 4.3</h1>
 <small>Profesjonalna baza silników elektrycznych</small>
 </div><button id="themeBtn" class="secondary">Tryb jasny / ciemny</button><button id="installBtn">Zainstaluj aplikację</button><p id="installInfo" role="status"></p></header>
 
@@ -155,7 +156,7 @@ body{background-image:linear-gradient(rgba(99,160,210,.035) 1px,transparent 1px)
 
 <section id="auth" class="panel">
 
-<h2>Logowanie do aplikacji</h2>
+<h2>Logowanie do aplikacji</h2><button id="guestEnter" type="button">Wejdź bez logowania</button><p>Tryb gościa – tylko odczyt.</p>
 
 <label>Adres e-mail</label>
 <input id="email" type="email" autocomplete="email" placeholder="Twój e-mail">
@@ -169,18 +170,18 @@ body{background-image:linear-gradient(rgba(99,160,210,.035) 1px,transparent 1px)
 </section>
 
 <section id="app" class="hidden">
-<aside id="sideNav"><div class="navBrand"><img src="./icon-192.png" alt=""><span>MOTORBASE <small>INDUSTRIAL LUXURY / PRO</small></span></div><button id="collapseNav" class="secondary" title="Zwiń lub rozwiń menu" aria-label="Zwiń lub rozwiń menu">⇔</button><nav aria-label="Menu główne">
-<button data-view="home" data-icon="▦">Pulpit</button><button data-view="catalog" data-icon="▤">Baza silników</button><button data-view="add" data-icon="＋">Dodaj silnik</button><button data-view="scan" data-icon="◎">Skanuj tabliczkę</button><button data-view="favorites" data-icon="☆">Ulubione</button><button data-view="docs" data-icon="▧">Dokumentacja i Excel</button><button data-view="history" data-icon="◷">Historia zmian</button><button data-view="coils">Cewki luzowników</button><button data-view="account" data-icon="⚙">Moje konto</button></nav><small class="navFoot">MotorBase PRO • 4.2</small></aside>
+<aside id="sideNav"><div class="navBrand"><img src="./icon-192.png" alt=""><span>MOTORBASE PRO <small>BAZA DANYCH NAWOJOWYCH</small></span></div><button id="collapseNav" class="secondary" title="Zwiń lub rozwiń menu" aria-label="Zwiń lub rozwiń menu">⇔</button><nav aria-label="Menu główne">
+<button data-view="home" data-icon="▦">Pulpit</button><button data-view="catalog" data-icon="▤">Baza silników</button><button data-view="add" data-icon="＋">Dodaj silnik</button><button data-view="scan" data-icon="◎">Skanuj tabliczkę</button><button data-view="favorites" data-icon="☆">Ulubione</button><button data-view="docs" data-icon="▧">Dokumentacja i Excel</button><button data-view="history" data-icon="◷">Historia zmian</button><button data-view="coils">Cewki luzowników</button><button data-view="account" data-icon="⚙">Moje konto</button></nav><small class="navFoot">MotorBase PRO • 4.3</small></aside>
 <nav class="mobileNav" aria-label="Szybkie menu"><button data-view="home">Pulpit</button><button data-view="catalog">Baza</button><button data-view="add">Dodaj</button><button data-view="favorites">Ulubione</button><button data-view="account">Konto</button></nav><div id="workspace"><div class="pageHeading"><small>WORKSPACE / MOTORBASE</small><h2 id="viewTitle">Pulpit</h2><div class="dashClock"><strong id="clockTime"></strong><small id="clockDate"></small></div></div>
 <div id="accountView" class="view hidden">
 
 <div class="panel">
-<small>Zalogowany użytkownik</small>
+<small id="accountLabel">Zalogowany użytkownik</small><button id="guestLogin" class="hidden">Zaloguj się lub załóż konto</button>
 <div class="profileAvatar" id="avatar">M</div><p id="account"></p><label>Kolor akcentu<select id="accentChoice"><option value="blue">Niebieski</option><option value="teal">Turkusowy</option><option value="violet">Fioletowy</option></select></label>
 <button id="logout" class="secondary">Wyloguj</button>
 </div>
 
-</div><div id="homeView" class="view"><div class="hero"><small>INDUSTRIAL LUXURY / 4.2</small><h3>Dane Nawojowe Silników Elektrycznych.</h3><p>Inteligentny katalog silników i dokumentacji.</p><svg class="motorArt" viewBox="0 0 420 250" aria-hidden="true"><defs><linearGradient id="mbMetal" x2="0" y2="1"><stop stop-color="#92c8e8"/><stop offset=".35" stop-color="#355b80"/><stop offset="1" stop-color="#10253e"/></linearGradient><radialGradient id="mbGlow"><stop stop-color="#38bdf8" stop-opacity=".35"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></radialGradient></defs><ellipse cx="230" cy="130" rx="190" ry="120" fill="url(#mbGlow)"/><ellipse cx="220" cy="218" rx="145" ry="12" fill="#071322" opacity=".55"/><path d="M108 175h35l-8 38H80v-12z M248 175h34l24 38h-65z" fill="#294866" stroke="#729abd"/><rect x="100" y="65" width="185" height="132" rx="30" fill="url(#mbMetal)" stroke="#81b5da" stroke-width="2"/><path d="M120 74v105q0 12 12 12" stroke="#76a9d0" stroke-width="5" opacity=".65"/><path d="M135 74v105q0 12 12 12" stroke="#76a9d0" stroke-width="5" opacity=".65"/><path d="M150 74v105q0 12 12 12" stroke="#76a9d0" stroke-width="5" opacity=".65"/><path d="M165 74v105q0 12 12 12" stroke="#76a9d0" stroke-width="5" opacity=".65"/><path d="M180 74v105q0 12 12 12" stroke="#76a9d0" stroke-width="5" opacity=".65"/><path d="M195 74v105q0 12 12 12" stroke="#76a9d0" stroke-width="5" opacity=".65"/><path d="M210 74v105q0 12 12 12" stroke="#76a9d0" stroke-width="5" opacity=".65"/><path d="M225 74v105q0 12 12 12" stroke="#76a9d0" stroke-width="5" opacity=".65"/><path d="M240 74v105q0 12 12 12" stroke="#76a9d0" stroke-width="5" opacity=".65"/><ellipse cx="282" cy="131" rx="47" ry="67" fill="url(#mbMetal)" stroke="#8ac6ef" stroke-width="3"/><ellipse cx="282" cy="131" rx="34" ry="49" fill="#1a3856" stroke="#6e9fc5" stroke-width="2"/><ellipse cx="282" cy="131" rx="17" ry="24" fill="#89a9c2"/><path d="M282 119h65q15 12 0 24h-65z" fill="url(#mbMetal)" stroke="#a5d6ef"/><ellipse cx="347" cy="131" rx="7" ry="12" fill="#b4d7e9"/><rect x="145" y="38" width="86" height="39" rx="6" fill="url(#mbMetal)" stroke="#8bb9d8"/><path d="M150 45h75" stroke="#a9d9f5"/><path d="M91 83q-24 48 0 95" fill="none" stroke="#65a7d6" stroke-width="8"/><path d="M60 224h320" stroke="#38bdf8" opacity=".35"/></svg></div><form id="globalSearch" class="globalSearch"><input id="globalQuery" aria-label="Wyszukaj silnik" placeholder="Wyszukaj typ, producenta, moc lub łożysko…"><button type="submit">Szukaj</button></form><div class="grid stats">
+</div><div id="homeView" class="view"><div class="hero"><small>INDUSTRIAL LUXURY / 4.3</small><h3>Dane Nawojowe Silników Elektrycznych</h3><p>Inteligentny katalog silników i dokumentacji.</p><svg class="motorArt" viewBox="0 0 420 250" aria-hidden="true"><defs><linearGradient id="mbMetal" x2="0" y2="1"><stop stop-color="#92c8e8"/><stop offset=".35" stop-color="#355b80"/><stop offset="1" stop-color="#10253e"/></linearGradient><radialGradient id="mbGlow"><stop stop-color="#38bdf8" stop-opacity=".35"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></radialGradient></defs><ellipse cx="230" cy="130" rx="190" ry="120" fill="url(#mbGlow)"/><ellipse cx="220" cy="218" rx="145" ry="12" fill="#071322" opacity=".55"/><path d="M108 175h35l-8 38H80v-12z M248 175h34l24 38h-65z" fill="#294866" stroke="#729abd"/><rect x="100" y="65" width="185" height="132" rx="30" fill="url(#mbMetal)" stroke="#81b5da" stroke-width="2"/><path d="M120 74v105q0 12 12 12" stroke="#76a9d0" stroke-width="5" opacity=".65"/><path d="M135 74v105q0 12 12 12" stroke="#76a9d0" stroke-width="5" opacity=".65"/><path d="M150 74v105q0 12 12 12" stroke="#76a9d0" stroke-width="5" opacity=".65"/><path d="M165 74v105q0 12 12 12" stroke="#76a9d0" stroke-width="5" opacity=".65"/><path d="M180 74v105q0 12 12 12" stroke="#76a9d0" stroke-width="5" opacity=".65"/><path d="M195 74v105q0 12 12 12" stroke="#76a9d0" stroke-width="5" opacity=".65"/><path d="M210 74v105q0 12 12 12" stroke="#76a9d0" stroke-width="5" opacity=".65"/><path d="M225 74v105q0 12 12 12" stroke="#76a9d0" stroke-width="5" opacity=".65"/><path d="M240 74v105q0 12 12 12" stroke="#76a9d0" stroke-width="5" opacity=".65"/><ellipse cx="282" cy="131" rx="47" ry="67" fill="url(#mbMetal)" stroke="#8ac6ef" stroke-width="3"/><ellipse cx="282" cy="131" rx="34" ry="49" fill="#1a3856" stroke="#6e9fc5" stroke-width="2"/><ellipse cx="282" cy="131" rx="17" ry="24" fill="#89a9c2"/><path d="M282 119h65q15 12 0 24h-65z" fill="url(#mbMetal)" stroke="#a5d6ef"/><ellipse cx="347" cy="131" rx="7" ry="12" fill="#b4d7e9"/><rect x="145" y="38" width="86" height="39" rx="6" fill="url(#mbMetal)" stroke="#8bb9d8"/><path d="M150 45h75" stroke="#a9d9f5"/><path d="M91 83q-24 48 0 95" fill="none" stroke="#65a7d6" stroke-width="8"/><path d="M60 224h320" stroke="#38bdf8" opacity=".35"/></svg></div><form id="globalSearch" class="globalSearch"><input id="globalQuery" aria-label="Wyszukaj silnik" placeholder="Wyszukaj typ, producenta, moc lub łożysko…"><button type="submit">Szukaj</button></form><div class="grid stats">
 
 <div class="stat">
 Silniki w bazie
@@ -309,6 +310,9 @@ const $=id=>document.getElementById(id);
 const msg=text=>$('message').textContent=text;
 
 let user=null;
+let guest=false;
+const canRead=()=>!!user||guest;
+let readEpoch=0;
 let motors=[];
 let favorites=new Set(), onlyFavorites=false, favoritesReady=false, historyOffset=0;
 const norm=v=>String(v??'').trim().toLowerCase();
@@ -317,7 +321,7 @@ function filterOptions(id,values){const el=$(id),old=el.value;el.replaceChildren
 async function loadFavorites(accountId){let all=[];for(let i=0;;i+=500){const {data,error}=await db.from('motor_favorites').select('motor_id').eq('user_id',accountId).order('motor_id').range(i,i+499);if(user?.id!==accountId)return;if(error){favoritesReady=false;msg(error.message);return;}all.push(...data);if(data.length<500)break;}favorites=new Set(all.map(x=>String(x.motor_id)));favoritesReady=true;}
 async function toggleFavorite(m,b){if(!user||!favoritesReady)return;const uid=user.id,id=String(m.id);b.disabled=true;try{const result=favorites.has(id)?await db.from('motor_favorites').delete().eq('user_id',uid).eq('motor_id',id):await db.from('motor_favorites').insert({user_id:uid,motor_id:id});if(result.error)throw result.error;if(user?.id!==uid)return;if(favorites.has(id))favorites.delete(id);else favorites.add(id);render();}catch(e){msg(e.message);}finally{b.disabled=false;}}
 async function historyPage(reset=false){if(!user)return;const uid=user.id;if(reset){historyOffset=0;$('historyList').replaceChildren();}const b=$('moreHistory');b.disabled=true;try{const {data,error}=await db.from('motor_history').select('*').eq('user_id',uid).order('id',{ascending:false}).range(historyOffset,historyOffset+49);if(error)throw error;if(user?.id!==uid)return;for(const h of data){const d=document.createElement('details'),t=document.createElement('summary'),pre=document.createElement('pre');t.textContent=new Date(h.created_at).toLocaleString('pl-PL')+' — '+({INSERT:'Dodano',UPDATE:'Zmieniono',DELETE:'Usunięto'}[h.action]||h.action)+' — '+(h.new_data?.typ||h.old_data?.typ||h.motor_id);pre.style.whiteSpace='pre-wrap';pre.textContent=JSON.stringify({przed:h.old_data,po:h.new_data},null,2);d.append(t,pre);$('historyList').append(d);}if(reset&&!data.length)$('historyList').textContent='Brak historii.';historyOffset+=data.length;b.hidden=data.length<50;}catch(e){msg(e.message);$('historyList').append(document.createTextNode(e.message));}finally{b.disabled=false;}}
-$('historyBtn').onclick=()=>{$('historyDialog').showModal();historyPage(true);};$('closeHistory').onclick=()=>$('historyDialog').close();$('moreHistory').onclick=()=>historyPage();
+$('historyBtn').onclick=()=>{if(!user)return;$('historyDialog').showModal();historyPage(true);};$('closeHistory').onclick=()=>$('historyDialog').close();$('moreHistory').onclick=()=>historyPage();
 $('backupBtn').onclick=async()=>{if(!user)return;const uid=user.id;let rows=[];try{for(let i=0;;i+=500){const {data,error}=await db.from('motors').select('*').eq('user_id',uid).order('id').range(i,i+499);if(error)throw error;if(user?.id!==uid)return;rows.push(...data);if(data.length<500)break;}const blob=new Blob([JSON.stringify({version:'3.0',exported_at:new Date().toISOString(),motors:rows},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='motorbase-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);msg('Wyeksportowano dane. Pliki zdjęć nie są zawarte w kopii.');}catch(e){msg(e.message);}};
 for(const id of filterIds)$(id).oninput=()=>render();
 $('resetFilters').onclick=()=>{for(const id of filterIds)$(id).value='';$('search').value='';onlyFavorites=false;$('favOnly').textContent='☆ Ulubione: wszystkie';render();};
@@ -491,9 +495,9 @@ msg(error?error.message:'Wylogowano.');
 
 async function load(){
 
-if(!user)return;
+if(!canRead())return;
 
-const accountId=user.id;
+const accountId=user?.id;const epoch=++readEpoch;
 
 let all=[];
 let from=0;
@@ -506,7 +510,7 @@ const {data,error}=await db.from('motors')
 .order('id')
 .range(from,from+499);
 
-if(user?.id!==accountId)return;
+if(!canRead()||epoch!==readEpoch||user?.id!==accountId)return;
 
 if(error){
 
@@ -524,14 +528,14 @@ from+=500;
 }
 
 motors=all;
-await loadFavorites(accountId);if(user?.id!==accountId)return;
+if(user)await loadFavorites(accountId);if(!canRead()||epoch!==readEpoch||user?.id!==accountId)return;
 filterOptions('fBrand',[...new Set(motors.map(m=>norm(m.producent)).filter(Boolean))].sort());
 filterOptions('fRpm',[...new Set(motors.map(m=>String(rpmGroup(m))))].sort((a,b)=>Number(b)-Number(a)));
 
 $('total').textContent=motors.length;
 
 $('mine').textContent=motors.filter(
-m=>m.user_id===user.id
+m=>!!user&&m.user_id===user.id
 ).length;
 
 $('brands').textContent=new Set(
@@ -745,7 +749,7 @@ title.textContent='⚙ '+m.typ;
 
 card.append(title);
 const fav=document.createElement('button');fav.className='secondary';fav.textContent=favorites.has(String(m.id))?'★ Usuń z ulubionych':'☆ Dodaj do ulubionych';fav.disabled=!favoritesReady;fav.onclick=()=>toggleFavorite(m,fav);
-const copy=document.createElement('button');copy.className='secondary';copy.textContent='Kopiuj dane';copy.onclick=()=>openEditor({...m,id:null,zdjecia:[],zdjecie_url:null});card.append(fav,copy);const nb=document.createElement("button");nb.textContent="🔒 Moje notatki";nb.className="secondary";nb.onclick=()=>openNote(m);card.append(nb);
+const copy=document.createElement('button');copy.className='secondary';copy.textContent='Kopiuj dane';copy.onclick=()=>openEditor({...m,id:null,zdjecia:[],zdjecie_url:null});if(user)card.append(fav,copy);const nb=document.createElement("button");nb.textContent="🔒 Moje notatki";nb.className="secondary";nb.onclick=()=>openNote(m);if(user)card.append(nb);
 for(const [label,pdf] of [['PDF',true],['Drukuj kartę',false]]){const b=document.createElement('button');b.className='secondary';b.textContent=label;b.onclick=()=>printMotor(m,pdf);card.append(b);}
 
 const specGrid=document.createElement("div");specGrid.className="specGrid";card.append(specGrid);
@@ -905,6 +909,7 @@ getFolder(m).append(card);
 // FORMULARZ EDYCJI
 
 function openEditor(m=null){
+if(!user)return;
 if($('save').disabled)return;
 
 editing=m?.id??null;
@@ -1110,6 +1115,7 @@ document.querySelectorAll('#motors details')
 
 let currentView='home';
 function navigate(view){
+ if(!user&&["favorites","editor","add","scan","history"].includes(view))view="home";
  const catalog=view==='catalog'||view==='favorites';
  if(currentView==='editor' && view!=='editor' && $('save').disabled)return;
  if(currentView==='editor' && view!=='editor'){ $('editor').classList.add('hidden'); editing=null; scanVersion++; }
@@ -1121,16 +1127,27 @@ function navigate(view){
  document.querySelectorAll('#sideNav [data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
  $('sideNav').classList.remove('open');$('menuToggle').setAttribute('aria-expanded','false');
 }
-for(const b of document.querySelectorAll('[data-view]'))b.addEventListener('click',()=>{const v=b.dataset.view;if(v==='history'){ $('historyBtn').click();return;}if(v==='add'||v==='scan'){openEditor();if(v==='scan')$('ocrFile').scrollIntoView({block:'center'});return;}navigate(v);});
-$('menuToggle').onclick=()=>{if(!user)return;const open=$('sideNav').classList.toggle('open');$('menuToggle').setAttribute('aria-expanded',String(open));};
+for(const b of document.querySelectorAll('[data-view]'))b.addEventListener('click',()=>{const v=b.dataset.view;if(!user&&['history','add','scan','favorites'].includes(v))return;if(v==='history'){ $('historyBtn').click();return;}if(v==='add'||v==='scan'){openEditor();if(v==='scan')$('ocrFile').scrollIntoView({block:'center'});return;}navigate(v);});
+$('menuToggle').onclick=()=>{if(!canRead())return;const open=$('sideNav').classList.toggle('open');$('menuToggle').setAttribute('aria-expanded',String(open));};
 
 
 let coilEdit=null,coilEpoch=0;
 function resetCoils(){coilEpoch++;coilEdit=null;$('coilForm').reset();$('coilHeading').textContent='Dodaj cewkę';$('coilCancel').classList.add('hidden');$('coilStatus').textContent='';for(const id of ['coilLarge','coilSmall','coilLargeCount','coilSmallCount'])$(id).replaceChildren();}
 function cancelCoil(){coilEdit=null;$('coilForm').reset();$('coilHeading').textContent='Dodaj cewkę';$('coilCancel').classList.add('hidden');}
 $('coilCancel').onclick=cancelCoil;
-async function loadCoils(){const uid=user?.id;if(!uid)return;const epoch=++coilEpoch;const rows=[];$('coilStatus').textContent='Ładowanie…';try{for(let i=0;;i+=500){const {data,error}=await db.from('brake_coils').select('*').order('id').range(i,i+499);if(error)throw error;if(uid!==user?.id||epoch!==coilEpoch)return;rows.push(...data);if(data.length<500)break;}for(const [size,id,count] of [['Duży','coilLarge','coilLargeCount'],['Mały','coilSmall','coilSmallCount']]){const root=$(id),items=rows.filter(r=>r.rozmiar===size);root.replaceChildren();$(count).textContent='('+items.length+')';if(!items.length)root.textContent='Brak wpisów';for(const r of items){const card=document.createElement('article');card.className='coilEntry';const title=document.createElement('strong');title.textContent='Liczba zwojów: '+r.liczba_zwojow;const wire=document.createElement('p');wire.textContent='Średnica drutu: '+String(r.srednica_drutu).replace('.',',')+' mm';card.append(title,wire);if(r.user_id===uid){const edit=document.createElement('button');edit.type='button';edit.className='secondary';edit.textContent='Edytuj';edit.onclick=()=>{coilEdit=r.id;$('coilSize').value=r.rozmiar;$('coilTurns').value=r.liczba_zwojow;$('coilWire').value=r.srednica_drutu;$('coilHeading').textContent='Edytuj cewkę';$('coilCancel').classList.remove('hidden');$('coilForm').scrollIntoView({block:'center'});};const del=document.createElement('button');del.type='button';del.className='secondary';del.textContent='Usuń';del.onclick=async()=>{if(user?.id!==uid||!confirm('Usunąć ten wpis?'))return;del.disabled=true;try{const {data,error}=await db.from('brake_coils').delete().eq('id',r.id).eq('user_id',uid).select('id');if(error)throw error;if(!data.length)throw Error('Nie usunięto wpisu');if(user?.id===uid){if(coilEdit===r.id)cancelCoil();await loadCoils();}}catch(e){if(user?.id===uid)$('coilStatus').textContent=e.message;}finally{del.disabled=false;}};card.append(edit,del);}root.append(card);}}$('coilStatus').textContent='';}catch(e){if(uid===user?.id&&epoch===coilEpoch)$('coilStatus').textContent='Błąd: '+e.message;}}
+async function loadCoils(){const uid=user?.id;if(!canRead())return;const epoch=++coilEpoch;const rows=[];$('coilStatus').textContent='Ładowanie…';try{for(let i=0;;i+=500){const {data,error}=await db.from('brake_coils').select('*').order('id').range(i,i+499);if(error)throw error;if(uid!==user?.id||epoch!==coilEpoch)return;rows.push(...data);if(data.length<500)break;}for(const [size,id,count] of [['Duży','coilLarge','coilLargeCount'],['Mały','coilSmall','coilSmallCount']]){const root=$(id),items=rows.filter(r=>r.rozmiar===size);root.replaceChildren();$(count).textContent='('+items.length+')';if(!items.length)root.textContent='Brak wpisów';for(const r of items){const card=document.createElement('article');card.className='coilEntry';const title=document.createElement('strong');title.textContent='Liczba zwojów: '+r.liczba_zwojow;const wire=document.createElement('p');wire.textContent='Średnica drutu: '+String(r.srednica_drutu).replace('.',',')+' mm';card.append(title,wire);if(user&&r.user_id===uid){const edit=document.createElement('button');edit.type='button';edit.className='secondary';edit.textContent='Edytuj';edit.onclick=()=>{coilEdit=r.id;$('coilSize').value=r.rozmiar;$('coilTurns').value=r.liczba_zwojow;$('coilWire').value=r.srednica_drutu;$('coilHeading').textContent='Edytuj cewkę';$('coilCancel').classList.remove('hidden');$('coilForm').scrollIntoView({block:'center'});};const del=document.createElement('button');del.type='button';del.className='secondary';del.textContent='Usuń';del.onclick=async()=>{if(user?.id!==uid||!confirm('Usunąć ten wpis?'))return;del.disabled=true;try{const {data,error}=await db.from('brake_coils').delete().eq('id',r.id).eq('user_id',uid).select('id');if(error)throw error;if(!data.length)throw Error('Nie usunięto wpisu');if(user?.id===uid){if(coilEdit===r.id)cancelCoil();await loadCoils();}}catch(e){if(user?.id===uid)$('coilStatus').textContent=e.message;}finally{del.disabled=false;}};card.append(edit,del);}root.append(card);}}$('coilStatus').textContent='';}catch(e){if(uid===user?.id&&epoch===coilEpoch)$('coilStatus').textContent='Błąd: '+e.message;}}
 $('coilForm').onsubmit=async e=>{e.preventDefault();const uid=user?.id;if(!uid)return;const turns=Number($('coilTurns').value),raw=$('coilWire').value.trim().replace(',','.'),wire=Number(raw),size=$('coilSize').value;if(!Number.isInteger(turns)||turns<1||turns>2147483647||!/^\d+(?:\.\d+)?$/.test(raw)||!Number.isFinite(wire)||wire<=0)return $('coilStatus').textContent='Wpisz poprawne dodatnie wartości.';const b=$('coilSave'),id=coilEdit;b.disabled=true;try{const payload={rozmiar:size,liczba_zwojow:turns,srednica_drutu:wire};const q=id?db.from('brake_coils').update(payload).eq('id',id).eq('user_id',uid):db.from('brake_coils').insert({...payload,user_id:uid});const {data,error}=await q.select('id');if(error)throw error;if(!data.length)throw Error('Nie zapisano wpisu');if(user?.id===uid){cancelCoil();await loadCoils();if(user?.id===uid)$('coilStatus').textContent='Zapisano.';}}catch(e){if(user?.id===uid)$('coilStatus').textContent='Błąd: '+e.message;}finally{b.disabled=false;}};
+
+function syncAccess(){
+ document.body.classList.toggle('guest',guest&&!user);
+ $('auth').classList.toggle('hidden',canRead());
+ $('app').classList.toggle('hidden',!canRead());
+ $('account').textContent=user?.email??'Gość – tylko odczyt';
+ $('accountLabel').textContent=user?'Zalogowany użytkownik':'Tryb gościa';
+ $('guestLogin').classList.toggle('hidden',!guest||!!user);
+}
+$('guestEnter').onclick=()=>{if(user)return;guest=true;syncAccess();navigate('home');load();};
+$('guestLogin').onclick=()=>{guest=false;readEpoch++;resetCoils();motors=[];syncAccess();navigate('home');};
 
 // OBSŁUGA SESJI
 
@@ -1139,6 +1156,7 @@ db.auth.onAuthStateChange((event,session)=>{
 const previousId=user?.id;
 
 user=session?.user??null;
+if(user)guest=false;
 
 if(previousId!==user?.id){
 
@@ -1151,14 +1169,10 @@ $('editor').classList.add('hidden');
 
 }
 
-$('auth').classList.toggle('hidden',!!user);
-
-$('app').classList.toggle('hidden',!user);
-
-$('account').textContent=user?.email??'';
+syncAccess();
 if(previousId!==user?.id)navigate('home');
 
-if(user){
+if(canRead()){
 
 setTimeout(load,0);
 
@@ -1172,7 +1186,7 @@ const excelFields=[...fields,['lozysko_przednie','Łożysko przednie','text'],['
 let excelModule;
 async function excel(){return excelModule??=import('https://cdn.jsdelivr.net/npm/xlsx@0.18.5/+esm').catch(e=>{excelModule=null;throw e;});}
 async function writeExcel(rows,name){const X=await excel();const sheet=X.utils.aoa_to_sheet([excelFields.map(f=>f[1]),...rows.map(m=>excelFields.map(([id])=>m[id]??''))]);sheet['!cols']=excelFields.map(f=>({wch:Math.max(18,f[1].length+3)}));const book=X.utils.book_new();X.utils.book_append_sheet(book,sheet,'Silniki');X.writeFile(book,name);}
-$('excelExport').onclick=async()=>{if(!user)return;try{await writeExcel(motors,'MotorBase.xlsx');}catch(e){msg('Excel: '+e.message);}};
+$('excelExport').onclick=async()=>{if(!canRead())return;try{await writeExcel(motors,'MotorBase.xlsx');}catch(e){msg('Excel: '+e.message);}};
 $('excelTemplate').onclick=async()=>{try{await writeExcel([],'MotorBase-szablon.xlsx');}catch(e){msg(e.message);}};
 $('excelImport').onclick=async()=>{const file=$('excelFile').files[0],uid=user?.id,b=$('excelImport'),report=$('importReport');if(!file||!uid){report.textContent='Wybierz plik XLSX.';return;}if(file.size>5*1024*1024){report.textContent='Maksymalny rozmiar: 5 MB.';return;}b.disabled=true;report.textContent='Sprawdzanie…';let saved=0;try{const X=await excel(),book=X.read(await file.arrayBuffer(),{type:'array',sheetRows:1002}),sheet=book.Sheets[book.SheetNames[0]],rows=X.utils.sheet_to_json(sheet,{header:1,defval:'',blankrows:false});if(rows.length>1001)throw Error('Maksymalnie 1000 wpisów na import.');const head=(rows.shift()||[]).map(norm),indexes=excelFields.map(([id,label])=>head.findIndex(h=>h===norm(id)||h===norm(label)));if(indexes[1]<0)throw Error('Brak kolumny Typ silnika. Użyj szablonu.');const existing=new Set();for(let i=0;;i+=500){const {data,error}=await db.from('motors').select('typ,producent').order('id').range(i,i+499);if(error)throw error;for(const m of data)existing.add(JSON.stringify([norm(m.producent),norm(m.typ)]));if(data.length<500)break;}const valid=[],errors=[];let duplicates=0;for(const [i,row] of rows.entries()){if(row.every(v=>v===''))continue;const m={user_id:uid};let bad='';for(const [j,[id,label,type]] of excelFields.entries()){if(indexes[j]<0)continue;const v=String(row[indexes[j]]??'').trim();if(!v){m[id]=null;continue;}if(type==='number'){const n=Number(v.replace(',','.'));if(!Number.isFinite(n)||n<0||(['obroty','liczba_zlobkow','liczba_zwojow','liczba_drutow','liczba_obwodow'].includes(id)&&(!Number.isInteger(n)||n>2147483647))){bad=label;break;}m[id]=n;}else{m[id]=v;if(id==='zdjecie_url'){try{if(new URL(v).protocol!=='https:')throw Error();}catch{bad=label;break;}}}}if(bad||!m.typ){errors.push('Wiersz danych '+(i+1)+': '+(bad||'brak typu'));continue;}const key=JSON.stringify([norm(m.producent),norm(m.typ)]);if(existing.has(key)){duplicates++;continue;}existing.add(key);valid.push(m);}const summary=`Poprawne: ${valid.length}; duplikaty: ${duplicates}; błędne: ${errors.length}`;report.textContent=summary+'\n'+errors.join('\n');if(!valid.length||!confirm(summary+'\nDodać poprawne wpisy?'))return;for(let i=0;i<valid.length;i+=50){if(user?.id!==uid)throw Error('Zmieniono sesję.');const batch=valid.slice(i,i+50);const {data,error}=await db.from('motors').insert(batch).select('id');if(error)throw error;saved+=data.length;}report.textContent+='\nZapisano: '+saved;await load();}catch(e){report.textContent+='\nBłąd: '+e.message+'; zapisano wcześniej: '+saved;}finally{b.disabled=false;}};
 async function printMotor(m,pdf){const w=window.open('','_blank');if(!w){msg('Zezwól na wyskakujące okna.');return;}try{w.opener=null;const d=w.document;d.title='MotorBase - '+m.typ;const style=d.createElement('style');style.textContent='@page{size:A4;margin:15mm}body{font:14px Arial;color:#172334;margin:20px}h1{color:#145c85}table{width:100%;border-collapse:collapse}td{padding:7px;border-bottom:1px solid #ccc;overflow-wrap:anywhere}td:first-child{width:40%;font-weight:bold}img{max-width:45%;max-height:230px;object-fit:contain;margin:8px;break-inside:avoid}tr{break-inside:avoid}@media print{button{display:none}body{margin:0}}';d.head.append(style);const add=(tag,t,parent=d.body)=>{const e=d.createElement(tag);e.textContent=t;parent.append(e);return e;};add('h1','MotorBase PRO | Karta katalogowa');add('h2',m.typ||'Silnik');const button=add('button',pdf?'Zapisz jako PDF / drukuj':'Drukuj');button.onclick=()=>w.print();const table=add('table','');for(const [id,label] of excelFields.filter(f=>f[0]!=='zdjecie_url')){const tr=add('tr','',table);add('td',label,tr);add('td',String(m[id]??'—'),tr);}add('p','Dane katalogowe niezweryfikowane. Wymagają sprawdzenia przez specjalistę.');const gallery=add('div','');const urls=[];for(const path of photoPaths(m)){const {data}=await bucket.createSignedUrl(path,600);if(data?.signedUrl)urls.push(data.signedUrl);else add('p','Zdjęcie niedostępne.',gallery);}if(m.zdjecie_url){try{const u=new URL(m.zdjecie_url);if(u.protocol==='https:')urls.push(u.href);}catch{}}await Promise.all(urls.map(url=>new Promise(resolve=>{const img=d.createElement('img');let timer=setTimeout(()=>{img.remove();add('p','Zdjęcie niedostępne.',gallery);resolve();},8000);img.onload=()=>{clearTimeout(timer);resolve();};img.onerror=()=>{clearTimeout(timer);img.remove();add('p','Zdjęcie niedostępne.',gallery);resolve();};img.src=url;gallery.append(img);})));if(!w.closed)w.print();}catch(e){msg('Karta: '+e.message);}}
