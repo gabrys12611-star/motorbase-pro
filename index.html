@@ -5,7 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101827">
-<title>MotorBase PRO</title>
+<title>MotorBase PRO 2.0</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#101827;color:#f1f5f9;font-family:Arial,sans-serif}
@@ -24,19 +25,78 @@ button{border:0;border-radius:9px;background:#2563eb;color:white;padding:13px 18
 button.secondary{background:#334155}
 button.danger{background:#991b1b}
 button.green{background:#15803d}
+button:disabled{opacity:.5;cursor:wait}
 .motor{background:#1e293b;border:1px solid #334155;border-left:4px solid #38bdf8;padding:18px;border-radius:12px;margin:12px 0}
 .motor h3{margin:0 0 12px;color:#38bdf8}
+.motor p{margin:8px 0;overflow-wrap:anywhere}
 label{font-size:13px;color:#cbd5e1}
 .hidden{display:none!important}
 #message{white-space:pre-wrap;color:#fbbf24}
 footer{text-align:center;padding:24px;color:#64748b;font-size:12px}
 .notice{color:#cbd5e1;font-size:13px}
+
+.brandFolder{
+background:#1e293b;
+border:1px solid #334155;
+border-radius:14px;
+margin:14px 0;
+padding:14px;
+}
+
+.brandFolder > summary{
+color:#38bdf8;
+font-size:19px;
+font-weight:bold;
+cursor:pointer;
+padding:12px 6px;
+}
+
+.rpmFolder{
+background:#0f172a;
+border:1px solid #334155;
+border-radius:10px;
+margin:10px 0;
+padding:10px;
+}
+
+.rpmFolder > summary{
+color:#fbbf24;
+font-weight:bold;
+cursor:pointer;
+padding:10px;
+}
+
+summary:hover{opacity:.8}
+
+.bearings{
+background:#172337;
+border:1px solid #475569;
+border-radius:10px;
+padding:12px;
+margin:14px 0;
+}
+
+.bearings h4{
+margin:0 0 10px;
+color:#38bdf8;
+}
+
+@media(max-width:600px){
+.grid{grid-template-columns:1fr}
+.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stat{padding:14px}
+.stat strong{font-size:24px}
+.panel{padding:15px}
+.brandFolder{padding:8px}
+.rpmFolder{padding:8px}
+}
 </style>
 </head>
+
 <body>
 
 <header>
-<h1>⚙ MotorBase PRO</h1>
+<h1>⚙ MotorBase PRO 2.0</h1>
 <small>Profesjonalna baza silników elektrycznych</small>
 </header>
 
@@ -46,10 +106,13 @@ footer{text-align:center;padding:24px;color:#64748b;font-size:12px}
 
 <section id="auth" class="panel">
 <h2>Logowanie do aplikacji</h2>
+
 <label>Adres e-mail</label>
 <input id="email" type="email" autocomplete="email" placeholder="Twój e-mail">
+
 <label>Hasło</label>
 <input id="password" type="password" autocomplete="current-password" placeholder="Minimum 8 znaków">
+
 <button id="login">Zaloguj się</button>
 <button id="register" class="green">Zarejestruj się</button>
 </section>
@@ -62,7 +125,7 @@ footer{text-align:center;padding:24px;color:#64748b;font-size:12px}
 <button id="logout" class="secondary">Wyloguj</button>
 </div>
 
-<div class="grid">
+<div class="grid stats">
 <div class="stat">Silniki w bazie<strong id="total">0</strong></div>
 <div class="stat">Moje silniki<strong id="mine">0</strong></div>
 <div class="stat">Producenci<strong id="brands">0</strong></div>
@@ -71,35 +134,61 @@ footer{text-align:center;padding:24px;color:#64748b;font-size:12px}
 
 <br>
 
-<input id="search" placeholder="🔍 Typ, producent, moc, drut...">
+<input id="search" placeholder="🔍 Typ, producent, moc, obroty, łożysko...">
 
 <button id="add">＋ Dodaj silnik</button>
 <button id="refresh" class="secondary">Odśwież bazę</button>
 
 <section id="editor" class="panel hidden">
+
 <h2 id="editorTitle">Dodaj silnik</h2>
+
 <form id="motorForm">
+
 <div id="fields" class="grid"></div>
+
+<div class="bearings">
+<h4>⚙ Łożyska silnika</h4>
+
+<label>Łożysko tarczy przedniej</label>
+<input id="lozysko_przednie" placeholder="Oznaczenie łożyska przedniego">
+
+<label>Łożysko tarczy tylnej</label>
+<input id="lozysko_tylne" placeholder="Oznaczenie łożyska tylnego">
+</div>
+
 <label>Uwagi dodatkowe</label>
 <textarea id="uwagi" rows="4"></textarea>
+
 <label>Adres zdjęcia</label>
 <input id="zdjecie_url" type="url">
-<button type="submit" class="green">Zapisz silnik</button>
+
+<button id="save" type="submit" class="green">Zapisz silnik</button>
 <button type="button" id="cancel" class="secondary">Anuluj</button>
+
 </form>
 </section>
 
-<h2>Baza silników elektrycznych</h2>
-<p class="notice">Dane dodawane przez społeczność nie są automatycznie weryfikowane. Przed wykorzystaniem wymagają sprawdzenia przez wykwalifikowanego specjalistę.</p>
+<h2>📁 Katalog silników elektrycznych</h2>
+
+<p class="notice">
+Silniki są automatycznie segregowane według producentów i grup obrotów.
+Dane dodawane przez społeczność nie są automatycznie weryfikowane.
+Przed wykorzystaniem wymagają sprawdzenia przez wykwalifikowanego specjalistę.
+</p>
+
+<button id="expandAll" class="secondary">Rozwiń wszystkie</button>
+<button id="collapseAll" class="secondary">Zwiń wszystkie</button>
+
 <div id="motors"></div>
 
 </section>
-
 </main>
 
-<footer>MotorBase PRO © 2026 | Wersja 1.0</footer>
+<footer>MotorBase PRO © 2026 | Wersja 2.0</footer>
 
 <script type="module">
+
 import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
 const db = createClient(
@@ -133,197 +222,580 @@ const fields = [
 ];
 
 for(const [id,label,type] of fields){
- const box=document.createElement('div');
- const lab=document.createElement('label');
- lab.textContent=label;
- lab.htmlFor=id;
- const input=document.createElement('input');
- input.id=id;
- input.type=type;
- if(type==='number'){
- input.step=['obroty','liczba_zlobkow','liczba_zwojow','liczba_drutow','liczba_obwodow'].includes(id)?'1':'any';
- input.min='0';
- }
- if(id==='typ') input.required=true;
- box.append(lab,input);
- $('fields').append(box);
+
+const box=document.createElement('div');
+const lab=document.createElement('label');
+
+lab.textContent=label;
+lab.htmlFor=id;
+
+const input=document.createElement('input');
+
+input.id=id;
+input.type=type;
+
+if(type==='number'){
+input.step=[
+'obroty',
+'liczba_zlobkow',
+'liczba_zwojow',
+'liczba_drutow',
+'liczba_obwodow'
+].includes(id)?'1':'any';
+
+input.min='0';
 }
+
+if(id==='typ')input.required=true;
+
+box.append(lab,input);
+$('fields').append(box);
+
+}
+
+// LOGOWANIE
 
 $('login').onclick=async()=>{
- const {error}=await db.auth.signInWithPassword({
- email:$('email').value.trim(),
- password:$('password').value
- });
- msg(error?error.message:'Zalogowano pomyślnie.');
+
+const {error}=await db.auth.signInWithPassword({
+email:$('email').value.trim(),
+password:$('password').value
+});
+
+msg(error?error.message:'Zalogowano pomyślnie.');
+
 };
+
+// REJESTRACJA
 
 $('register').onclick=async()=>{
- if($('password').value.length<8){
- msg('Hasło musi mieć minimum 8 znaków.');
- return;
- }
- const {error}=await db.auth.signUp({
- email:$('email').value.trim(),
- password:$('password').value,
- options:{emailRedirectTo:location.origin+location.pathname}
- });
- msg(error?error.message:'Sprawdź pocztę i potwierdź rejestrację.');
+
+if($('password').value.length<8){
+msg('Hasło musi mieć minimum 8 znaków.');
+return;
+}
+
+const {error}=await db.auth.signUp({
+email:$('email').value.trim(),
+password:$('password').value,
+options:{
+emailRedirectTo:location.origin+location.pathname
+}
+});
+
+msg(error?error.message:'Sprawdź pocztę i potwierdź rejestrację.');
+
 };
+
+// WYLOGOWANIE
 
 $('logout').onclick=async()=>{
- const {error}=await db.auth.signOut();
- msg(error?error.message:'Wylogowano.');
+
+const {error}=await db.auth.signOut();
+
+msg(error?error.message:'Wylogowano.');
+
 };
+
+// POBIERANIE SILNIKÓW
 
 async function load(){
- if(!user)return;
- let all=[];
- let from=0;
- while(true){
- const {data,error}=await db.from('motors')
- .select('*')
- .order('created_at',{ascending:false})
- .order('id')
- .range(from,from+499);
- if(error){msg(error.message);return;}
- all.push(...data);
- if(data.length<500)break;
- from+=500;
- }
- motors=all;
- $('total').textContent=motors.length;
- $('mine').textContent=motors.filter(m=>m.user_id===user.id).length;
- $('brands').textContent=new Set(motors.map(m=>m.producent?.trim().toLowerCase()).filter(Boolean)).size;
- render();
+
+if(!user)return;
+
+const accountId=user.id;
+
+let all=[];
+let from=0;
+
+while(true){
+
+const {data,error}=await db.from('motors')
+.select('*')
+.order('created_at',{ascending:false})
+.order('id')
+.range(from,from+499);
+
+if(error){
+msg(error.message);
+return;
 }
+
+if(user?.id!==accountId)return;
+
+all.push(...data);
+
+if(data.length<500)break;
+
+from+=500;
+
+}
+
+motors=all;
+
+$('total').textContent=motors.length;
+
+$('mine').textContent=motors.filter(
+m=>m.user_id===user.id
+).length;
+
+$('brands').textContent=new Set(
+motors.map(m=>m.producent?.trim().toLowerCase()).filter(Boolean)
+).size;
+
+render();
+
+}
+
+// GRUPOWANIE OBROTÓW
+
+function rpmGroup(m){
+
+const rpm=Number(m.obroty);
+const hz=Number(m.czestotliwosc_hz)||50;
+
+if(!rpm||rpm<=0)return 0;
+
+const groups=[3000,1500,1000,750,600,500]
+.map(n=>Math.round(n*hz/50));
+
+const nearest=groups.reduce((a,b)=>
+Math.abs(b-rpm)<Math.abs(a-rpm)?b:a
+);
+
+return Math.abs(nearest-rpm)/nearest<=0.15
+?nearest:rpm;
+
+}
+
+// WYŚWIETLANIE SILNIKÓW
 
 function render(){
- const q=$('search').value.toLowerCase().trim();
- const list=motors.filter(m=>
- fields.some(([id])=>String(m[id]??'').toLowerCase().includes(q))
- );
- $('results').textContent=list.length;
- const root=$('motors');
- root.replaceChildren();
 
- if(!list.length){
- const p=document.createElement('p');
- p.textContent='Brak silników spełniających kryteria.';
- root.append(p);
- }
+const q=$('search').value.toLowerCase().trim();
 
- for(const m of list){
- const card=document.createElement('article');
- card.className='motor';
+const list=motors.filter(m=>{
 
- const title=document.createElement('h3');
- title.textContent='⚙ '+m.typ;
- card.append(title);
+if(!q)return true;
 
- for(const [id,label] of fields){
- if(id==='typ'||m[id]===null||m[id]==='')continue;
- const p=document.createElement('p');
- p.textContent=label+': '+m[id];
- card.append(p);
- }
+const values=[
+...fields.map(([id])=>m[id]),
+m.lozysko_przednie,
+m.lozysko_tylne,
+m.uwagi,
+rpmGroup(m)
+];
 
- if(m.uwagi){
- const p=document.createElement('p');
- p.textContent='Uwagi: '+m.uwagi;
- card.append(p);
- }
+return q.split(/\s+/).every(word=>
+values.some(v=>String(v??'').toLowerCase().includes(word))
+);
 
- if(m.zdjecie_url){
- try{
- const url=new URL(m.zdjecie_url);
- if(url.protocol==='https:'){
- const link=document.createElement('a');
- link.href=url.href;
- link.textContent='Zobacz zdjęcie';
- link.target='_blank';
- link.rel='noopener noreferrer';
- link.style.color='#38bdf8';
- card.append(link);
- }
- }catch{}
- }
+});
 
- if(user&&m.user_id===user.id){
- const edit=document.createElement('button');
- edit.textContent='Edytuj';
- edit.onclick=()=>openEditor(m);
+$('results').textContent=list.length;
 
- const del=document.createElement('button');
- del.textContent='Usuń';
- del.className='danger';
- del.onclick=async()=>{
- if(!confirm('Usunąć ten wpis?'))return;
- const {error}=await db.from('motors').delete().eq('id',m.id);
- if(error)msg(error.message);
- else{msg('Usunięto wpis.');await load();}
- };
- card.append(edit,del);
- }
+const root=$('motors');
 
- root.append(card);
- }
+const opened=new Set(
+[...root.querySelectorAll('details[open]')]
+.map(d=>d.dataset.key)
+);
+
+root.replaceChildren();
+
+if(!list.length){
+
+const p=document.createElement('p');
+p.textContent='Brak silników spełniających kryteria.';
+root.append(p);
+
+return;
+
 }
 
-function openEditor(m=null){
- editing=m?.id??null;
- $('motorForm').reset();
- $('editorTitle').textContent=m?'Edytuj silnik':'Dodaj silnik';
- for(const [id] of fields){
- $(id).value=m?.[id]??(id==='czestotliwosc_hz'?50:'');
- }
- $('uwagi').value=m?.uwagi??'';
- $('zdjecie_url').value=m?.zdjecie_url??'';
- $('editor').classList.remove('hidden');
- $('editor').scrollIntoView({behavior:'smooth'});
+// SORTOWANIE
+
+list.sort((a,b)=>
+(a.producent?.trim().toUpperCase()||'INNI')
+.localeCompare(b.producent?.trim().toUpperCase()||'INNI','pl')
+||rpmGroup(b)-rpmGroup(a)
+||(a.typ||'').localeCompare(b.typ||'','pl',{numeric:true})
+);
+
+// FOLDERY
+
+const folders=new Map();
+
+function getFolder(m){
+
+const brand=m.producent?.trim().toUpperCase()||'INNI';
+const rpm=rpmGroup(m);
+const group=rpm?rpm+' obr/min':'Brak danych o obrotach';
+
+const brandKey=JSON.stringify([brand]);
+const groupKey=JSON.stringify([brand,rpm]);
+
+if(!folders.has(brand)){
+
+const folder=document.createElement('details');
+const title=document.createElement('summary');
+
+folder.className='brandFolder';
+folder.dataset.key=brandKey;
+folder.open=Boolean(q)||opened.has(brandKey);
+
+folder.append(title);
+root.append(folder);
+
+folders.set(brand,{
+element:folder,
+title:title,
+count:0,
+subfolders:new Map()
+});
+
 }
 
-$('motorForm').onsubmit=async e=>{
- e.preventDefault();
- if(!user)return;
- const payload={};
- for(const [id,label,type] of fields){
- const v=$(id).value.trim();
- payload[id]=v===''?null:type==='number'?Number(v):v;
- }
- payload.uwagi=$('uwagi').value.trim();
- payload.zdjecie_url=$('zdjecie_url').value.trim()||null;
+const parent=folders.get(brand);
 
- if(!payload.typ){msg('Podaj typ silnika.');return;}
+parent.count++;
+parent.title.textContent='📁 '+brand+' ('+parent.count+')';
 
- const query=editing
- ?db.from('motors').update(payload).eq('id',editing)
- :db.from('motors').insert({...payload,user_id:user.id});
+if(!parent.subfolders.has(group)){
 
- const {error}=await query;
- if(error){msg(error.message);return;}
+const sub=document.createElement('details');
+const title=document.createElement('summary');
 
- msg('Silnik został zapisany.');
- $('editor').classList.add('hidden');
- await load();
+sub.className='rpmFolder';
+sub.dataset.key=groupKey;
+sub.open=Boolean(q)||opened.has(groupKey);
+
+sub.append(title);
+parent.element.append(sub);
+
+parent.subfolders.set(group,{
+element:sub,
+title:title,
+count:0
+});
+
+}
+
+const sub=parent.subfolders.get(group);
+
+sub.count++;
+sub.title.textContent='📂 '+group+' ('+sub.count+')';
+
+return sub.element;
+
+}
+
+// KARTY SILNIKÓW
+
+for(const m of list){
+
+const card=document.createElement('article');
+card.className='motor';
+
+const title=document.createElement('h3');
+title.textContent='⚙ '+m.typ;
+
+card.append(title);
+
+for(const [id,label] of fields){
+
+if(id==='typ'||m[id]==null||m[id]==='')continue;
+
+const p=document.createElement('p');
+
+p.textContent=label+': '+m[id];
+
+card.append(p);
+
+}
+
+// ŁOŻYSKA
+
+const bearings=document.createElement('div');
+bearings.className='bearings';
+
+const bearingTitle=document.createElement('h4');
+bearingTitle.textContent='⚙ Łożyska';
+
+const front=document.createElement('p');
+
+front.textContent='Tarcza przednia: '+
+(m.lozysko_przednie||'Brak danych');
+
+const rear=document.createElement('p');
+
+rear.textContent='Tarcza tylna: '+
+(m.lozysko_tylne||'Brak danych');
+
+bearings.append(bearingTitle,front,rear);
+
+card.append(bearings);
+
+// UWAGI
+
+if(m.uwagi){
+
+const p=document.createElement('p');
+p.textContent='Uwagi: '+m.uwagi;
+card.append(p);
+
+}
+
+// ZDJĘCIE
+
+if(m.zdjecie_url){
+
+try{
+
+const url=new URL(m.zdjecie_url);
+
+if(url.protocol==='https:'){
+
+const link=document.createElement('a');
+
+link.href=url.href;
+link.textContent='📷 Zobacz zdjęcie';
+link.target='_blank';
+link.rel='noopener noreferrer';
+link.style.color='#38bdf8';
+
+card.append(link);
+
+}
+
+}catch{}
+
+}
+
+// EDYCJA I USUWANIE
+
+if(user&&m.user_id===user.id){
+
+const actions=document.createElement('div');
+
+const edit=document.createElement('button');
+
+edit.textContent='✏ Edytuj';
+edit.onclick=()=>openEditor(m);
+
+const del=document.createElement('button');
+
+del.textContent='Usuń';
+del.className='danger';
+
+del.onclick=async()=>{
+
+if(!confirm('Usunąć ten wpis?'))return;
+if(!user)return;
+
+const {error}=await db.from('motors')
+.delete()
+.eq('id',m.id)
+.eq('user_id',user.id);
+
+if(error){
+
+msg(error.message);
+
+}else{
+
+msg('Usunięto wpis.');
+await load();
+
+}
+
 };
 
+actions.append(edit,del);
+card.append(actions);
+
+}
+
+getFolder(m).append(card);
+
+}
+
+}
+
+// FORMULARZ EDYCJI
+
+function openEditor(m=null){
+
+editing=m?.id??null;
+
+$('motorForm').reset();
+
+$('editorTitle').textContent=m
+?'Edytuj silnik'
+:'Dodaj silnik';
+
+for(const [id] of fields){
+
+$(id).value=m?.[id]??
+(id==='czestotliwosc_hz'?50:'');
+
+}
+
+$('lozysko_przednie').value=m?.lozysko_przednie??'';
+$('lozysko_tylne').value=m?.lozysko_tylne??'';
+
+$('uwagi').value=m?.uwagi??'';
+$('zdjecie_url').value=m?.zdjecie_url??'';
+
+$('editor').classList.remove('hidden');
+
+$('editor').scrollIntoView({
+behavior:'smooth'
+});
+
+}
+
+// ZAPIS SILNIKA
+
+$('motorForm').onsubmit=async e=>{
+
+e.preventDefault();
+
+if(!user)return;
+
+const payload={};
+
+for(const [id,label,type] of fields){
+
+const v=$(id).value.trim();
+
+payload[id]=v===''
+?null
+:type==='number'?Number(v):v;
+
+}
+
+payload.lozysko_przednie=
+$('lozysko_przednie').value.trim()||null;
+
+payload.lozysko_tylne=
+$('lozysko_tylne').value.trim()||null;
+
+payload.uwagi=$('uwagi').value.trim();
+
+payload.zdjecie_url=
+$('zdjecie_url').value.trim()||null;
+
+if(!payload.typ){
+
+msg('Podaj typ silnika.');
+return;
+
+}
+
+$('save').disabled=true;
+
+try{
+
+const query=editing
+?db.from('motors')
+.update(payload)
+.eq('id',editing)
+.eq('user_id',user.id)
+
+:db.from('motors')
+.insert({
+...payload,
+user_id:user.id
+});
+
+const {error}=await query;
+
+if(error){
+
+msg(error.message);
+return;
+
+}
+
+msg('Silnik został zapisany.');
+
+$('editor').classList.add('hidden');
+
+editing=null;
+
+await load();
+
+}catch(error){
+
+msg(error.message);
+
+}finally{
+
+$('save').disabled=false;
+
+}
+
+};
+
+// PRZYCISKI
+
 $('search').oninput=render;
+
 $('add').onclick=()=>openEditor();
+
 $('refresh').onclick=load;
-$('cancel').onclick=()=>$('editor').classList.add('hidden');
+
+$('cancel').onclick=()=>{
+
+editing=null;
+$('editor').classList.add('hidden');
+
+};
+
+$('expandAll').onclick=()=>{
+
+document.querySelectorAll('#motors details')
+.forEach(d=>d.open=true);
+
+};
+
+$('collapseAll').onclick=()=>{
+
+document.querySelectorAll('#motors details')
+.forEach(d=>d.open=false);
+
+};
+
+// OBSŁUGA SESJI
 
 db.auth.onAuthStateChange((event,session)=>{
- user=session?.user??null;
- $('auth').classList.toggle('hidden',!!user);
- $('app').classList.toggle('hidden',!user);
- $('account').textContent=user?.email??'';
- if(user)setTimeout(load,0);
- else{
- motors=[];
- $('motors').replaceChildren();
- $('editor').classList.add('hidden');
- }
+
+user=session?.user??null;
+
+$('auth').classList.toggle('hidden',!!user);
+
+$('app').classList.toggle('hidden',!user);
+
+$('account').textContent=user?.email??'';
+
+if(user){
+
+setTimeout(load,0);
+
+}else{
+
+motors=[];
+editing=null;
+
+$('motors').replaceChildren();
+
+$('editor').classList.add('hidden');
+
+}
+
 });
+
 </script>
 </body>
 </html>
