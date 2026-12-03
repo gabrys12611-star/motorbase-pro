@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101827">
-<title>MotorBase PRO 2.3</title>
+<title>MotorBase PRO 2.4</title>
 
 <style>
 *{box-sizing:border-box}
@@ -111,7 +111,7 @@ margin:14px 0
 <body>
 
 <header>
-<h1>⚙ MotorBase PRO 2.3</h1>
+<h1>⚙ MotorBase PRO 2.4</h1>
 <small>Profesjonalna baza silników elektrycznych</small>
 </header>
 
@@ -183,6 +183,11 @@ Wyniki wyszukiwania
 <button id="historyBtn" class="secondary">Historia moich zmian</button>
 <button id="backupBtn" class="secondary">Eksport moich danych JSON</button>
 <dialog id="historyDialog" style="max-width:90vw;max-height:80vh;width:700px;background:#111c30;color:white;border:1px solid #38bdf8"><button id="closeHistory">Zamknij</button><div id="historyList"></div><button id="moreHistory">Więcej</button></dialog>
+<div class="panel"><h3>Dokumentacja i Excel</h3>
+<button id="excelExport">Eksport do Excela</button>
+<button id="excelTemplate" class="secondary">Szablon importu Excel</button>
+<label for="excelFile">Import z Excela (.xlsx)</label><input id="excelFile" type="file" accept=".xlsx">
+<button id="excelImport" class="green">Sprawdź i importuj</button><pre id="importReport" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></div>
 <button id="add">＋ Dodaj silnik</button>
 <button id="refresh" class="secondary">Odśwież bazę</button>
 
@@ -243,7 +248,7 @@ Przed wykorzystaniem wymagają sprawdzenia przez wykwalifikowanego specjalistę.
 </main>
 
 <footer>
-MotorBase PRO © 2026 | Wersja 2.3
+MotorBase PRO © 2026 | Wersja 2.4
 </footer>
 
 <dialog id="photoDialog"><button id="closePhoto" type="button">Zamknij</button><img id="largePhoto" alt="Zdjęcie silnika"></dialog>
@@ -269,7 +274,7 @@ async function loadFavorites(accountId){let all=[];for(let i=0;;i+=500){const {d
 async function toggleFavorite(m,b){if(!user||!favoritesReady)return;const uid=user.id,id=String(m.id);b.disabled=true;try{const result=favorites.has(id)?await db.from('motor_favorites').delete().eq('user_id',uid).eq('motor_id',id):await db.from('motor_favorites').insert({user_id:uid,motor_id:id});if(result.error)throw result.error;if(user?.id!==uid)return;if(favorites.has(id))favorites.delete(id);else favorites.add(id);render();}catch(e){msg(e.message);}finally{b.disabled=false;}}
 async function historyPage(reset=false){if(!user)return;const uid=user.id;if(reset){historyOffset=0;$('historyList').replaceChildren();}const b=$('moreHistory');b.disabled=true;try{const {data,error}=await db.from('motor_history').select('*').eq('user_id',uid).order('id',{ascending:false}).range(historyOffset,historyOffset+49);if(error)throw error;if(user?.id!==uid)return;for(const h of data){const d=document.createElement('details'),t=document.createElement('summary'),pre=document.createElement('pre');t.textContent=new Date(h.created_at).toLocaleString('pl-PL')+' — '+({INSERT:'Dodano',UPDATE:'Zmieniono',DELETE:'Usunięto'}[h.action]||h.action)+' — '+(h.new_data?.typ||h.old_data?.typ||h.motor_id);pre.style.whiteSpace='pre-wrap';pre.textContent=JSON.stringify({przed:h.old_data,po:h.new_data},null,2);d.append(t,pre);$('historyList').append(d);}if(reset&&!data.length)$('historyList').textContent='Brak historii.';historyOffset+=data.length;b.hidden=data.length<50;}catch(e){msg(e.message);$('historyList').append(document.createTextNode(e.message));}finally{b.disabled=false;}}
 $('historyBtn').onclick=()=>{$('historyDialog').showModal();historyPage(true);};$('closeHistory').onclick=()=>$('historyDialog').close();$('moreHistory').onclick=()=>historyPage();
-$('backupBtn').onclick=async()=>{if(!user)return;const uid=user.id;let rows=[];try{for(let i=0;;i+=500){const {data,error}=await db.from('motors').select('*').eq('user_id',uid).order('id').range(i,i+499);if(error)throw error;if(user?.id!==uid)return;rows.push(...data);if(data.length<500)break;}const blob=new Blob([JSON.stringify({version:'2.3',exported_at:new Date().toISOString(),motors:rows},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='motorbase-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);msg('Wyeksportowano dane. Pliki zdjęć nie są zawarte w kopii.');}catch(e){msg(e.message);}};
+$('backupBtn').onclick=async()=>{if(!user)return;const uid=user.id;let rows=[];try{for(let i=0;;i+=500){const {data,error}=await db.from('motors').select('*').eq('user_id',uid).order('id').range(i,i+499);if(error)throw error;if(user?.id!==uid)return;rows.push(...data);if(data.length<500)break;}const blob=new Blob([JSON.stringify({version:'2.4',exported_at:new Date().toISOString(),motors:rows},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='motorbase-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);msg('Wyeksportowano dane. Pliki zdjęć nie są zawarte w kopii.');}catch(e){msg(e.message);}};
 for(const id of filterIds)$(id).oninput=()=>render();
 $('resetFilters').onclick=()=>{for(const id of filterIds)$(id).value='';$('search').value='';onlyFavorites=false;$('favOnly').textContent='☆ Ulubione: wszystkie';render();};
 $('favOnly').onclick=()=>{onlyFavorites=!onlyFavorites;$('favOnly').textContent=onlyFavorites?'★ Tylko ulubione':'☆ Ulubione: wszystkie';render();};
@@ -696,6 +701,7 @@ title.textContent='⚙ '+m.typ;
 card.append(title);
 const fav=document.createElement('button');fav.className='secondary';fav.textContent=favorites.has(String(m.id))?'★ Usuń z ulubionych':'☆ Dodaj do ulubionych';fav.disabled=!favoritesReady;fav.onclick=()=>toggleFavorite(m,fav);
 const copy=document.createElement('button');copy.className='secondary';copy.textContent='Kopiuj dane';copy.onclick=()=>openEditor({...m,id:null,zdjecia:[],zdjecie_url:null});card.append(fav,copy);
+for(const [label,pdf] of [['PDF',true],['Drukuj kartę',false]]){const b=document.createElement('button');b.className='secondary';b.textContent=label;b.onclick=()=>printMotor(m,pdf);card.append(b);}
 
 for(const [id,label] of fields){
 
@@ -1084,6 +1090,17 @@ setTimeout(load,0);
 }
 
 });
+
+
+// Dokumentacja 2.4
+const excelFields=[...fields,['lozysko_przednie','Łożysko przednie','text'],['lozysko_tylne','Łożysko tylne','text'],['uwagi','Uwagi','text'],['zdjecie_url','Adres zdjęcia','text']];
+let excelModule;
+async function excel(){return excelModule??=import('https://cdn.jsdelivr.net/npm/xlsx@0.18.5/+esm').catch(e=>{excelModule=null;throw e;});}
+async function writeExcel(rows,name){const X=await excel();const sheet=X.utils.aoa_to_sheet([excelFields.map(f=>f[1]),...rows.map(m=>excelFields.map(([id])=>m[id]??''))]);sheet['!cols']=excelFields.map(f=>({wch:Math.max(18,f[1].length+3)}));const book=X.utils.book_new();X.utils.book_append_sheet(book,sheet,'Silniki');X.writeFile(book,name);}
+$('excelExport').onclick=async()=>{if(!user)return;try{await writeExcel(motors,'MotorBase.xlsx');}catch(e){msg('Excel: '+e.message);}};
+$('excelTemplate').onclick=async()=>{try{await writeExcel([],'MotorBase-szablon.xlsx');}catch(e){msg(e.message);}};
+$('excelImport').onclick=async()=>{const file=$('excelFile').files[0],uid=user?.id,b=$('excelImport'),report=$('importReport');if(!file||!uid){report.textContent='Wybierz plik XLSX.';return;}if(file.size>5*1024*1024){report.textContent='Maksymalny rozmiar: 5 MB.';return;}b.disabled=true;report.textContent='Sprawdzanie…';let saved=0;try{const X=await excel(),book=X.read(await file.arrayBuffer(),{type:'array',sheetRows:1002}),sheet=book.Sheets[book.SheetNames[0]],rows=X.utils.sheet_to_json(sheet,{header:1,defval:'',blankrows:false});if(rows.length>1001)throw Error('Maksymalnie 1000 wpisów na import.');const head=(rows.shift()||[]).map(norm),indexes=excelFields.map(([id,label])=>head.findIndex(h=>h===norm(id)||h===norm(label)));if(indexes[1]<0)throw Error('Brak kolumny Typ silnika. Użyj szablonu.');const existing=new Set();for(let i=0;;i+=500){const {data,error}=await db.from('motors').select('typ,producent').order('id').range(i,i+499);if(error)throw error;for(const m of data)existing.add(JSON.stringify([norm(m.producent),norm(m.typ)]));if(data.length<500)break;}const valid=[],errors=[];let duplicates=0;for(const [i,row] of rows.entries()){if(row.every(v=>v===''))continue;const m={user_id:uid};let bad='';for(const [j,[id,label,type]] of excelFields.entries()){if(indexes[j]<0)continue;const v=String(row[indexes[j]]??'').trim();if(!v){m[id]=null;continue;}if(type==='number'){const n=Number(v.replace(',','.'));if(!Number.isFinite(n)||n<0||(['obroty','liczba_zlobkow','liczba_zwojow','liczba_drutow','liczba_obwodow'].includes(id)&&(!Number.isInteger(n)||n>2147483647))){bad=label;break;}m[id]=n;}else{m[id]=v;if(id==='zdjecie_url'){try{if(new URL(v).protocol!=='https:')throw Error();}catch{bad=label;break;}}}}if(bad||!m.typ){errors.push('Wiersz danych '+(i+1)+': '+(bad||'brak typu'));continue;}const key=JSON.stringify([norm(m.producent),norm(m.typ)]);if(existing.has(key)){duplicates++;continue;}existing.add(key);valid.push(m);}const summary=`Poprawne: ${valid.length}; duplikaty: ${duplicates}; błędne: ${errors.length}`;report.textContent=summary+'\n'+errors.join('\n');if(!valid.length||!confirm(summary+'\nDodać poprawne wpisy?'))return;for(let i=0;i<valid.length;i+=50){if(user?.id!==uid)throw Error('Zmieniono sesję.');const batch=valid.slice(i,i+50);const {data,error}=await db.from('motors').insert(batch).select('id');if(error)throw error;saved+=data.length;}report.textContent+='\nZapisano: '+saved;await load();}catch(e){report.textContent+='\nBłąd: '+e.message+'; zapisano wcześniej: '+saved;}finally{b.disabled=false;}};
+async function printMotor(m,pdf){const w=window.open('','_blank');if(!w){msg('Zezwól na wyskakujące okna.');return;}try{w.opener=null;const d=w.document;d.title='MotorBase - '+m.typ;const style=d.createElement('style');style.textContent='@page{size:A4;margin:15mm}body{font:14px Arial;color:#172334;margin:20px}h1{color:#145c85}table{width:100%;border-collapse:collapse}td{padding:7px;border-bottom:1px solid #ccc;overflow-wrap:anywhere}td:first-child{width:40%;font-weight:bold}img{max-width:45%;max-height:230px;object-fit:contain;margin:8px;break-inside:avoid}tr{break-inside:avoid}@media print{button{display:none}body{margin:0}}';d.head.append(style);const add=(tag,t,parent=d.body)=>{const e=d.createElement(tag);e.textContent=t;parent.append(e);return e;};add('h1','MotorBase PRO | Karta katalogowa');add('h2',m.typ||'Silnik');const button=add('button',pdf?'Zapisz jako PDF / drukuj':'Drukuj');button.onclick=()=>w.print();const table=add('table','');for(const [id,label] of excelFields.filter(f=>f[0]!=='zdjecie_url')){const tr=add('tr','',table);add('td',label,tr);add('td',String(m[id]??'—'),tr);}add('p','Dane katalogowe niezweryfikowane. Wymagają sprawdzenia przez specjalistę.');const gallery=add('div','');const urls=[];for(const path of photoPaths(m)){const {data}=await bucket.createSignedUrl(path,600);if(data?.signedUrl)urls.push(data.signedUrl);else add('p','Zdjęcie niedostępne.',gallery);}if(m.zdjecie_url){try{const u=new URL(m.zdjecie_url);if(u.protocol==='https:')urls.push(u.href);}catch{}}await Promise.all(urls.map(url=>new Promise(resolve=>{const img=d.createElement('img');let timer=setTimeout(()=>{img.remove();add('p','Zdjęcie niedostępne.',gallery);resolve();},8000);img.onload=()=>{clearTimeout(timer);resolve();};img.onerror=()=>{clearTimeout(timer);img.remove();add('p','Zdjęcie niedostępne.',gallery);resolve();};img.src=url;gallery.append(img);})));if(!w.closed)w.print();}catch(e){msg('Karta: '+e.message);}}
 
 </script>
 
