@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Dane Nawojowe</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:#f1f5f9;font-family:Arial,sans-serif}
+header{background:#172337;padding:24px;border-bottom:1px solid #334155}
+h1{margin:0;color:#38bdf8;font-size:28px}
+h2{font-size:20px}
+p{line-height:1.5}
+small{color:#94a3b8}
+main{max-width:1000px;margin:auto;padding:16px}
+.panel{background:#1e293b;padding:20px;border-radius:16px;margin-bottom:16px;border:1px solid #334155}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stat{background:#1e293b;padding:20px;border-radius:14px}
+.stat strong{display:block;color:#38bdf8;font-size:30px;margin-top:8px}
+input,select,textarea{
+width:100%;
+padding:13px;
+margin:6px 0 12px;
+border:1px solid #475569;
+background:#0f172a;
+color:white;
+border-radius:9px;
+font-size:16px
+}
+button{
+border:0;
+border-radius:9px;
+background:#2563eb;
+color:white;
+padding:13px 18px;
+font-size:15px;
+cursor:pointer;
+margin:4px 2px
+}
+button.secondary{background:#334155}
+button.danger{background:#991b1b}
+button.green{background:#15803d}
+button:disabled{opacity:.5;cursor:wait}
+.motor{
+background:#1e293b;
+border:1px solid #334155;
+border-left:4px solid #38bdf8;
+padding:18px;
+border-radius:12px;
+margin:12px 0
+}
+.motor h3{margin:0 0 12px;color:#38bdf8}
+.motor p{margin:8px 0;overflow-wrap:anywhere}
+label{font-size:13px;color:#cbd5e1}
+.hidden{display:none!important}
+#message{white-space:pre-wrap;color:#fbbf24}
+footer{text-align:center;padding:24px;color:#64748b;font-size:12px}
+.notice{color:#cbd5e1;font-size:13px}
+
+.brandFolder{
+background:#1e293b;
+border:1px solid #334155;
+border-radius:14px;
+margin:14px 0;
+padding:14px
+}
+.brandFolder>summary{
+color:#38bdf8;
+font-size:19px;
+font-weight:bold;
+cursor:pointer;
+padding:12px 6px
+}
+.rpmFolder{
+background:#0f172a;
+border:1px solid #334155;
+border-radius:10px;
+margin:10px 0;
+padding:10px
+}
+.rpmFolder>summary{
+color:#fbbf24;
+font-weight:bold;
+cursor:pointer;
+padding:10px
+}
+summary:hover{opacity:.8}
+.bearings{
+background:#172337;
+border:1px solid #475569;
+border-radius:10px;
+padding:12px;
+margin:14px 0
+}
+.bearings h4{margin:0 0 10px;color:#38bdf8}
+
+@media(max-width:600px){
+.grid{grid-template-columns:1fr}
+.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stat{padding:14px}
+.stat strong{font-size:24px}
+.panel{padding:15px}
+.brandFolder,.rpmFolder{padding:8px}
+}
+.gallery{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}.photo{width:150px;max-width:100%;overflow-wrap:anywhere}.photo img{width:100%;height:115px;object-fit:cover;border-radius:8px;cursor:zoom-in}.photo button{padding:8px;font-size:12px}dialog{background:#101827;color:white;border:1px solid #475569;border-radius:12px;max-width:95vw}dialog img{max-width:85vw;max-height:75vh;display:block}dialog::backdrop{background:#000b}
+html.light body{background:#f1f5f9;color:#172334}html.light header,html.light .panel,html.light .stat,html.light .motor,html.light .brandFolder,html.light .bearings,html.light dialog{background:#fff!important;color:#172334!important;border-color:#cbd5e1}html.light .rpmFolder,html.light input,html.light textarea,html.light select{background:#f8fafc;color:#172334;border-color:#94a3b8}html.light label,html.light small,html.light .notice{color:#475569}html.light h1,html.light .motor h3,html.light .brandFolder>summary,html.light .bearings h4,html.light .stat strong{color:#0369a1}html.light .rpmFolder>summary,html.light #message{color:#92400e}
+:root{--surface:#172337;--edge:#334155;--muted:#94a3b8;--accent:#38bdf8}html.light{--surface:#fff;--edge:#dbe3ee;--muted:#475569;--accent:#0369a1}
+header{display:flex;align-items:center;gap:12px;padding:14px 24px;flex-wrap:wrap}header h1{font-size:23px}.brandHead{flex:1;min-width:190px}#installInfo:empty{display:none}#installInfo{width:100%;margin:0}main{max-width:1450px;padding:20px 24px}#auth{max-width:480px;margin:50px auto}#app{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;align-items:start}#sideNav{position:sticky;top:16px;background:var(--surface);border:1px solid var(--edge);border-radius:18px;padding:16px;min-height:540px}.navBrand{font-weight:800;letter-spacing:1px;padding:12px 8px 24px;color:var(--accent)}.navBrand small{display:block;font-size:10px;margin-top:5px}#sideNav nav{display:grid;gap:8px}#sideNav button{display:flex;align-items:center;text-align:left;gap:12px;background:transparent;color:inherit;border:1px solid transparent;margin:0;padding:13px 10px;width:100%;font-size:14px}#sideNav button:before{content:attr(data-icon);font-size:21px;color:var(--accent);width:25px;text-align:center}#sideNav button:hover,#sideNav button.active{background:#2563eb20;border-color:#2563eb80}#sideNav button.active{font-weight:bold}.navFoot{display:block;margin:28px 8px 8px}.pageHeading{margin:4px 0 22px}.pageHeading h2{font-size:30px;margin:7px 0}.stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.stat{border:1px solid var(--edge)}.quickTiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.quickTiles button{background:var(--surface);border:1px solid var(--edge);color:inherit;text-align:left;min-height:145px;margin:0;padding:20px;display:flex;flex-direction:column;gap:10px;border-radius:16px}.quickTiles button:hover{border-color:var(--accent);transform:translateY(-2px)}.quickTiles b{font-size:30px;color:var(--accent)}.quickTiles small{color:var(--muted)}#menuToggle{display:none}#workspace{min-width:0}#message:empty{display:none}#catalogView .panel{margin-bottom:8px}#docsView>button{margin-bottom:14px}#noteDialog{width:min(500px,90vw)}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.quickTiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){header{padding:12px}header button{font-size:12px;padding:10px}main{padding:12px}#app{display:block}#menuToggle{display:inline-block}#sideNav{display:none;position:static;min-height:0;margin-bottom:16px}#sideNav.open{display:block}.pageHeading h2{font-size:25px}.quickTiles button{min-height:120px;padding:14px}.brandHead h1{font-size:19px}}
+
+:root{--accent:#38bdf8;--accent-rgb:56,189,248;--surface:#142235;--edge:#293b51}body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(ellipse at top right,#18334b 0,transparent 45%),#0b1422;min-height:100vh}header{background:#101d2e;border-color:var(--edge)}h1,.navBrand,.motor h3,.stat strong,.brandFolder>summary{color:var(--accent)}.panel,.stat,.motor,.brandFolder{background:var(--surface);border-color:var(--edge);box-shadow:0 8px 24px #00000012}.quickTiles button,.stat{background:linear-gradient(145deg,rgba(var(--accent-rgb),.08),transparent 75%),var(--surface)}.quickTiles button{transition:transform .18s,border-color .18s,box-shadow .18s}.quickTiles button:hover{box-shadow:0 8px 25px rgba(var(--accent-rgb),.12)}button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}#sideNav button:before{display:none}.navIcon{width:23px;height:23px;flex:none;color:var(--accent)}.quickTiles .navIcon{width:32px;height:32px}.navBrand{display:flex;align-items:center;gap:10px}.navBrand img{width:42px;border-radius:12px}.hero{padding:24px;border:1px solid var(--edge);border-radius:20px;background:linear-gradient(115deg,rgba(var(--accent-rgb),.15),transparent),var(--surface);margin-bottom:18px}.hero h3{font-size:24px;margin:5px 0}.dashExtra{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}.barTrack{height:8px;background:rgba(127,140,160,.2);border-radius:8px;overflow:hidden}.barFill{height:100%;background:var(--accent);border-radius:8px}.barLabel{display:flex;justify-content:space-between;margin:12px 0 5px;font-size:13px}.recentRow{display:block;width:100%;text-align:left;background:transparent;color:inherit;border-bottom:1px solid var(--edge);border-radius:0}.recentRow small{display:block}.motor .specGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}.specGrid p{background:rgba(127,140,160,.09);padding:10px;border-radius:9px;margin:0;font-size:13px}.tileMode .rpmFolder[open]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tileMode .rpmFolder>summary{grid-column:1/-1}.tileMode .motor{margin:0;min-width:0}.tileMode .motor button{font-size:12px;padding:9px}.profileAvatar{width:56px;height:56px;border-radius:18px;background:rgba(var(--accent-rgb),.16);color:var(--accent);display:grid;place-items:center;font-size:25px;font-weight:800}.mobileNav{display:none}#app.compact{grid-template-columns:76px minmax(0,1fr)}#app.compact #sideNav{padding:10px}#app.compact #sideNav .navLabel,#app.compact .navBrand span,#app.compact .navFoot{display:none}#app.compact #sideNav button{justify-content:center}#auth{animation:appear .3s ease-out}#photoDialog{width:min(96vw,1100px);max-width:96vw}#photoDialog img{max-width:100%;margin:auto;max-height:82vh;object-fit:contain}#message:not(:empty){padding:12px 16px;border:1px solid var(--edge);border-radius:12px;background:var(--surface)}@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}html.light body{background:#eef3f8}html.light .quickTiles button{background:var(--surface)}@media(max-width:1000px){.tileMode .rpmFolder[open]{grid-template-columns:1fr}}@media(max-width:760px){.dashExtra{grid-template-columns:1fr}#collapseNav{display:none}.mobileNav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:10;background:var(--surface);border-top:1px solid var(--edge);padding:5px 5px calc(5px + env(safe-area-inset-bottom));justify-content:space-around}.mobileNav button{background:transparent;color:inherit;font-size:10px;padding:5px;display:grid;justify-items:center;gap:3px;margin:0}.mobileNav .navIcon{width:21px;height:21px}body:has(#app:not(.hidden)){padding-bottom:80px}#app.hidden .mobileNav{display:none}.hero{padding:16px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* FUTURE GLASS — visual layer only */
+:root{--surface:rgba(19,30,53,.86);--edge:rgba(148,179,229,.19);--muted:#a9bad3;--ink:#eef5ff;--glass:rgba(20,32,55,.74);--field:#101a30;--shadow:0 16px 45px #02061745;color-scheme:dark}
+html.light{--surface:rgba(255,255,255,.92);--edge:#cbd9ec;--muted:#52647d;--ink:#14243d;--glass:rgba(255,255,255,.84);--field:#f4f8ff;--shadow:0 12px 35px #375b8c12;color-scheme:light}
+body,html.light body{color:var(--ink);background:radial-gradient(ellipse at 82% 0%,rgba(99,102,241,.19),transparent 42%),radial-gradient(ellipse at 0% 40%,rgba(var(--accent-rgb),.12),transparent 45%),#080f20;background-attachment:fixed;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;letter-spacing:.01em}
+html.light body{background:radial-gradient(ellipse at 85% 0%,#dce4ff,transparent 55%),#edf4fb}
+header,html.light header{background:var(--glass)!important;backdrop-filter:blur(20px);border-color:var(--edge);padding:16px clamp(14px,3vw,40px);box-shadow:0 8px 32px #0000000d;position:relative;z-index:11}
+.brandHead h1{font-size:clamp(19px,2.2vw,27px);letter-spacing:-.045em;color:var(--ink)}.brandHead small{color:var(--muted);font-size:11px;letter-spacing:.09em;text-transform:uppercase}
+main{max-width:1600px;padding:26px clamp(12px,2.5vw,36px)}#app{gap:26px;grid-template-columns:244px minmax(0,1fr)}#app.compact{grid-template-columns:80px minmax(0,1fr)}
+#sideNav{background:var(--glass);backdrop-filter:blur(20px);border-radius:26px;box-shadow:var(--shadow);padding:14px;min-height:0;transition:background .2s}#sideNav nav{gap:7px}#sideNav button{border-radius:14px;min-height:48px}#sideNav button.active{background:linear-gradient(110deg,rgba(var(--accent-rgb),.23),rgba(99,102,241,.13));border-color:rgba(var(--accent-rgb),.42);box-shadow:inset 3px 0 var(--accent),0 5px 18px rgba(var(--accent-rgb),.08)}#sideNav button:hover{background:rgba(var(--accent-rgb),.12)}.navBrand{padding:10px 6px 20px;letter-spacing:.06em}.navBrand img{box-shadow:0 0 22px rgba(var(--accent-rgb),.24)}
+.pageHeading small{letter-spacing:.15em;font-size:10px;color:var(--muted)}.pageHeading h2{font-size:clamp(26px,3vw,36px);letter-spacing:-.045em;font-weight:750}.pageHeading{margin-bottom:20px}
+.hero{position:relative;overflow:hidden;isolation:isolate;min-height:190px;padding:30px;border-radius:26px;background:linear-gradient(115deg,rgba(var(--accent-rgb),.18),rgba(99,102,241,.13) 65%,transparent),var(--surface);box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:center}.hero:after{content:'';position:absolute;z-index:-1;right:-40px;top:-95px;width:340px;height:340px;border-radius:50%;border:1px solid rgba(var(--accent-rgb),.24);box-shadow:0 0 0 24px rgba(var(--accent-rgb),.045),0 0 0 52px rgba(var(--accent-rgb),.035),0 0 80px rgba(var(--accent-rgb),.14);pointer-events:none}.hero h3{font-size:clamp(24px,3.3vw,38px);letter-spacing:-.045em;max-width:650px}.hero small{color:var(--accent);font-weight:700;letter-spacing:.16em}.hero p{color:var(--muted);margin:8px 0 0}
+.panel,.stat,.motor,.brandFolder,html.light .panel,html.light .stat,html.light .motor,html.light .brandFolder{background:var(--surface)!important;border:1px solid var(--edge)!important;border-radius:22px;box-shadow:var(--shadow);color:var(--ink)!important}.stat{position:relative;overflow:hidden;min-height:120px;padding:20px}.stat:after{content:'';position:absolute;width:60px;height:60px;border-radius:20px;right:-10px;top:-10px;background:rgba(var(--accent-rgb),.1);transform:rotate(25deg)}.stat strong{font-size:36px;letter-spacing:-.05em;font-variant-numeric:tabular-nums}.stat small{display:block;margin-top:5px}.stats{gap:14px}
+.quickTiles{gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}.quickTiles button,html.light .quickTiles button{position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(var(--accent-rgb),.10),transparent 70%),var(--surface);border:1px solid var(--edge);border-radius:22px;min-height:155px;padding:22px;box-shadow:var(--shadow)}.quickTiles button:first-child{grid-column:span 2;background:linear-gradient(120deg,rgba(var(--accent-rgb),.22),rgba(99,102,241,.10)),var(--surface)}.quickTiles button:hover{transform:translateY(-3px);border-color:rgba(var(--accent-rgb),.65);box-shadow:0 12px 36px rgba(var(--accent-rgb),.12)}.quickTiles .navIcon{width:36px;height:36px;filter:drop-shadow(0 0 9px rgba(var(--accent-rgb),.3))}.quickTiles strong{font-size:16px}.quickTiles small{font-size:12px}.dashExtra{gap:16px}.barFill{background:linear-gradient(90deg,var(--accent),#818cf8)}
+button{border-radius:12px;transition:background .18s,transform .18s,box-shadow .18s}button:not(.secondary):not(.danger):not(.green):not([data-view]):not(.recentRow){background:linear-gradient(120deg,#2563eb,#4f46e5)}button.secondary{background:rgba(120,145,185,.18);color:var(--ink);border:1px solid var(--edge)}button:active:not(:disabled){transform:translateY(1px)}input,select,textarea,html.light input,html.light select,html.light textarea{background:var(--field);color:var(--ink);border:1px solid var(--edge);border-radius:12px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.14)}label,small,.notice,html.light label,html.light small{color:var(--muted)}.rpmFolder,html.light .rpmFolder,.bearings,html.light .bearings{background:var(--field)!important;border:1px solid var(--edge)!important;border-radius:16px}.motor h3{letter-spacing:-.025em;font-size:20px}.motor .specGrid p{border:1px solid var(--edge);border-radius:12px}.gallery img{border-radius:13px}.view:not(.hidden){animation:appear .24s ease-out}#auth{max-width:480px;margin:clamp(30px,8vh,100px) auto;padding:32px;position:relative;overflow:hidden}#auth:before{content:'MOTORBASE  /  FUTURE GLASS';display:block;color:var(--accent);font-size:11px;letter-spacing:.17em;font-weight:700;margin-bottom:20px}#auth h2{font-size:27px;letter-spacing:-.04em}dialog{border-radius:24px;box-shadow:var(--shadow)}dialog::backdrop{backdrop-filter:blur(8px)}
+@media(max-width:1000px){.quickTiles{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){#app,#app.compact{display:block}main{padding:14px}header{padding:12px;gap:6px}.brandHead{min-width:145px}.brandHead small{letter-spacing:0;font-size:10px}#sideNav{border-radius:20px;margin-bottom:16px}#app.compact #sideNav .navLabel,#app.compact .navBrand span,#app.compact .navFoot{display:initial}#app.compact #sideNav button{justify-content:flex-start}.hero{padding:22px;min-height:155px}.quickTiles button{padding:16px;min-height:125px}.stat{padding:15px;min-height:105px}.stat strong{font-size:29px}.mobileNav{bottom:calc(10px + env(safe-area-inset-bottom));left:10px;right:10px;border:1px solid var(--edge);border-radius:22px;background:var(--glass);backdrop-filter:blur(20px);box-shadow:var(--shadow);padding:8px 5px}.mobileNav button{min-width:0;flex:1;border-radius:12px;font-size:10px}.mobileNav button.active{background:rgba(var(--accent-rgb),.16);color:var(--ink)}body:has(#app:not(.hidden)){padding-bottom:100px}#auth{padding:24px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Industrial Luxury */
+body{background-image:linear-gradient(rgba(99,160,210,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(99,160,210,.035) 1px,transparent 1px),radial-gradient(ellipse at 85% 0%,#20274c,transparent 55%);background-size:32px 32px,32px 32px,100% 100%}html.light body{background-color:#edf3fa;background-image:linear-gradient(rgba(40,90,140,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(40,90,140,.045) 1px,transparent 1px);background-size:32px 32px}
+.hero{position:relative;min-height:210px;padding-right:37%;isolation:isolate}.hero .motorArt{position:absolute;right:1%;top:0;width:38%;height:100%;z-index:-1;pointer-events:none}.hero:after{opacity:.3}.pageHeading{position:relative;padding-right:180px}.dashClock{position:absolute;right:0;top:0;text-align:right;display:grid;gap:4px}.dashClock strong{font-size:25px;font-variant-numeric:tabular-nums;color:var(--accent)}.dashClock small{color:var(--muted)}
+.globalSearch{display:flex;gap:10px;margin:16px 0}.globalSearch input{flex:1;min-width:0;margin:0}.globalSearch button{width:auto;margin:0;padding:12px 24px}.stat{position:relative;overflow:hidden;padding:22px;min-height:145px;background:linear-gradient(145deg,color-mix(in srgb,var(--tile) 12%,transparent),transparent 75%),var(--surface)}.stat strong{font-size:42px;color:var(--tile)}.stat .navIcon{position:absolute;right:20px;top:20px;width:28px;height:28px;color:var(--tile)}.stats .stat:nth-child(1){--tile:#38bdf8}.stats .stat:nth-child(2){--tile:#34d399}.stats .stat:nth-child(3){--tile:#a78bfa}.stats .stat:nth-child(4){--tile:#fbbf24}
+.quickTiles button{--tile:#38bdf8;transition:transform .2s,border-color .2s,box-shadow .2s}.quickTiles button[data-view=add]{--tile:#34d399}.quickTiles button[data-view=scan]{--tile:#a78bfa}.quickTiles button[data-view=favorites]{--tile:#fbbf24}.quickTiles button[data-view=docs]{--tile:#2dd4bf}.quickTiles button[data-view=history]{--tile:#fb923c}.quickTiles button .navIcon{color:var(--tile);filter:drop-shadow(0 0 7px color-mix(in srgb,var(--tile) 45%,transparent))}.quickTiles button:hover{border-color:var(--tile);box-shadow:0 8px 30px color-mix(in srgb,var(--tile) 18%,transparent);transform:translateY(-3px)}.navBrand img{box-shadow:0 0 20px rgba(var(--accent-rgb),.3);border-radius:12px}.navBrand span{letter-spacing:1px}html.light .stats .stat:nth-child(1),html.light .quickTiles button{--tile:#0369a1}html.light .stats .stat:nth-child(2),html.light .quickTiles button[data-view=add],html.light .quickTiles button[data-view=docs]{--tile:#047857}html.light .stats .stat:nth-child(3),html.light .quickTiles button[data-view=scan]{--tile:#6d28d9}html.light .stats .stat:nth-child(4),html.light .quickTiles button[data-view=favorites],html.light .quickTiles button[data-view=history]{--tile:#a16207}
+@media(max-width:760px){.hero{padding-right:25%;min-height:180px}.hero .motorArt{width:42%;opacity:.45;right:0}.pageHeading{padding-right:115px}.dashClock strong{font-size:19px}.dashClock small{font-size:10px}.stat{padding:14px;min-height:120px}.stat strong{font-size:32px}.stat .navIcon{width:18px;height:18px;right:10px;top:10px}.globalSearch button{padding:10px 14px}}@media(prefers-reduced-motion:reduce){.quickTiles button{transition:none}.quickTiles button:hover{transform:none}}
+
+.coilFolders{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.coilEntry{border:1px solid var(--edge);border-radius:16px;padding:14px;margin:10px 0;background:var(--surface)}.coilEntry p{margin:8px 0}.coilEntry button{margin:4px 6px 0 0}.quickTiles button[data-view=coils]{--tile:#a78bfa}@media(max-width:760px){.coilFolders{grid-template-columns:1fr}}
+body.guest [data-view="add"],body.guest [data-view="scan"],body.guest [data-view="favorites"],body.guest [data-view="history"],body.guest #add,body.guest #favOnly,body.guest #historyBtn,body.guest #backupBtn,body.guest #excelTemplate,body.guest #excelFile,body.guest label[for="excelFile"],body.guest #excelImport,body.guest #coilForm,body.guest #coilHeading,body.guest #logout{display:none!important}
+
+/* Stałe menu boczne */
+#menuToggle,#collapseNav,.mobileNav{display:none!important}
+#app:not(.hidden){display:grid;grid-template-columns:244px minmax(0,1fr);align-items:start}
+#sideNav{display:block;position:sticky;top:10px;max-height:calc(100dvh - 20px);overflow-y:auto;overscroll-behavior:contain}
+body:has(#app:not(.hidden)){padding-bottom:0}
+@media(max-width:760px){
+main{padding:8px}#app:not(.hidden){grid-template-columns:78px minmax(0,1fr);gap:8px}
+#sideNav{padding:5px;margin:0;border-radius:14px;min-width:0}
+#sideNav .navBrand{justify-content:center;padding:8px 0}#sideNav .navBrand img{width:32px}#sideNav .navBrand span,#sideNav .navFoot{display:none}
+#sideNav nav{gap:3px}#sideNav button{flex-direction:column;justify-content:center;text-align:center;gap:3px;padding:7px 2px;min-height:48px;font-size:10px;line-height:1.15;overflow-wrap:anywhere}#sideNav .navIcon{width:20px;height:20px}#sideNav .navLabel{display:block;max-width:100%}
+#workspace{min-width:0;overflow-wrap:anywhere}.pageHeading{padding-right:0}.dashClock{position:static;text-align:left}.hero{padding:14px;min-height:130px}.hero .motorArt{opacity:.15}.quickTiles,.stats,.grid,.motor .specGrid{grid-template-columns:1fr}.quickTiles button:first-child{grid-column:auto}.globalSearch{flex-wrap:wrap}.globalSearch input{flex-basis:100%}.panel{padding:12px}.stat{min-height:90px}
+}
+</style>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"></head>
+
+<body>
+
+<header><button id="menuToggle" class="secondary" aria-label="Menu" aria-expanded="false">☰</button><div class="brandHead">
+<h1>MotorBase PRO 4.3</h1>
+<small>Profesjonalna baza silników elektrycznych</small>
+</div><button id="themeBtn" class="secondary">Tryb jasny / ciemny</button><button id="installBtn">Zainstaluj aplikację</button><p id="installInfo" role="status"></p></header>
+
+<main>
+
+<p id="message" role="status"></p>
+
+<section id="auth" class="panel">
+
+<h2>Logowanie do aplikacji</h2><button id="guestEnter" type="button">Wejdź bez logowania</button><p>Tryb gościa – tylko odczyt.</p>
+
+<label>Adres e-mail</label>
+<input id="email" type="email" autocomplete="email" placeholder="Twój e-mail">
+
+<label>Hasło</label>
+<input id="password" type="password" autocomplete="current-password" placeholder="Minimum 8 znaków">
+
+<button id="login">Zaloguj się</button>
+<button id="register" class="green">Zarejestruj się</button>
+
+</section>
+
+<section id="app" class="hidden">
+<aside id="sideNav"><div class="navBrand"><img src="./icon-192.png" alt=""><span>MOTORBASE PRO <small>BAZA DANYCH NAWOJOWYCH</small></span></div><button id="collapseNav" class="secondary" title="Zwiń lub rozwiń menu" aria-label="Zwiń lub rozwiń menu">⇔</button><nav aria-label="Menu główne">
+<button data-view="home" data-icon="▦">Pulpit</button><button data-view="catalog" data-icon="▤">Baza silników</button><button data-view="add" data-icon="＋">Dodaj silnik</button><button data-view="scan" data-icon="◎">Skanuj tabliczkę</button><button data-view="favorites" data-icon="☆">Ulubione</button><button data-view="docs" data-icon="▧">Dokumentacja i Excel</button><button data-view="history" data-icon="◷">Historia zmian</button><button data-view="coils">Cewki luzowników</button><button data-view="calc">Kalkulator nawojowy</button><button data-view="account" data-icon="⚙">Moje konto</button></nav><small class="navFoot">MotorBase PRO • 4.3</small></aside>
+<nav class="mobileNav" aria-label="Szybkie menu"><button data-view="home">Pulpit</button><button data-view="catalog">Baza</button><button data-view="add">Dodaj</button><button data-view="favorites">Ulubione</button><button data-view="account">Konto</button></nav><div id="workspace"><div class="pageHeading"><small>WORKSPACE / MOTORBASE</small><h2 id="viewTitle">Pulpit</h2><div class="dashClock"><strong id="clockTime"></strong><small id="clockDate"></small></div></div>
+<div id="accountView" class="view hidden">
+
+<div class="panel">
+<small id="accountLabel">Zalogowany użytkownik</small><button id="guestLogin" class="hidden">Zaloguj się lub załóż konto</button>
+<div class="profileAvatar" id="avatar">M</div><p id="account"></p><label>Kolor akcentu<select id="accentChoice"><option value="blue">Niebieski</option><option value="teal">Turkusowy</option><option value="violet">Fioletowy</option></select></label>
+<button id="logout" class="secondary">Wyloguj</button>
+</div>
+
+</div><div id="homeView" class="view"><div class="hero"><small>INDUSTRIAL LUXURY / 4.3</small><h3>Dane Nawojowe Silników Elektrycznych</h3><p>Inteligentny katalog silników i dokumentacji.</p><svg class="motorArt" viewBox="0 0 420 250" aria-hidden="true"><defs><linearGradient id="mbMetal" x2="0" y2="1"><stop stop-color="#92c8e8"/><stop offset=".35" stop-color="#355b80"/><stop offset="1" stop-color="#10253e"/></linearGradient><radialGradient id="mbGlow"><stop stop-color="#38bdf8" stop-opacity=".35"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></radialGradient></defs><ellipse cx="230" cy="130" rx="190" ry="120" fill="url(#mbGlow)"/><ellipse cx="220" cy="218" rx="145" ry="12" fill="#071322" opacity=".55"/><path d="M108 175h35l-8 38H80v-12z M248 175h34l24 38h-65z" fill="#294866" stroke="#729abd"/><rect x="100" y="65" width="185" height="132" rx="30" fill="url(#mbMetal)" stroke="#81b5da" stroke-width="2"/><path d="M120 74v105q0 12 12 12" stroke="#76a9d0" stroke-width="5" opacity=".65"/><path d="M135 74v105q0 12 12 12" stroke="#76a9d0" stroke-width="5" opacity=".65"/><path d="M150 74v105q0 12 12 12" stroke="#76a9d0" stroke-width="5" opacity=".65"/><path d="M165 74v105q0 12 12 12" stroke="#76a9d0" stroke-width="5" opacity=".65"/><path d="M180 74v105q0 12 12 12" stroke="#76a9d0" stroke-width="5" opacity=".65"/><path d="M195 74v105q0 12 12 12" stroke="#76a9d0" stroke-width="5" opacity=".65"/><path d="M210 74v105q0 12 12 12" stroke="#76a9d0" stroke-width="5" opacity=".65"/><path d="M225 74v105q0 12 12 12" stroke="#76a9d0" stroke-width="5" opacity=".65"/><path d="M240 74v105q0 12 12 12" stroke="#76a9d0" stroke-width="5" opacity=".65"/><ellipse cx="282" cy="131" rx="47" ry="67" fill="url(#mbMetal)" stroke="#8ac6ef" stroke-width="3"/><ellipse cx="282" cy="131" rx="34" ry="49" fill="#1a3856" stroke="#6e9fc5" stroke-width="2"/><ellipse cx="282" cy="131" rx="17" ry="24" fill="#89a9c2"/><path d="M282 119h65q15 12 0 24h-65z" fill="url(#mbMetal)" stroke="#a5d6ef"/><ellipse cx="347" cy="131" rx="7" ry="12" fill="#b4d7e9"/><rect x="145" y="38" width="86" height="39" rx="6" fill="url(#mbMetal)" stroke="#8bb9d8"/><path d="M150 45h75" stroke="#a9d9f5"/><path d="M91 83q-24 48 0 95" fill="none" stroke="#65a7d6" stroke-width="8"/><path d="M60 224h320" stroke="#38bdf8" opacity=".35"/></svg></div><form id="globalSearch" class="globalSearch"><input id="globalQuery" aria-label="Wyszukaj silnik" placeholder="Wyszukaj typ, producenta, moc lub łożysko…"><button type="submit">Szukaj</button></form><div class="grid stats">
+
+<div class="stat">
+Silniki w bazie
+<strong id="total">0</strong>
+</div>
+
+<div class="stat">
+Moje silniki
+<strong id="mine">0</strong>
+</div>
+
+<div class="stat">
+Producenci
+<strong id="brands">0</strong>
+</div>
+
+<div class="stat">
+Ulubione
+<strong id="favCount">0</strong><small>Wyniki wyszukiwania: <span id="results">0</span></small>
+</div>
+
+</div>
+
+<h3>Szybki dostęp</h3><div class="quickTiles">
+<button data-view="catalog"><b>▤</b><strong>Baza silników</strong><small>Przeglądaj i wyszukuj</small></button>
+<button data-view="add"><b>＋</b><strong>Dodaj silnik</strong><small>Nowa karta katalogowa</small></button>
+<button data-view="scan"><b>◎</b><strong>Skanuj tabliczkę</strong><small>Odczyt danych OCR</small></button>
+<button data-view="favorites"><b>☆</b><strong>Ulubione</strong><small>Twoje zapisane silniki</small></button>
+<button data-view="docs"><b>▧</b><strong>Dokumentacja</strong><small>Excel, PDF i druk</small></button>
+<button data-view="calc"><b>∑</b><strong>Kalkulator nawojowy</strong><small>Średnica równoważna drutu</small></button><button data-view="coils"><b>◎</b><strong>Cewki luzowników</strong><small>Duże i małe luzowniki</small></button><button data-view="history"><b>◷</b><strong>Historia zmian</strong><small>Twoje ostatnie operacje</small></button></div><div class="dashExtra"><section class="panel"><h3>Silniki według obrotów</h3><div id="rpmChart"></div></section><section class="panel"><h3>Ostatnio dodane</h3><div id="recentMotors"></div><p id="photoCount" class="notice"></p></section></div><p class="notice">Prywatne notatki, PDF i druk znajdziesz na kartach silników.</p></div>
+<div id="calcView" class="view hidden"><section class="panel"><h3>Kalkulator średnicy równoważnej</h3><label for="wireCalc">Ilość × średnica drutu (mm)</label><input id="wireCalc" placeholder="np. 2x0.60" value="2x0.60"><div class="stat"><small>Najbliższa średnica z siatki 0,05 mm</small><strong id="wireRounded">—</strong><p id="wireDetails" aria-live="polite"></p></div><button id="wireClear" class="secondary" type="button">Wyczyść</button><p class="notice">Siatka co 0,05 mm jest umowna, nie jest katalogiem producenta. Wynik dotyczy wyłącznie geometrii przekroju, nie zatwierdza zamiany drutu w uzwojeniu.</p></section><section class="panel"><h3>Jeden drut → kilka drutów</h3><label for="splitDiameter">Średnica pojedynczego drutu (mm)</label><input id="splitDiameter" inputmode="decimal" placeholder="np. 1,20"><label for="splitCount">Liczba równych drutów</label><input id="splitCount" type="number" min="2" step="1" placeholder="np. 2"><div class="stat"><small>Najbliższa średnica z siatki 0,05 mm</small><strong id="splitResult">—</strong><p id="splitDetails" aria-live="polite"></p></div><button id="splitClear" class="secondary" type="button">Wyczyść</button><p class="notice">Porównanie geometryczne, nie zatwierdzenie zamiennika uzwojenia. Siatka umowna, nie katalog producenta.</p></section></div><div id="coilsView" class="view hidden"><section class="panel"><h3 id="coilHeading">Dodaj cewkę</h3><form id="coilForm"><div class="grid"><label>Wielkość luzownika<select id="coilSize" required><option value="Duży">Duży</option><option value="Mały">Mały</option></select></label><label>Liczba zwojów<input id="coilTurns" type="number" min="1" max="2147483647" step="1" required></label><label>Średnica drutu (mm)<input id="coilWire" inputmode="decimal" required placeholder="np. 0,50"></label></div><button id="coilSave" type="submit">Zapisz cewkę</button><button id="coilCancel" type="button" class="secondary hidden">Anuluj edycję</button></form><p id="coilStatus" role="status"></p></section><div class="grid coilFolders"><section class="panel"><h3>Duże luzowniki <span id="coilLargeCount"></span></h3><div id="coilLarge"></div></section><section class="panel"><h3>Małe luzowniki <span id="coilSmallCount"></span></h3><div id="coilSmall"></div></section></div></div><div id="catalogView" class="view hidden"><div class="panel"><input id="search" placeholder="🔍 Typ, producent, moc, obroty, łożysko...">
+
+<div class="grid" id="filters">
+<label>Producent<select id="fBrand"><option value="">Wszyscy</option></select></label>
+<label>Moc (kW)<input id="fPower" type="number" step="any"></label>
+<label>Grupa obrotów<select id="fRpm"><option value="">Wszystkie</option></select></label>
+<label>Liczba żłobków<input id="fSlots" type="number"></label>
+<label>Drut nawojowy<input id="fWire"></label>
+<label>Łożysko<input id="fBearing"></label>
+</div>
+<button id="favOnly" class="secondary">☆ Ulubione: wszystkie</button>
+<button id="resetFilters" class="secondary">Wyczyść filtry</button>
+</div></div><div id="docsView" class="view hidden"><button id="historyBtn" class="secondary">Historia moich zmian</button>
+<button id="backupBtn" class="secondary">Eksport moich danych JSON</button>
+
+<div class="panel"><h3>Dokumentacja i Excel</h3>
+<button id="excelExport">Eksport do Excela</button>
+<button id="excelTemplate" class="secondary">Szablon importu Excel</button>
+<label for="excelFile">Import z Excela (.xlsx)</label><input id="excelFile" type="file" accept=".xlsx">
+<button id="excelImport" class="green">Sprawdź i importuj</button><pre id="importReport" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></div>
+</div><div id="catalogActions" class="hidden"><button id="add">＋ Dodaj silnik</button>
+<button id="refresh" class="secondary">Odśwież bazę</button>
+
+</div><section id="editor" class="panel hidden">
+
+<h2 id="editorTitle">Dodaj silnik</h2>
+
+<form id="motorForm">
+
+<div class="panel"><h3>Skanuj tabliczkę znamionową</h3><input id="ocrFile" type="file" accept="image/*"><button type="button" id="ocrBtn">Odczytaj zdjęcie</button><p id="ocrStatus" role="status"></p><textarea id="ocrText" rows="5" placeholder="Rozpoznany tekst – możesz poprawić"></textarea><button type="button" id="ocrApply">Zaproponuj dane</button><p class="notice">Sprawdź każdą wartość. Przy kilku wartościach napięcia lub prądu wpisz właściwą ręcznie. OCR nie potwierdza parametrów technicznych.</p></div><div id="fields" class="grid"></div>
+
+<div class="bearings">
+
+<h4>⚙ Łożyska silnika</h4>
+
+<label>Łożysko tarczy przedniej</label>
+<input id="lozysko_przednie" placeholder="Oznaczenie łożyska przedniego">
+
+<label>Łożysko tarczy tylnej</label>
+<input id="lozysko_tylne" placeholder="Oznaczenie łożyska tylnego">
+
+</div>
+
+<label>Uwagi dodatkowe</label>
+<textarea id="uwagi" rows="4"></textarea>
+
+<label>Adres zdjęcia</label>
+<input id="zdjecie_url" type="url">
+
+<h3>📷 Galeria zdjęć</h3>
+<label for="photoFiles">Zdjęcia silnika lub tabliczki znamionowej (maks. 10 MB na plik)</label>
+<input id="photoFiles" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+<div id="editGallery" class="gallery"></div>
+<p class="notice">Usunięcie zdjęcia zostanie zatwierdzone po zapisaniu silnika.</p>
+<button id="save" type="submit" class="green">Zapisz silnik</button>
+
+<button type="button" id="cancel" class="secondary">Anuluj</button>
+
+</form>
+
+</section>
+
+<div id="catalogList" class="hidden"><h2>📁 Katalog silników elektrycznych</h2>
+
+<p class="notice">
+Silniki są automatycznie segregowane według mocy (kW) i grup obrotów.
+Dane dodawane przez społeczność nie są automatycznie weryfikowane.
+Przed wykorzystaniem wymagają sprawdzenia przez wykwalifikowanego specjalistę.
+</p>
+
+<button id="layoutToggle" class="secondary">Widok: lista</button><button id="expandAll" class="secondary">Rozwiń wszystkie</button>
+<button id="collapseAll" class="secondary">Zwiń wszystkie</button>
+
+<div id="motors"></div></div></div>
+
+</section>
+
+</main>
+
+<footer>
+MotorBase PRO © 2026 | Wersja 3.0
+</footer>
+
+<dialog id="historyDialog" style="max-width:90vw;max-height:80vh;width:700px;background:#111c30;color:white;border:1px solid #38bdf8"><button id="closeHistory">Zamknij</button><div id="historyList"></div><button id="moreHistory">Więcej</button></dialog>
+<dialog id="photoDialog"><button id="closePhoto" type="button">Zamknij</button><img id="largePhoto" alt="Zdjęcie silnika"></dialog>
+<dialog id="noteDialog"><h3 id="noteTitle"></h3><textarea id="noteText" rows="7" maxlength="20000"></textarea><p id="noteStatus" role="status"></p><button id="noteSave">Zapisz notatkę</button><button id="noteClose" class="secondary">Zamknij</button></dialog><script type="module">
+
+import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const db=createClient(
+'https://tqifdlnybsjkaiwnprzh.supabase.co',
+'sb_publishable_4p3OySVasKo4SEsxRzdJZw_T0vTP-je'
+);
+
+const $=id=>document.getElementById(id);
+const msg=text=>$('message').textContent=text;
+
+let user=null;
+let guest=false;
+const canRead=()=>!!user||guest;
+let readEpoch=0;
+let motors=[];
+let favorites=new Set(), onlyFavorites=false, favoritesReady=false, historyOffset=0;
+const norm=v=>String(v??'').trim().toLowerCase();
+const filterIds=['fBrand','fPower','fRpm','fSlots','fWire','fBearing'];
+function filterOptions(id,values){const el=$(id),old=el.value;el.replaceChildren(new Option('Wszystkie',''));for(const v of values)el.add(new Option(v,v));el.value=values.includes(old)?old:'';}
+async function loadFavorites(accountId){let all=[];for(let i=0;;i+=500){const {data,error}=await db.from('motor_favorites').select('motor_id').eq('user_id',accountId).order('motor_id').range(i,i+499);if(user?.id!==accountId)return;if(error){favoritesReady=false;msg(error.message);return;}all.push(...data);if(data.length<500)break;}favorites=new Set(all.map(x=>String(x.motor_id)));favoritesReady=true;}
+async function toggleFavorite(m,b){if(!user||!favoritesReady)return;const uid=user.id,id=String(m.id);b.disabled=true;try{const result=favorites.has(id)?await db.from('motor_favorites').delete().eq('user_id',uid).eq('motor_id',id):await db.from('motor_favorites').insert({user_id:uid,motor_id:id});if(result.error)throw result.error;if(user?.id!==uid)return;if(favorites.has(id))favorites.delete(id);else favorites.add(id);render();}catch(e){msg(e.message);}finally{b.disabled=false;}}
+async function historyPage(reset=false){if(!user)return;const uid=user.id;if(reset){historyOffset=0;$('historyList').replaceChildren();}const b=$('moreHistory');b.disabled=true;try{const {data,error}=await db.from('motor_history').select('*').eq('user_id',uid).order('id',{ascending:false}).range(historyOffset,historyOffset+49);if(error)throw error;if(user?.id!==uid)return;for(const h of data){const d=document.createElement('details'),t=document.createElement('summary'),pre=document.createElement('pre');t.textContent=new Date(h.created_at).toLocaleString('pl-PL')+' — '+({INSERT:'Dodano',UPDATE:'Zmieniono',DELETE:'Usunięto'}[h.action]||h.action)+' — '+(h.new_data?.typ||h.old_data?.typ||h.motor_id);pre.style.whiteSpace='pre-wrap';pre.textContent=JSON.stringify({przed:h.old_data,po:h.new_data},null,2);d.append(t,pre);$('historyList').append(d);}if(reset&&!data.length)$('historyList').textContent='Brak historii.';historyOffset+=data.length;b.hidden=data.length<50;}catch(e){msg(e.message);$('historyList').append(document.createTextNode(e.message));}finally{b.disabled=false;}}
+$('historyBtn').onclick=()=>{if(!user)return;$('historyDialog').showModal();historyPage(true);};$('closeHistory').onclick=()=>$('historyDialog').close();$('moreHistory').onclick=()=>historyPage();
+$('backupBtn').onclick=async()=>{if(!user)return;const uid=user.id;let rows=[];try{for(let i=0;;i+=500){const {data,error}=await db.from('motors').select('*').eq('user_id',uid).order('id').range(i,i+499);if(error)throw error;if(user?.id!==uid)return;rows.push(...data);if(data.length<500)break;}const blob=new Blob([JSON.stringify({version:'3.0',exported_at:new Date().toISOString(),motors:rows},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='motorbase-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);msg('Wyeksportowano dane. Pliki zdjęć nie są zawarte w kopii.');}catch(e){msg(e.message);}};
+for(const id of filterIds)$(id).oninput=()=>render();
+$('resetFilters').onclick=()=>{for(const id of filterIds)$(id).value='';$('search').value='';onlyFavorites=false;$('favOnly').textContent='☆ Ulubione: wszystkie';render();};
+$('favOnly').onclick=()=>navigate(onlyFavorites?'catalog':'favorites');
+let editing=null;
+let keptPhotos=[];
+let originalPhotos=[];
+const bucket=db.storage.from('motor-photos');
+const photoPaths=m=>Array.isArray(m?.zdjecia)?m.zdjecia.filter(p=>typeof p==='string'):[];
+$('closePhoto').onclick=()=>$('photoDialog').close();
+function showPhoto(path,root,onRemove){
+ const box=document.createElement('div');box.className='photo';
+ const img=document.createElement('img');img.alt='Zdjęcie silnika';img.loading='lazy';
+ box.append(img);root.append(box);
+ bucket.createSignedUrl(path,3600).then(({data,error})=>{
+ if(error){img.replaceWith(document.createTextNode('Zdjęcie niedostępne'));return;}
+ img.src=data.signedUrl;img.onclick=()=>{$('largePhoto').src=data.signedUrl;$('photoDialog').showModal();};
+ });
+ if(onRemove){const b=document.createElement('button');b.type='button';b.className='danger';b.textContent='Usuń zdjęcie';b.onclick=onRemove;box.append(b);}
+}
+function editPhotos(){const root=$('editGallery');root.replaceChildren();for(const path of keptPhotos)showPhoto(path,root,()=>{keptPhotos=keptPhotos.filter(p=>p!==path);editPhotos();});}
+async function removePhotos(paths){if(!paths.length)return;const {error}=await bucket.remove(paths);if(error)msg('Dane zapisane, ale nie udało się usunąć plików: '+error.message);}
+
+
+// POLA FORMULARZA
+
+const fields=[
+['producent','Producent','text'],
+['typ','Typ silnika','text'],
+['moc_kw','Moc (kW)','number'],
+['prad_a','Prąd (A)','number'],
+['napiecie_v','Napięcie (V)','number'],
+['obroty','Obroty (obr/min)','number'],
+['czestotliwosc_hz','Częstotliwość (Hz)','number'],
+['liczba_zlobkow','Liczba żłobków','number'],
+['liczba_cewek','Ilość cewek','number'],
+['ilu_palcowe','Ilu palcowe','text'],
+['liczba_zwojow','Liczba zwojów','number'],
+['srednica_drutu','Średnica drutu (mm)','text'],
+['liczba_drutow','Liczba drutów','number'],
+['rodzaj_uzwojenia','Rodzaj uzwojenia','text'],
+['polaczenie','Połączenie','text'],
+['liczba_obwodow','Liczba obwodów','number'],
+['poskok','Poskok','text']
+];
+
+// LISTY WYBORU
+
+const choices={
+
+rodzaj_uzwojenia:[
+'Jednowarstwowe',
+'Dwuwarstwowe',
+'Jedno-dwuwarstwowe',
+'Inne'
+],
+
+polaczenie:[
+'Gwiazda (Y)',
+'Trójkąt (Δ)',
+'Gwiazda / Trójkąt (Y/Δ)',
+'Podwójna gwiazda (YY)',
+'Podwójny trójkąt (ΔΔ)',
+'Dahlander',
+'Inne'
+]
+
+};
+
+// TWORZENIE FORMULARZA
+
+for(const [id,label,type] of fields){
+
+const box=document.createElement('div');
+const lab=document.createElement('label');
+
+lab.textContent=label;
+lab.htmlFor=id;
+
+const input=document.createElement(
+choices[id]?'select':'input'
+);
+
+input.id=id;
+
+if(choices[id]){
+
+input.add(new Option('Wybierz...',''));
+
+for(const value of choices[id]){
+input.add(new Option(value,value));
+}
+
+}else{
+
+input.type=type;
+
+if(type==='number'){
+
+input.step=[
+'obroty',
+'liczba_zlobkow',
+'liczba_cewek',
+'liczba_zwojow',
+'liczba_drutow',
+'liczba_obwodow'
+].includes(id)?'1':'any';
+
+input.min='0';
+
+}
+
+}
+
+if(id==='typ')input.required=true;
+if(id==='liczba_cewek'){input.placeholder='np. 12';input.max='2147483647';}
+if(id==='ilu_palcowe')input.placeholder='np. 3-palcowe';
+
+box.append(lab,input);
+$('fields').append(box);
+
+}
+
+// LOGOWANIE
+
+$('login').onclick=async()=>{
+
+const {error}=await db.auth.signInWithPassword({
+
+email:$('email').value.trim(),
+password:$('password').value
+
+});
+
+msg(error?error.message:'Zalogowano pomyślnie.');
+
+};
+
+// REJESTRACJA
+
+$('register').onclick=async()=>{
+
+if($('password').value.length<8){
+
+msg('Hasło musi mieć minimum 8 znaków.');
+return;
+
+}
+
+const {error}=await db.auth.signUp({
+
+email:$('email').value.trim(),
+password:$('password').value,
+
+options:{
+emailRedirectTo:location.origin+location.pathname
+}
+
+});
+
+msg(error?error.message:'Sprawdź pocztę i potwierdź rejestrację.');
+
+};
+
+// WYLOGOWANIE
+
+$('logout').onclick=async()=>{
+
+const {error}=await db.auth.signOut();
+
+msg(error?error.message:'Wylogowano.');
+
+};
+
+// POBIERANIE SILNIKÓW
+
+async function load(){
+
+if(!canRead())return;
+
+const accountId=user?.id;const epoch=++readEpoch;
+
+let all=[];
+let from=0;
+
+while(true){
+
+const {data,error}=await db.from('motors')
+.select('*')
+.order('created_at',{ascending:false})
+.order('id')
+.range(from,from+499);
+
+if(!canRead()||epoch!==readEpoch||user?.id!==accountId)return;
+
+if(error){
+
+msg(error.message);
+return;
+
+}
+
+all.push(...data);
+
+if(data.length<500)break;
+
+from+=500;
+
+}
+
+motors=all;
+if(user)await loadFavorites(accountId);if(!canRead()||epoch!==readEpoch||user?.id!==accountId)return;
+filterOptions('fBrand',[...new Set(motors.map(m=>norm(m.producent)).filter(Boolean))].sort());
+filterOptions('fRpm',[...new Set(motors.map(m=>String(rpmGroup(m))))].sort((a,b)=>Number(b)-Number(a)));
+
+$('total').textContent=motors.length;
+
+$('mine').textContent=motors.filter(
+m=>!!user&&m.user_id===user.id
+).length;
+
+$('brands').textContent=new Set(
+
+motors.map(
+m=>m.producent?.trim().toLowerCase()
+).filter(Boolean)
+
+).size;
+
+render();
+
+}
+
+// GRUPOWANIE OBROTÓW
+
+function rpmGroup(m){
+
+const rpm=Number(m.obroty);
+const hz=Number(m.czestotliwosc_hz)||50;
+
+if(!rpm||rpm<=0)return 0;
+
+const groups=[
+3000,1500,1000,750,600,500
+].map(n=>Math.round(n*hz/50));
+
+const nearest=groups.reduce((a,b)=>
+Math.abs(b-rpm)<Math.abs(a-rpm)?b:a
+);
+
+return Math.abs(nearest-rpm)/nearest<=0.15
+?nearest:rpm;
+
+}
+
+// WYŚWIETLANIE SILNIKÓW
+
+function render(){
+ updateDashboard();
+
+const q=$('search').value.toLowerCase().trim();
+
+const list=motors.filter(m=>{
+
+if(onlyFavorites&&!favorites.has(String(m.id)))return false;
+if($('fBrand').value&&norm(m.producent)!==$('fBrand').value)return false;
+if($('fRpm').value&&String(rpmGroup(m))!==$('fRpm').value)return false;
+for(const [id,key] of [['fPower','moc_kw'],['fSlots','liczba_zlobkow']])if($(id).value!==''&&(m[key]==null||Number(m[key])!==Number($(id).value)))return false;
+if(!norm(m.srednica_drutu).includes(norm($('fWire').value)))return false;
+if(!norm(m.lozysko_przednie).includes(norm($('fBearing').value))&&!norm(m.lozysko_tylne).includes(norm($('fBearing').value)))return false;
+if(!q)return true;
+
+const values=[
+
+...fields.map(([id])=>m[id]),
+m.lozysko_przednie,
+m.lozysko_tylne,
+m.uwagi,
+rpmGroup(m)
+
+];
+
+return q.split(/\s+/).every(word=>
+
+values.some(v=>
+String(v??'').toLowerCase().includes(word)
+)
+
+);
+
+});
+
+$('results').textContent=list.length;
+
+const root=$('motors');
+
+const opened=new Set(
+
+[...root.querySelectorAll('details[open]')]
+.map(d=>d.dataset.key)
+
+);
+
+root.replaceChildren();
+
+if(!list.length){
+
+const p=document.createElement('p');
+
+p.textContent='Brak silników spełniających kryteria.';
+
+root.append(p);
+
+return;
+
+}
+
+// SORTOWANIE
+
+function motorPower(m){
+ const raw=String(m.moc_kw??'').trim().replace(',','.');
+ const n=Number(raw);
+ return raw&&Number.isFinite(n)&&n>0?n:null;
+}
+
+list.sort((a,b)=>
+
+(motorPower(a)??Infinity)-(motorPower(b)??Infinity)
+
+||rpmGroup(b)-rpmGroup(a)
+
+||(a.typ||'').localeCompare(
+b.typ||'','pl',{numeric:true}
+)
+
+);
+
+// FOLDERY
+
+const folders=new Map();
+
+function getFolder(m){
+
+const power=motorPower(m);
+const brand=power===null?'Brak danych o mocy':'Silniki '+String(power).replace('.',',')+' kW';
+
+const rpm=rpmGroup(m);
+
+const group=rpm
+?rpm+' obr/min'
+:'Brak danych o obrotach';
+
+const brandKey=JSON.stringify([brand]);
+
+const groupKey=JSON.stringify([brand,rpm]);
+
+if(!folders.has(brand)){
+
+const folder=document.createElement('details');
+const title=document.createElement('summary');
+
+folder.className='brandFolder';
+folder.dataset.key=brandKey;
+
+folder.open=Boolean(q)||opened.has(brandKey);
+
+folder.append(title);
+root.append(folder);
+
+folders.set(brand,{
+
+element:folder,
+title:title,
+count:0,
+subfolders:new Map()
+
+});
+
+}
+
+const parent=folders.get(brand);
+
+parent.count++;
+
+parent.title.textContent=
+'📁 '+brand+' ('+parent.count+')';
+
+if(!parent.subfolders.has(group)){
+
+const sub=document.createElement('details');
+const title=document.createElement('summary');
+
+sub.className='rpmFolder';
+sub.dataset.key=groupKey;
+
+sub.open=Boolean(q)||opened.has(groupKey);
+
+sub.append(title);
+
+parent.element.append(sub);
+
+parent.subfolders.set(group,{
+
+element:sub,
+title:title,
+count:0
+
+});
+
+}
+
+const sub=parent.subfolders.get(group);
+
+sub.count++;
+
+sub.title.textContent=
+'📂 '+group+' ('+sub.count+')';
+
+return sub.element;
+
+}
+
+// KARTY SILNIKÓW
+
+for(const m of list){
+
+const card=document.createElement('article');
+
+card.className='motor';
+
+const title=document.createElement('h3');
+
+title.textContent='⚙ '+m.typ;
+
+card.append(title);
+const fav=document.createElement('button');fav.className='secondary';fav.textContent=favorites.has(String(m.id))?'★ Usuń z ulubionych':'☆ Dodaj do ulubionych';fav.disabled=!favoritesReady;fav.onclick=()=>toggleFavorite(m,fav);
+const copy=document.createElement('button');copy.className='secondary';copy.textContent='Kopiuj dane';copy.onclick=()=>openEditor({...m,id:null,zdjecia:[],zdjecie_url:null});if(user)card.append(fav,copy);const nb=document.createElement("button");nb.textContent="🔒 Moje notatki";nb.className="secondary";nb.onclick=()=>openNote(m);if(user)card.append(nb);
+for(const [label,pdf] of [['PDF',true],['Drukuj kartę',false]]){const b=document.createElement('button');b.className='secondary';b.textContent=label;b.onclick=()=>printMotor(m,pdf);card.append(b);}
+
+const specGrid=document.createElement("div");specGrid.className="specGrid";card.append(specGrid);
+for(const [id,label] of fields){
+
+if(id==='typ'||m[id]==null||m[id]==='')continue;
+
+const p=document.createElement('p');
+
+p.textContent=label+': '+m[id];
+
+specGrid.append(p);
+
+}
+
+// ŁOŻYSKA
+
+const bearings=document.createElement('div');
+
+bearings.className='bearings';
+
+const bearingTitle=document.createElement('h4');
+
+bearingTitle.textContent='⚙ Łożyska';
+
+const front=document.createElement('p');
+
+front.textContent='Tarcza przednia: '+
+(m.lozysko_przednie||'Brak danych');
+
+const rear=document.createElement('p');
+
+rear.textContent='Tarcza tylna: '+
+(m.lozysko_tylne||'Brak danych');
+
+bearings.append(bearingTitle,front,rear);
+
+card.append(bearings);
+
+// UWAGI
+
+if(m.uwagi){
+
+const p=document.createElement('p');
+
+p.textContent='Uwagi: '+m.uwagi;
+
+card.append(p);
+
+}
+
+// ZDJĘCIE
+
+if(m.zdjecie_url){
+
+try{
+
+const url=new URL(m.zdjecie_url);
+
+if(url.protocol==='https:'){
+
+const link=document.createElement('a');
+
+link.href=url.href;
+link.textContent='📷 Zobacz zdjęcie';
+link.target='_blank';
+link.rel='noopener noreferrer';
+link.style.color='#38bdf8';
+
+card.append(link);
+
+}
+
+}catch{}
+
+}
+
+const paths=photoPaths(m);
+if(paths.length){const gallery=document.createElement('div');gallery.className='gallery';card.append(gallery);for(const path of paths)showPhoto(path,gallery);}
+// EDYCJA I USUWANIE
+
+if(user&&m.user_id===user.id){
+
+const actions=document.createElement('div');
+
+const edit=document.createElement('button');
+
+edit.textContent='✏ Edytuj';
+
+edit.onclick=()=>openEditor(m);
+
+const del=document.createElement('button');
+
+del.textContent='🗑 Usuń';
+
+del.className='danger';
+
+del.onclick=async()=>{
+
+if(!confirm('Czy na pewno usunąć silnik?'))return;
+
+if(!user)return;
+
+del.disabled=true;
+
+try{
+
+const {data,error}=await db.from('motors')
+
+.delete()
+
+.eq('id',m.id)
+
+.eq('user_id',user.id)
+
+.select('id');
+
+if(error)throw error;
+
+if(!data?.length){
+
+msg('Nie usunięto silnika. Sprawdź uprawnienia w Supabase.');
+
+return;
+
+}
+
+msg('Silnik został usunięty.');
+await removePhotos(photoPaths(m));
+
+await load();
+
+}catch(error){
+
+msg(error.message);
+
+}finally{
+
+del.disabled=false;
+
+}
+
+};
+
+actions.append(edit,del);
+
+card.append(actions);
+
+}
+
+getFolder(m).append(card);
+
+}
+
+}
+
+// FORMULARZ EDYCJI
+
+function openEditor(m=null){
+if(!user)return;
+if($('save').disabled)return;
+
+editing=m?.id??null;
+
+$('motorForm').reset();scanVersion++;$('ocrStatus').textContent='';
+originalPhotos=photoPaths(m);keptPhotos=[...originalPhotos];editPhotos();
+
+$('editorTitle').textContent=m
+?(m.id?'Edytuj silnik':'Kopiuj silnik – nowy wpis')
+:'Dodaj silnik';
+
+for(const [id] of fields){
+
+const value=m?.[id]??
+(id==='czestotliwosc_hz'?50:'');
+
+const element=$(id);
+
+if(element.tagName==='SELECT'){
+
+for(const option of [...element.options]){
+
+if(option.value&&!choices[id].includes(option.value)){
+option.remove();
+}
+
+}
+
+if(value&&! [...element.options].some(
+o=>o.value===String(value)
+)){
+
+element.add(new Option(value,value));
+
+}
+
+}
+
+element.value=value;
+
+}
+
+$('lozysko_przednie').value=m?.lozysko_przednie??'';
+
+$('lozysko_tylne').value=m?.lozysko_tylne??'';
+
+$('uwagi').value=m?.uwagi??'';
+
+$('zdjecie_url').value=m?.zdjecie_url??'';
+
+navigate('editor');
+$('editor').classList.remove('hidden');
+
+$('editor').scrollIntoView({
+
+behavior:'smooth'
+
+});
+
+}
+
+// ZAPIS SILNIKA
+
+$('motorForm').onsubmit=async e=>{
+
+e.preventDefault();
+
+if(!user)return;
+
+const payload={};
+
+for(const [id,label,type] of fields){
+
+const v=$(id).value.trim();
+
+payload[id]=v===''
+?null
+:type==='number'?Number(v):v;
+
+}
+
+payload.lozysko_przednie=
+$('lozysko_przednie').value.trim()||null;
+
+payload.lozysko_tylne=
+$('lozysko_tylne').value.trim()||null;
+
+payload.uwagi=
+$('uwagi').value.trim();
+
+payload.zdjecie_url=
+$('zdjecie_url').value.trim()||null;
+
+if(!payload.typ){
+
+msg('Podaj typ silnika.');
+
+return;
+
+}
+
+const duplicate=motors.find(m=>m.id!==editing&&norm(m.typ)===norm(payload.typ)&&norm(m.producent)===norm(payload.producent));
+if(duplicate&&!confirm('Podobny silnik jest już w bazie: '+duplicate.typ+'. Zapisać mimo to?'))return;
+const files=[...$('photoFiles').files];
+if(files.some(f=>!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>10*1024*1024)){msg('Wybierz JPG, PNG lub WEBP do 10 MB.');return;}
+const owner=user.id;const target=editing;const retained=[...keptPhotos];const removed=originalPhotos.filter(p=>!retained.includes(p));
+const uploaded=[];let committed=false;
+$('save').disabled=true;
+$('cancel').disabled=true;$('add').disabled=true;
+
+try{
+
+for(const file of files){
+ const ext={'image/jpeg':'jpg','image/png':'png','image/webp':'webp'}[file.type];
+ const path=owner+'/'+crypto.randomUUID()+'.'+ext;
+ const {error}=await bucket.upload(path,file,{contentType:file.type,upsert:false});
+ if(error)throw error;uploaded.push(path);
+}
+if(user?.id!==owner)throw new Error('Sesja została zmieniona.');
+payload.zdjecia=[...retained,...uploaded];
+const query=target
+
+?db.from('motors')
+.update(payload)
+.eq('id',target)
+.eq('user_id',user.id)
+
+:db.from('motors')
+.insert({
+
+...payload,
+user_id:user.id
+
+});
+
+const {data,error}=await query.select('id');
+
+if(error)throw error;
+
+if(!data?.length){
+
+throw new Error('Nie zapisano silnika. Sprawdź uprawnienia.');
+
+}
+
+committed=true;
+msg('Silnik został zapisany.');
+await removePhotos(removed);
+
+$('editor').classList.add('hidden');
+
+editing=null;
+navigate('catalog');
+
+await load();
+
+}catch(error){
+
+msg(error.message);
+
+}finally{
+
+if(!committed&&uploaded.length&&user?.id===owner){const {error}=await bucket.remove(uploaded);if(error)msg('Zapis nieudany; nie udało się również posprzątać zdjęć: '+error.message);}
+$('save').disabled=false;$('cancel').disabled=false;$('add').disabled=false;
+
+}
+
+};
+
+// PRZYCISKI
+
+$('search').oninput=render;
+
+$('add').onclick=()=>openEditor();
+
+$('refresh').onclick=load;
+
+$('cancel').onclick=()=>{
+
+editing=null;
+
+$('editor').classList.add('hidden');
+navigate('catalog');
+
+};
+
+$('expandAll').onclick=()=>{
+
+document.querySelectorAll('#motors details')
+
+.forEach(d=>d.open=true);
+
+};
+
+$('collapseAll').onclick=()=>{
+
+document.querySelectorAll('#motors details')
+
+.forEach(d=>d.open=false);
+
+};
+
+
+function calculateWire(){
+ const m=$('wireCalc').value.trim().match(/^(\d+)\s*[x×*]\s*(\d+(?:[.,]\d+)?)$/i);
+ const n=m?Number(m[1]):0,d=m?Number(m[2].replace(',','.')):0;
+ const exact=d*Math.sqrt(n),area=Math.PI*exact*exact/4;
+ const fmt=(v,k)=>v.toFixed(k).replace('.',',');
+ $('wireRounded').textContent='—';
+ $('wireDetails').textContent='Wpisz np. 2x0.60.';
+ if(!Number.isSafeInteger(n)||n<1||d<=0||!Number.isFinite(area)||area<=0)return;
+ const rounded=Math.round(exact*20)/20;
+ if(rounded<=0||!Number.isFinite(rounded)){ $('wireDetails').textContent='Wynik poza zakresem siatki 0,05 mm.';return; }
+ const delta=((rounded/exact)**2-1)*100;
+ $('wireRounded').textContent=fmt(rounded,2)+' mm';
+ $('wireDetails').textContent='Dokładna średnica: '+fmt(exact,3)+' mm | Przekrój: '+fmt(area,4)+' mm² | Różnica przekroju: '+(delta>0?'+':'')+fmt(delta,2)+'%';
+}
+$('wireCalc').addEventListener('input',calculateWire);
+$('wireClear').onclick=()=>{$('wireCalc').value='';calculateWire();};
+calculateWire();
+function calculateSplit(){
+ const raw=$('splitDiameter').value.trim(), n=Number($('splitCount').value), d=Number(raw.replace(',','.'));
+ const result=$('splitResult'), details=$('splitDetails');
+ result.textContent='—'; details.textContent='Wpisz średnicę i liczbę drutów (minimum 2).';
+ if(!/^\d+(?:[.,]\d+)?$/.test(raw)||!Number.isSafeInteger(n)||n<2||d<=0||!Number.isFinite(d*d))return;
+ const exact=d/Math.sqrt(n), rounded=Math.round(exact*20)/20;
+ if(rounded<=0||!Number.isFinite(rounded)){details.textContent='Wynik poza zakresem siatki.';return;}
+ const fmt=(v,k)=>v.toFixed(k).replace('.',',');
+ const delta=((rounded/exact)**2-1)*100;
+ result.textContent=n+' × '+fmt(rounded,2)+' mm';
+ details.textContent='Dokładna średnica każdego: '+fmt(exact,3)+' mm | Różnica łącznego przekroju: '+(delta>0?'+':'')+fmt(delta,2)+'%';
+}
+for(const id of ['splitDiameter','splitCount'])$(id).addEventListener('input',calculateSplit);
+$('splitClear').onclick=()=>{$('splitDiameter').value='';$('splitCount').value='';calculateSplit();};
+calculateSplit();
+
+let currentView='home';
+function navigate(view){
+ if(!user&&["favorites","editor","add","scan","history"].includes(view))view="home";
+ const catalog=view==='catalog'||view==='favorites';
+ if(currentView==='editor' && view!=='editor' && $('save').disabled)return;
+ if(currentView==='editor' && view!=='editor'){ $('editor').classList.add('hidden'); editing=null; scanVersion++; }
+ currentView=view;
+ if(view==='coils')loadCoils();
+ for(const [id,show] of [['calcView',view==='calc'],['coilsView',view==='coils'],['homeView',view==='home'],['accountView',view==='account'],['docsView',view==='docs'],['catalogView',catalog],['catalogActions',catalog],['catalogList',catalog]])$(id).classList.toggle('hidden',!show);
+ if(catalog){onlyFavorites=view==='favorites';$('favOnly').textContent=onlyFavorites?'★ Tylko ulubione':'☆ Ulubione: wszystkie';render();}
+ $('viewTitle').textContent=({home:'Pulpit',catalog:'Baza silników',favorites:'Ulubione',docs:'Dokumentacja i Excel',account:'Moje konto',editor:'Karta silnika',calc:'Kalkulator nawojowy',coils:'Cewki luzowników'})[view]||'Pulpit';
+ document.querySelectorAll('#sideNav [data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
+ $('sideNav').classList.remove('open');$('menuToggle').setAttribute('aria-expanded','false');
+}
+for(const b of document.querySelectorAll('[data-view]'))b.addEventListener('click',()=>{const v=b.dataset.view;if(!user&&['history','add','scan','favorites'].includes(v))return;if(v==='history'){ $('historyBtn').click();return;}if(v==='add'||v==='scan'){openEditor();if(v==='scan')$('ocrFile').scrollIntoView({block:'center'});return;}navigate(v);});
+$('menuToggle').onclick=()=>{if(!canRead())return;const open=$('sideNav').classList.toggle('open');$('menuToggle').setAttribute('aria-expanded',String(open));};
+
+
+let coilEdit=null,coilEpoch=0;
+function resetCoils(){coilEpoch++;coilEdit=null;$('coilForm').reset();$('coilHeading').textContent='Dodaj cewkę';$('coilCancel').classList.add('hidden');$('coilStatus').textContent='';for(const id of ['coilLarge','coilSmall','coilLargeCount','coilSmallCount'])$(id).replaceChildren();}
+function cancelCoil(){coilEdit=null;$('coilForm').reset();$('coilHeading').textContent='Dodaj cewkę';$('coilCancel').classList.add('hidden');}
+$('coilCancel').onclick=cancelCoil;
+async function loadCoils(){const uid=user?.id;if(!canRead())return;const epoch=++coilEpoch;const rows=[];$('coilStatus').textContent='Ładowanie…';try{for(let i=0;;i+=500){const {data,error}=await db.from('brake_coils').select('*').order('id').range(i,i+499);if(error)throw error;if(uid!==user?.id||epoch!==coilEpoch)return;rows.push(...data);if(data.length<500)break;}for(const [size,id,count] of [['Duży','coilLarge','coilLargeCount'],['Mały','coilSmall','coilSmallCount']]){const root=$(id),items=rows.filter(r=>r.rozmiar===size);root.replaceChildren();$(count).textContent='('+items.length+')';if(!items.length)root.textContent='Brak wpisów';for(const r of items){const card=document.createElement('article');card.className='coilEntry';const title=document.createElement('strong');title.textContent='Liczba zwojów: '+r.liczba_zwojow;const wire=document.createElement('p');wire.textContent='Średnica drutu: '+String(r.srednica_drutu).replace('.',',')+' mm';card.append(title,wire);if(user&&r.user_id===uid){const edit=document.createElement('button');edit.type='button';edit.className='secondary';edit.textContent='Edytuj';edit.onclick=()=>{coilEdit=r.id;$('coilSize').value=r.rozmiar;$('coilTurns').value=r.liczba_zwojow;$('coilWire').value=r.srednica_drutu;$('coilHeading').textContent='Edytuj cewkę';$('coilCancel').classList.remove('hidden');$('coilForm').scrollIntoView({block:'center'});};const del=document.createElement('button');del.type='button';del.className='secondary';del.textContent='Usuń';del.onclick=async()=>{if(user?.id!==uid||!confirm('Usunąć ten wpis?'))return;del.disabled=true;try{const {data,error}=await db.from('brake_coils').delete().eq('id',r.id).eq('user_id',uid).select('id');if(error)throw error;if(!data.length)throw Error('Nie usunięto wpisu');if(user?.id===uid){if(coilEdit===r.id)cancelCoil();await loadCoils();}}catch(e){if(user?.id===uid)$('coilStatus').textContent=e.message;}finally{del.disabled=false;}};card.append(edit,del);}root.append(card);}}$('coilStatus').textContent='';}catch(e){if(uid===user?.id&&epoch===coilEpoch)$('coilStatus').textContent='Błąd: '+e.message;}}
+$('coilForm').onsubmit=async e=>{e.preventDefault();const uid=user?.id;if(!uid)return;const turns=Number($('coilTurns').value),raw=$('coilWire').value.trim().replace(',','.'),wire=Number(raw),size=$('coilSize').value;if(!Number.isInteger(turns)||turns<1||turns>2147483647||!/^\d+(?:\.\d+)?$/.test(raw)||!Number.isFinite(wire)||wire<=0)return $('coilStatus').textContent='Wpisz poprawne dodatnie wartości.';const b=$('coilSave'),id=coilEdit;b.disabled=true;try{const payload={rozmiar:size,liczba_zwojow:turns,srednica_drutu:wire};const q=id?db.from('brake_coils').update(payload).eq('id',id).eq('user_id',uid):db.from('brake_coils').insert({...payload,user_id:uid});const {data,error}=await q.select('id');if(error)throw error;if(!data.length)throw Error('Nie zapisano wpisu');if(user?.id===uid){cancelCoil();await loadCoils();if(user?.id===uid)$('coilStatus').textContent='Zapisano.';}}catch(e){if(user?.id===uid)$('coilStatus').textContent='Błąd: '+e.message;}finally{b.disabled=false;}};
+
+function syncAccess(){
+ document.body.classList.toggle('guest',guest&&!user);
+ $('auth').classList.toggle('hidden',canRead());
+ $('app').classList.toggle('hidden',!canRead());
+ $('account').textContent=user?.email??'Gość – tylko odczyt';
+ $('accountLabel').textContent=user?'Zalogowany użytkownik':'Tryb gościa';
+ $('guestLogin').classList.toggle('hidden',!guest||!!user);
+}
+$('guestEnter').onclick=()=>{if(user)return;guest=true;syncAccess();navigate('home');load();};
+$('guestLogin').onclick=()=>{guest=false;readEpoch++;resetCoils();motors=[];syncAccess();navigate('home');};
+
+// OBSŁUGA SESJI
+
+db.auth.onAuthStateChange((event,session)=>{
+
+const previousId=user?.id;
+
+user=session?.user??null;
+if(user)guest=false;
+
+if(previousId!==user?.id){
+
+resetCoils();motors=[];favorites=new Set();favoritesReady=false;onlyFavorites=false;$('favOnly').textContent='☆ Ulubione: wszystkie';$('historyList').replaceChildren();if($('historyDialog').open)$('historyDialog').close();
+editing=null;
+
+$('motors').replaceChildren();
+
+$('editor').classList.add('hidden');
+
+}
+
+syncAccess();
+if(previousId!==user?.id)navigate('home');
+
+if(canRead()){
+
+setTimeout(load,0);
+
+}
+
+});
+
+
+// Dokumentacja 3.0
+const excelFields=[...fields,['lozysko_przednie','Łożysko przednie','text'],['lozysko_tylne','Łożysko tylne','text'],['uwagi','Uwagi','text'],['zdjecie_url','Adres zdjęcia','text']];
+let excelModule;
+async function excel(){return excelModule??=import('https://cdn.jsdelivr.net/npm/xlsx@0.18.5/+esm').catch(e=>{excelModule=null;throw e;});}
+async function writeExcel(rows,name){const X=await excel();const sheet=X.utils.aoa_to_sheet([excelFields.map(f=>f[1]),...rows.map(m=>excelFields.map(([id])=>m[id]??''))]);sheet['!cols']=excelFields.map(f=>({wch:Math.max(18,f[1].length+3)}));const book=X.utils.book_new();X.utils.book_append_sheet(book,sheet,'Silniki');X.writeFile(book,name);}
+$('excelExport').onclick=async()=>{if(!canRead())return;try{await writeExcel(motors,'MotorBase.xlsx');}catch(e){msg('Excel: '+e.message);}};
+$('excelTemplate').onclick=async()=>{try{await writeExcel([],'MotorBase-szablon.xlsx');}catch(e){msg(e.message);}};
+$('excelImport').onclick=async()=>{const file=$('excelFile').files[0],uid=user?.id,b=$('excelImport'),report=$('importReport');if(!file||!uid){report.textContent='Wybierz plik XLSX.';return;}if(file.size>5*1024*1024){report.textContent='Maksymalny rozmiar: 5 MB.';return;}b.disabled=true;report.textContent='Sprawdzanie…';let saved=0;try{const X=await excel(),book=X.read(await file.arrayBuffer(),{type:'array',sheetRows:1002}),sheet=book.Sheets[book.SheetNames[0]],rows=X.utils.sheet_to_json(sheet,{header:1,defval:'',blankrows:false});if(rows.length>1001)throw Error('Maksymalnie 1000 wpisów na import.');const head=(rows.shift()||[]).map(norm),indexes=excelFields.map(([id,label])=>head.findIndex(h=>h===norm(id)||h===norm(label)));if(indexes[1]<0)throw Error('Brak kolumny Typ silnika. Użyj szablonu.');const existing=new Set();for(let i=0;;i+=500){const {data,error}=await db.from('motors').select('typ,producent').order('id').range(i,i+499);if(error)throw error;for(const m of data)existing.add(JSON.stringify([norm(m.producent),norm(m.typ)]));if(data.length<500)break;}const valid=[],errors=[];let duplicates=0;for(const [i,row] of rows.entries()){if(row.every(v=>v===''))continue;const m={user_id:uid};let bad='';for(const [j,[id,label,type]] of excelFields.entries()){if(indexes[j]<0)continue;const v=String(row[indexes[j]]??'').trim();if(!v){m[id]=null;continue;}if(type==='number'){const n=Number(v.replace(',','.'));if(!Number.isFinite(n)||n<0||(['obroty','liczba_zlobkow','liczba_cewek','liczba_zwojow','liczba_drutow','liczba_obwodow'].includes(id)&&(!Number.isInteger(n)||n>2147483647))){bad=label;break;}m[id]=n;}else{m[id]=v;if(id==='zdjecie_url'){try{if(new URL(v).protocol!=='https:')throw Error();}catch{bad=label;break;}}}}if(bad||!m.typ){errors.push('Wiersz danych '+(i+1)+': '+(bad||'brak typu'));continue;}const key=JSON.stringify([norm(m.producent),norm(m.typ)]);if(existing.has(key)){duplicates++;continue;}existing.add(key);valid.push(m);}const summary=`Poprawne: ${valid.length}; duplikaty: ${duplicates}; błędne: ${errors.length}`;report.textContent=summary+'\n'+errors.join('\n');if(!valid.length||!confirm(summary+'\nDodać poprawne wpisy?'))return;for(let i=0;i<valid.length;i+=50){if(user?.id!==uid)throw Error('Zmieniono sesję.');const batch=valid.slice(i,i+50);const {data,error}=await db.from('motors').insert(batch).select('id');if(error)throw error;saved+=data.length;}report.textContent+='\nZapisano: '+saved;await load();}catch(e){report.textContent+='\nBłąd: '+e.message+'; zapisano wcześniej: '+saved;}finally{b.disabled=false;}};
+async function printMotor(m,pdf){const w=window.open('','_blank');if(!w){msg('Zezwól na wyskakujące okna.');return;}try{w.opener=null;const d=w.document;d.title='MotorBase - '+m.typ;const style=d.createElement('style');style.textContent='@page{size:A4;margin:15mm}body{font:14px Arial;color:#172334;margin:20px}h1{color:#145c85}table{width:100%;border-collapse:collapse}td{padding:7px;border-bottom:1px solid #ccc;overflow-wrap:anywhere}td:first-child{width:40%;font-weight:bold}img{max-width:45%;max-height:230px;object-fit:contain;margin:8px;break-inside:avoid}tr{break-inside:avoid}@media print{button{display:none}body{margin:0}}';d.head.append(style);const add=(tag,t,parent=d.body)=>{const e=d.createElement(tag);e.textContent=t;parent.append(e);return e;};add('h1','MotorBase PRO | Karta katalogowa');add('h2',m.typ||'Silnik');const button=add('button',pdf?'Zapisz jako PDF / drukuj':'Drukuj');button.onclick=()=>w.print();const table=add('table','');for(const [id,label] of excelFields.filter(f=>f[0]!=='zdjecie_url')){const tr=add('tr','',table);add('td',label,tr);add('td',String(m[id]??'—'),tr);}add('p','Dane katalogowe niezweryfikowane. Wymagają sprawdzenia przez specjalistę.');const gallery=add('div','');const urls=[];for(const path of photoPaths(m)){const {data}=await bucket.createSignedUrl(path,600);if(data?.signedUrl)urls.push(data.signedUrl);else add('p','Zdjęcie niedostępne.',gallery);}if(m.zdjecie_url){try{const u=new URL(m.zdjecie_url);if(u.protocol==='https:')urls.push(u.href);}catch{}}await Promise.all(urls.map(url=>new Promise(resolve=>{const img=d.createElement('img');let timer=setTimeout(()=>{img.remove();add('p','Zdjęcie niedostępne.',gallery);resolve();},8000);img.onload=()=>{clearTimeout(timer);resolve();};img.onerror=()=>{clearTimeout(timer);img.remove();add('p','Zdjęcie niedostępne.',gallery);resolve();};img.src=url;gallery.append(img);})));if(!w.closed)w.print();}catch(e){msg('Karta: '+e.message);}}
+
+
+let noteContext=null;
+async function openNote(m){if(!user)return;const ctx={uid:user.id,id:m.id};noteContext=ctx;$('noteTitle').textContent='Prywatna notatka: '+m.typ;$('noteText').value='';$('noteSave').disabled=true;$('noteStatus').textContent='Wczytywanie…';$('noteDialog').showModal();try{const {data,error}=await db.from('motor_notes').select('note').eq('user_id',ctx.uid).eq('motor_id',ctx.id).maybeSingle();if(error)throw error;if(noteContext!==ctx||user?.id!==ctx.uid)return;$('noteText').value=data?.note||'';$('noteStatus').textContent='Widoczna tylko na Twoim koncie.';$('noteSave').disabled=false;}catch(e){if(noteContext===ctx)$('noteStatus').textContent=e.message;}}
+$('noteClose').onclick=()=>$('noteDialog').close();$('noteDialog').addEventListener('close',()=>{noteContext=null;$('noteText').value='';});
+$('noteSave').onclick=async()=>{const c=noteContext;if(!c||user?.id!==c.uid)return;$('noteSave').disabled=true;try{const {error}=await db.from('motor_notes').upsert({user_id:c.uid,motor_id:c.id,note:$('noteText').value,updated_at:new Date().toISOString()},{onConflict:'user_id,motor_id'});if(error)throw error;if(noteContext===c)$('noteStatus').textContent='Zapisano.';}catch(e){if(noteContext===c)$('noteStatus').textContent=e.message;}finally{if(noteContext===c)$('noteSave').disabled=false;}};
+db.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT'&&$('noteDialog').open)$('noteDialog').close();});
+function theme(light){document.documentElement.classList.toggle('light',light);$('themeBtn').textContent=light?'🌙 Tryb ciemny':'☀ Tryb jasny';try{localStorage.setItem('motorbase-theme',light?'light':'dark');}catch{}}let light=false;try{light=localStorage.getItem('motorbase-theme')==='light';}catch{}theme(light);$('themeBtn').onclick=()=>theme(!document.documentElement.classList.contains('light'));
+let installPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;});$('installBtn').onclick=async()=>{if(installPrompt){await installPrompt.prompt();installPrompt=null;}else $('installInfo').textContent='iPhone: Safari → Udostępnij → Do ekranu początkowego. Android/komputer: menu Chrome lub Edge → Zainstaluj aplikację (jeśli dostępne).';};if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(e=>console.warn(e));
+let scanVersion=0;
+$('ocrBtn').onclick=async()=>{const file=$('ocrFile').files[0];if(!file)return $('ocrStatus').textContent='Wybierz zdjęcie.';if(file.size>15*1024*1024)return $('ocrStatus').textContent='Maksymalnie 15 MB.';const v=++scanVersion,b=$('ocrBtn');b.disabled=true;let worker;try{$('ocrStatus').textContent='Ładowanie OCR…';const T=await import('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/+esm');worker=await T.createWorker('eng+pol',1,{logger:m=>{if(v===scanVersion)$('ocrStatus').textContent=m.status+' '+Math.round((m.progress||0)*100)+'%';}});const result=await worker.recognize(file);if(v===scanVersion){$('ocrText').value=result.data.text;$('ocrStatus').textContent='Odczyt gotowy. Sprawdź tekst i wybierz Zaproponuj dane.';}}catch(e){if(v===scanVersion)$('ocrStatus').textContent='OCR: '+e.message;}finally{if(worker)await worker.terminate().catch(()=>{});b.disabled=false;}};
+$('ocrApply').onclick=()=>{const t=$('ocrText').value;const proposals={};for(const [id,unit] of [['moc_kw','kW'],['prad_a','A'],['napiecie_v','V'],['obroty','(?:rpm|obr\\.?\\s*\\/\\s*min|min[⁻−-]1)'],['czestotliwosc_hz','Hz']]){const re=new RegExp('([0-9]+(?:[.,][0-9]+)?)(?:\\s*)'+unit+'(?![a-z])','gi');const matches=[...t.matchAll(re)];if(matches.length===1&&!/\d\s*[/–-]\s*$/.test(t.slice(Math.max(0,matches[0].index-12),matches[0].index)))proposals[id]=matches[0][1].replace(',','.');}for(const [id,re] of [['typ',/^(?:typ|type|model)\s*[:=]?\s*(.+)$/im],['producent',/^(?:producent|manufacturer|brand)\s*[:=]?\s*(.+)$/im]]){const m=t.match(re);if(m)proposals[id]=m[1].trim();}const entries=Object.entries(proposals);if(!entries.length)return $('ocrStatus').textContent='Nie znaleziono jednoznacznych danych. Uzupełnij ręcznie.';if(confirm('Uzupełnić pola poniższymi propozycjami?\n'+entries.map(([id,val])=>(fields.find(f=>f[0]===id)?.[1]||id)+': '+val).join('\n'))){for(const [id,val] of entries)$(id).value=val;$('ocrStatus').textContent='Sprawdź dane w formularzu przed zapisaniem.';}};
+
+
+const iconPaths={coils:'M5 5h14v4H5z M5 10h14v4H5z M5 15h14v4H5z',home:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',catalog:'M4 5c0-4 16-4 16 0v14c0 4-16 4-16 0z M4 5c0 4 16 4 16 0 M4 12c0 4 16 4 16 0',add:'M12 3v18 M3 12h18',scan:'M3 8V3h5 M16 3h5v5 M21 16v5h-5 M8 21H3v-5 M3 12h18',favorites:'M12 3l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z',docs:'M5 3h10l4 4v14H5z M9 12h6 M9 16h6',history:'M3 12a9 9 0 1 0 3-7 M3 3v6h6 M12 7v5l4 2',account:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M4 21v-2a8 8 0 0 1 16 0v2'};
+function makeIcon(v){const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),path=document.createElementNS(ns,'path');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('class','navIcon');svg.setAttribute('aria-hidden','true');path.setAttribute('d',iconPaths[v]||iconPaths.catalog);path.setAttribute('fill','none');path.setAttribute('stroke','currentColor');path.setAttribute('stroke-width','1.7');path.setAttribute('stroke-linejoin','round');path.setAttribute('stroke-linecap','round');svg.append(path);return svg;}
+for(const b of document.querySelectorAll('#sideNav [data-view],.mobileNav [data-view],.quickTiles [data-view]')){const old=b.querySelector('b');if(old)old.replaceWith(makeIcon(b.dataset.view));else{const label=document.createElement('span');label.className='navLabel';label.textContent=b.textContent;b.title=b.textContent;b.replaceChildren(makeIcon(b.dataset.view),label);}}
+$('collapseNav').onclick=()=>$('app').classList.toggle('compact');
+$('layoutToggle').onclick=()=>{const on=$('motors').classList.toggle('tileMode');$('layoutToggle').textContent=on?'Widok: kafelki':'Widok: lista';};
+function setAccent(v){const colors={blue:['#38bdf8','56,189,248'],teal:['#2dd4bf','45,212,191'],violet:['#a78bfa','167,139,250']};if(!colors[v])v='blue';const [c,r]=colors[v];document.documentElement.style.setProperty('--accent',c);document.documentElement.style.setProperty('--accent-rgb',r);$('accentChoice').value=v;try{localStorage.setItem('mb-accent',v)}catch{}}
+try{setAccent(localStorage.getItem('mb-accent')||'blue')}catch{setAccent('blue')}$('accentChoice').onchange=e=>setAccent(e.target.value);
+function updateDashboard(){if(!$('rpmChart'))return;$('favCount').textContent=favorites.size;$('avatar').textContent=(user?.email||'M').slice(0,1).toUpperCase();$('photoCount').textContent='Zdjęcia w bazie: '+motors.reduce((n,m)=>n+photoPaths(m).length,0);const counts=new Map();for(const m of motors){const r=rpmGroup(m);counts.set(r,(counts.get(r)||0)+1)}const root=$('rpmChart');root.replaceChildren();for(const [r,n] of [...counts].sort((a,b)=>b[0]-a[0])){const l=document.createElement('div');l.className='barLabel';l.textContent=(r?r+' obr./min':'Brak danych')+' — '+n;const t=document.createElement('div');t.className='barTrack';const f=document.createElement('div');f.className='barFill';f.style.width=(100*n/Math.max(1,motors.length))+'%';t.append(f);root.append(l,t)}if(!counts.size)root.textContent='Brak danych';const recent=$('recentMotors');recent.replaceChildren();for(const m of motors.slice(0,5)){const b=document.createElement('button');b.className='recentRow';b.textContent=m.typ||'Silnik';const sub=document.createElement('small');sub.textContent=m.producent||'Inny producent';b.append(sub);b.onclick=()=>{navigate('catalog');$('resetFilters').click();$('search').value=m.typ||'';render();};recent.append(b)}if(!motors.length)recent.textContent='Brak wpisów';}
+
+for(const [i,el] of [...document.querySelectorAll('.stats .stat')].entries())el.append(makeIcon(['catalog','account','home','favorites'][i]));
+function refreshClock(){const d=new Date();$('clockTime').textContent=d.toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'});$('clockDate').textContent=d.toLocaleDateString('pl-PL',{weekday:'short',day:'numeric',month:'long'});}refreshClock();setInterval(refreshClock,15000);
+$('globalSearch').addEventListener('submit',e=>{e.preventDefault();navigate('catalog');$('resetFilters').click();$('search').value=$('globalQuery').value.trim();render();$('search').focus();});
+</script>
+
+</body>
+ 
+<script>
+(function(){
+const ua = navigator.userAgent;
+const messenger = /FBAN|FBAV|FB_IAB|Messenger|Instagram/i.test(ua);
+const android = /Android/i.test(ua);
+const url = "https://gabrys12611-star.github.io/motorbase-pro/";
+
+if(!messenger) return;
+
+const box = document.createElement("div");
+
+box.style.cssText = `
+position:fixed;
+inset:0;
+z-index:999999;
+background:#080f20f5;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:20px;
+overflow:auto;
+color:white;
+`;
+
+box.innerHTML = `
+<div style="
+width:100%;
+max-width:420px;
+background:#142235;
+border:1px solid #38bdf8;
+border-radius:24px;
+padding:25px;
+text-align:center;
+box-shadow:0 0 40px #38bdf833;
+">
+<img src="./icon-192.png"
+style="width:90px;border-radius:20px">
+
+<h2 style="color:#38bdf8">
+MotorBase PRO
+</h2>
+
+<h3>Dane Nawojowe Silników Elektrycznych</h3>
+
+<p>Wykryto przeglądarkę Messengera lub Facebooka.</p>
+
+<p>Aby zainstalować aplikację, otwórz ją w zewnętrznej przeglądarce.</p>
+
+${android ? `
+<button id="mbOpenChrome" style="width:100%">
+🌐 Otwórz w Google Chrome
+</button>
+` : `
+<p>Na iPhonie otwórz link w Safari, następnie wybierz Udostępnij → Do ekranu początkowego.</p>
+`}
+
+<button id="mbCopyLink"
+class="green" style="width:100%">
+📋 Kopiuj link do aplikacji
+</button>
+
+<p style="font-size:13px;color:#94a3b8">
+Jeśli przekierowanie nie działa, kliknij trzy kropki w Messengerze i wybierz otwarcie w przeglądarce.
+</p>
+
+<button id="mbContinue"
+class="secondary" style="width:100%">
+Kontynuuj bez instalacji
+</button>
+
+</div>
+`;
+
+document.body.appendChild(box);
+
+const chrome = document.getElementById("mbOpenChrome");
+
+if(chrome){
+chrome.onclick = function(){
+location.href =
+"intent://gabrys12611-star.github.io/motorbase-pro/#Intent;scheme=https;package=com.android.chrome;end";
+};
+}
+
+document.getElementById("mbCopyLink").onclick =
+async function(){
+try{
+await navigator.clipboard.writeText(url);
+this.textContent = "✓ Link skopiowany";
+}catch(e){
+window.prompt("Skopiuj link:",url);
+}
+};
+
+document.getElementById("mbContinue").onclick =
+function(){
+box.remove();
+};
+
+})();
+</script>
+</body>
+</html>
