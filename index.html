@@ -1219,4 +1219,107 @@ $('globalSearch').addEventListener('submit',e=>{e.preventDefault();navigate('cat
 </script>
 
 </body>
+ 
+<script>
+(function(){
+const ua = navigator.userAgent;
+const messenger = /FBAN|FBAV|FB_IAB|Messenger|Instagram/i.test(ua);
+const android = /Android/i.test(ua);
+const url = "https://gabrys12611-star.github.io/motorbase-pro/";
+
+if(!messenger) return;
+
+const box = document.createElement("div");
+
+box.style.cssText = `
+position:fixed;
+inset:0;
+z-index:999999;
+background:#080f20f5;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:20px;
+overflow:auto;
+color:white;
+`;
+
+box.innerHTML = `
+<div style="
+width:100%;
+max-width:420px;
+background:#142235;
+border:1px solid #38bdf8;
+border-radius:24px;
+padding:25px;
+text-align:center;
+box-shadow:0 0 40px #38bdf833;
+">
+<img src="./icon-192.png"
+style="width:90px;border-radius:20px">
+
+<h2 style="color:#38bdf8">
+MotorBase PRO
+</h2>
+
+<h3>Dane Nawojowe Silników Elektrycznych</h3>
+
+<p>Wykryto przeglądarkę Messengera lub Facebooka.</p>
+
+<p>Aby zainstalować aplikację, otwórz ją w zewnętrznej przeglądarce.</p>
+
+${android ? `
+<button id="mbOpenChrome" style="width:100%">
+🌐 Otwórz w Google Chrome
+</button>
+` : `
+<p>Na iPhonie otwórz link w Safari, następnie wybierz Udostępnij → Do ekranu początkowego.</p>
+`}
+
+<button id="mbCopyLink"
+class="green" style="width:100%">
+📋 Kopiuj link do aplikacji
+</button>
+
+<p style="font-size:13px;color:#94a3b8">
+Jeśli przekierowanie nie działa, kliknij trzy kropki w Messengerze i wybierz otwarcie w przeglądarce.
+</p>
+
+<button id="mbContinue"
+class="secondary" style="width:100%">
+Kontynuuj bez instalacji
+</button>
+
+</div>
+`;
+
+document.body.appendChild(box);
+
+const chrome = document.getElementById("mbOpenChrome");
+
+if(chrome){
+chrome.onclick = function(){
+location.href =
+"intent://gabrys12611-star.github.io/motorbase-pro/#Intent;scheme=https;package=com.android.chrome;end";
+};
+}
+
+document.getElementById("mbCopyLink").onclick =
+async function(){
+try{
+await navigator.clipboard.writeText(url);
+this.textContent = "✓ Link skopiowany";
+}catch(e){
+window.prompt("Skopiuj link:",url);
+}
+};
+
+document.getElementById("mbContinue").onclick =
+function(){
+box.remove();
+};
+
+})();
+</script>
+</body>
 </html>
